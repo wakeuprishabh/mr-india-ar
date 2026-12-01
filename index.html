@@ -10,7 +10,7 @@
   <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
 
-  <!-- CAMERA PREFERENCE -->
+  <!-- CAMERA SELECTION -->
   <script>
     window.mrIndiaFacingMode = "environment";
 
@@ -79,10 +79,6 @@
       justify-content: center;
       cursor: pointer;
       touch-action: manipulation;
-    }
-
-    #cameraSwitch:disabled {
-      opacity: 0.5;
     }
 
     /* VIDEO SCREEN */
@@ -156,12 +152,12 @@
 
   <div id="message">SCAN THE MR. INDIA POSTER</div>
 
-  <!-- CAMERA SWITCH BUTTON -->
   <button id="cameraSwitch" aria-label="Switch camera">
     ⇄
   </button>
 
-  <!-- VIDEO SCREEN -->
+  <!-- VIDEO -->
+
   <div id="videoScreen">
 
     <video
@@ -177,6 +173,7 @@
   </div>
 
   <!-- AR SCENE -->
+
   <a-scene
     mindar-image="imageTargetSrc: ./mrindia.mind; filterMinCF: 0.0001; filterBeta: 0.001;"
     color-space="sRGB"
@@ -187,27 +184,23 @@
       <img id="poster" src="./poster.jpg">
     </a-assets>
 
-    <!-- CAMERA -->
+    <!-- CAMERA WITH MOUSE RAYCASTER -->
+
     <a-camera
       position="0 0 0"
-      look-controls="enabled: false">
-
-      <!-- SEPARATE MOUSE CURSOR AND RAYCASTER -->
-      <a-entity
-        id="mouseCursor"
-        cursor="rayOrigin: mouse; fuse: false"
-        raycaster="objects: .clickable; far: 20; interval: 0">
-      </a-entity>
-
+      look-controls="enabled: false"
+      cursor="rayOrigin: mouse; fuse: false"
+      raycaster="objects: .clickable; far: 20; interval: 0">
     </a-camera>
 
-    <!-- IMAGE TARGET -->
+    <!-- IMAGE TRACKING -->
+
     <a-entity mindar-image-target="targetIndex: 0">
 
-      <!-- POSTER AND INTERACTIVE ELEMENTS -->
       <a-entity id="posterContent">
 
         <!-- POSTER -->
+
         <a-plane
           id="posterPlane"
           src="#poster"
@@ -217,38 +210,46 @@
         </a-plane>
 
         <!-- SRIDEVI CLICK AREA -->
-        <a-sphere
+
+        <a-plane
           id="srideviHitbox"
           class="clickable"
-          radius="0.13"
-          position="-0.28 0.34 0.13"
-          material="shader: flat; color: white; transparent: true; opacity: 0.001; depthWrite: false">
-        </a-sphere>
+          width="0.30"
+          height="0.30"
+          position="-0.28 0.34 0.035"
+          material="shader: flat; color: white; transparent: true; opacity: 0.01; side: double; depthWrite: false">
+        </a-plane>
 
-        <!-- SRIDEVI YELLOW MARKER -->
+        <!-- SRIDEVI YELLOW RING -->
+
         <a-entity
           id="srideviMarker"
+          class="clickable"
           geometry="primitive: ring; radiusInner: 0.075; radiusOuter: 0.09"
           material="color: #FFD447; shader: flat"
-          position="-0.28 0.34 0.15"
+          position="-0.28 0.34 0.045"
           animation="property: scale; from: 1 1 1; to: 1.18 1.18 1; dir: alternate; dur: 1000; loop: true">
         </a-entity>
 
         <!-- ANIL CLICK AREA -->
-        <a-sphere
+
+        <a-plane
           id="anilHitbox"
           class="clickable"
-          radius="0.13"
-          position="0.22 0.12 0.13"
-          material="shader: flat; color: white; transparent: true; opacity: 0.001; depthWrite: false">
-        </a-sphere>
+          width="0.30"
+          height="0.30"
+          position="0.22 0.12 0.035"
+          material="shader: flat; color: white; transparent: true; opacity: 0.01; side: double; depthWrite: false">
+        </a-plane>
 
-        <!-- ANIL YELLOW MARKER -->
+        <!-- ANIL YELLOW RING -->
+
         <a-entity
           id="anilMarker"
+          class="clickable"
           geometry="primitive: ring; radiusInner: 0.075; radiusOuter: 0.09"
           material="color: #FFD447; shader: flat"
-          position="0.22 0.12 0.15">
+          position="0.22 0.12 0.045">
         </a-entity>
 
       </a-entity>
@@ -256,6 +257,8 @@
     </a-entity>
 
   </a-scene>
+
+  <!-- JAVASCRIPT -->
 
   <script>
 
@@ -266,7 +269,10 @@
     const posterContent = document.getElementById("posterContent");
 
     const sridevi = document.getElementById("srideviHitbox");
+    const srideviMarker = document.getElementById("srideviMarker");
+
     const anil = document.getElementById("anilHitbox");
+    const anilMarker = document.getElementById("anilMarker");
 
     const video = document.getElementById("experienceVideo");
     const screen = document.getElementById("videoScreen");
@@ -291,10 +297,6 @@
 
       console.log("CAMERA READY");
 
-      message.textContent = targetVisible
-        ? "CHOOSE A CHARACTER"
-        : "SCAN THE MR. INDIA POSTER";
-
     });
 
     // CAMERA SWITCH
@@ -317,17 +319,15 @@
 
       try {
 
-        await arSystem.stop();
+        arSystem.stop();
 
         await new Promise(resolve => setTimeout(resolve, 500));
 
         await arSystem.start();
 
-        console.log("CAMERA SWITCHED");
-
       } catch (error) {
 
-        console.error("CAMERA SWITCH ERROR:", error);
+        console.error("CAMERA ERROR:", error);
 
         message.textContent = "CAMERA SWITCH FAILED";
 
@@ -346,9 +346,9 @@
 
       console.log("SRIDEVI CLICKED");
 
-      videoOpen = true;
-
       message.textContent = "ENTERING SEEMA'S WORLD";
+
+      videoOpen = true;
 
       video.currentTime = 0;
 
@@ -385,20 +385,27 @@
 
       if (videoOpen) return;
 
-      console.log("ANIL KAPOOR CLICKED");
+      console.log("ANIL CLICKED");
 
       message.textContent = "ANIL KAPOOR SELECTED";
 
     }
 
-    // CONNECT CLICK EVENTS
+    // SRIDEVI CLICK EVENTS
 
     sridevi.addEventListener("click", openSridevi);
+
+    srideviMarker.addEventListener("click", openSridevi);
+
+    // ANIL CLICK EVENTS
+
     anil.addEventListener("click", selectAnil);
 
-    // RAYCASTER DEBUGGING
+    anilMarker.addEventListener("click", selectAnil);
 
-    [sridevi, anil].forEach(element => {
+    // CLICK DEBUGGING
+
+    [sridevi, srideviMarker, anil, anilMarker].forEach(element => {
 
       element.addEventListener("raycaster-intersected", () => {
         console.log("HOVER DETECTED:", element.id);
