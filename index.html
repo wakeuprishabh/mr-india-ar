@@ -156,12 +156,14 @@
 
   <div id="message">SCAN THE MR. INDIA POSTER</div>
 
-  <!-- CAMERA BUTTON -->
+  <!-- CAMERA SWITCH BUTTON -->
+
   <button id="cameraSwitch" aria-label="Switch camera">
     ⇄
   </button>
 
   <!-- VIDEO SCREEN -->
+
   <div id="videoScreen">
 
     <video
@@ -177,6 +179,7 @@
   </div>
 
   <!-- AR SCENE -->
+
   <a-scene
     mindar-image="imageTargetSrc: ./mrindia.mind; filterMinCF: 0.0001; filterBeta: 0.001;"
     color-space="sRGB"
@@ -187,21 +190,25 @@
       <img id="poster" src="./poster.jpg">
     </a-assets>
 
-    <!-- CAMERA AND MOUSE RAYCASTER -->
+    <!-- CAMERA AND CLICK DETECTION -->
+
     <a-camera
       position="0 0 0"
       look-controls="enabled: false"
-      cursor="rayOrigin: mouse; fuse: false; mouseCursorStylesEnabled: true"
+      cursor="rayOrigin: mouse; fuse: false"
       raycaster="objects: .clickable; far: 20; interval: 0">
     </a-camera>
 
     <!-- IMAGE TARGET -->
+
     <a-entity mindar-image-target="targetIndex: 0">
 
-      <!-- POSTER CONTENT GROUP -->
+      <!-- EVERYTHING ENLARGES TOGETHER -->
+
       <a-entity id="posterContent">
 
         <!-- POSTER -->
+
         <a-plane
           id="posterPlane"
           src="#poster"
@@ -210,43 +217,43 @@
           position="0 0 0">
         </a-plane>
 
-        <!-- SRIDEVI INVISIBLE HITBOX -->
-        <a-plane
+        <!-- SRIDEVI INVISIBLE 3D CLICK TARGET -->
+
+        <a-sphere
           id="srideviHitbox"
           class="clickable"
-          width="0.30"
-          height="0.30"
-          position="-0.28 0.34 0.08"
-          material="shader: flat; color: white; transparent: true; opacity: 0.01; side: double">
-        </a-plane>
+          radius="0.13"
+          position="-0.28 0.34 0.13"
+          material="shader: flat; color: white; transparent: true; opacity: 0.001; side: double; depthWrite: false">
+        </a-sphere>
 
-        <!-- SRIDEVI YELLOW MARKER -->
+        <!-- SRIDEVI YELLOW RING -->
+
         <a-entity
           id="srideviMarker"
-          class="clickable"
           geometry="primitive: ring; radiusInner: 0.075; radiusOuter: 0.09"
           material="color: #FFD447; shader: flat"
-          position="-0.28 0.34 0.09"
+          position="-0.28 0.34 0.15"
           animation="property: scale; from: 1 1 1; to: 1.18 1.18 1; dir: alternate; dur: 1000; loop: true">
         </a-entity>
 
-        <!-- ANIL INVISIBLE HITBOX -->
-        <a-plane
+        <!-- ANIL INVISIBLE 3D CLICK TARGET -->
+
+        <a-sphere
           id="anilHitbox"
           class="clickable"
-          width="0.30"
-          height="0.30"
-          position="0.22 0.12 0.08"
-          material="shader: flat; color: white; transparent: true; opacity: 0.01; side: double">
-        </a-plane>
+          radius="0.13"
+          position="0.22 0.12 0.13"
+          material="shader: flat; color: white; transparent: true; opacity: 0.001; side: double; depthWrite: false">
+        </a-sphere>
 
-        <!-- ANIL YELLOW MARKER -->
+        <!-- ANIL YELLOW RING -->
+
         <a-entity
           id="anilMarker"
-          class="clickable"
           geometry="primitive: ring; radiusInner: 0.075; radiusOuter: 0.09"
           material="color: #FFD447; shader: flat"
-          position="0.22 0.12 0.09">
+          position="0.22 0.12 0.15">
         </a-entity>
 
       </a-entity>
@@ -254,6 +261,8 @@
     </a-entity>
 
   </a-scene>
+
+  <!-- JAVASCRIPT -->
 
   <script>
 
@@ -264,10 +273,7 @@
     const posterContent = document.getElementById("posterContent");
 
     const sridevi = document.getElementById("srideviHitbox");
-    const srideviMarker = document.getElementById("srideviMarker");
-
     const anil = document.getElementById("anilHitbox");
-    const anilMarker = document.getElementById("anilMarker");
 
     const video = document.getElementById("experienceVideo");
     const screen = document.getElementById("videoScreen");
@@ -294,6 +300,8 @@
         ? "CHOOSE A CHARACTER"
         : "SCAN THE MR. INDIA POSTER";
 
+      console.log("CAMERA READY");
+
     });
 
     // CAMERA SWITCH
@@ -318,13 +326,15 @@
 
         await arSystem.stop();
 
-        await new Promise(resolve => setTimeout(resolve, 300));
+        await new Promise(resolve => setTimeout(resolve, 500));
 
         await arSystem.start();
 
+        console.log("CAMERA SWITCHED");
+
       } catch (error) {
 
-        console.error("Camera switch error:", error);
+        console.error("CAMERA SWITCH ERROR:", error);
 
         message.textContent = "CAMERA SWITCH FAILED";
 
@@ -339,7 +349,7 @@
 
     async function openSridevi() {
 
-      if (videoOpen || !targetVisible) return;
+      if (videoOpen) return;
 
       console.log("SRIDEVI CLICKED");
 
@@ -368,12 +378,11 @@
 
       } catch (error) {
 
-        console.error("Video playback error:", error);
-
-        message.style.display = "block";
-        message.textContent = "VIDEO COULD NOT PLAY";
+        console.error("VIDEO PLAYBACK ERROR:", error);
 
         closeExperience();
+
+        message.textContent = "VIDEO COULD NOT PLAY";
 
       }
 
@@ -383,28 +392,25 @@
 
     function selectAnil() {
 
-      if (videoOpen || !targetVisible) return;
+      if (videoOpen) return;
 
-      console.log("ANIL CLICKED");
+      console.log("ANIL KAPOOR CLICKED");
 
       message.textContent = "ANIL KAPOOR SELECTED";
 
     }
 
-    // CONNECT HITBOXES AND VISIBLE RINGS
+    // CLICK EVENTS
 
     sridevi.addEventListener("click", openSridevi);
-    srideviMarker.addEventListener("click", openSridevi);
-
     anil.addEventListener("click", selectAnil);
-    anilMarker.addEventListener("click", selectAnil);
 
-    // DEBUG CLICK EVENTS
+    // DEBUGGING
 
-    [sridevi, srideviMarker, anil, anilMarker].forEach(element => {
+    [sridevi, anil].forEach(element => {
 
       element.addEventListener("raycaster-intersected", () => {
-        console.log("HOVER:", element.id);
+        console.log("HOVER DETECTED:", element.id);
       });
 
       element.addEventListener("click", () => {
@@ -476,11 +482,10 @@
 
       posterContent.setAttribute("scale", "1 1 1");
 
-      if (videoOpen) {
-        closeExperience();
+      // Do not close the video when tracking is lost.
+      if (!videoOpen) {
+        message.textContent = "SCAN THE MR. INDIA POSTER";
       }
-
-      message.textContent = "SCAN THE MR. INDIA POSTER";
 
     });
 
