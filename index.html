@@ -156,7 +156,7 @@
 
   <div id="message">SCAN THE MR. INDIA POSTER</div>
 
-  <!-- CAMERA SWITCH BUTTON -->
+  <!-- CAMERA SWITCH -->
 
   <button id="cameraSwitch" aria-label="Switch camera">
     ⇄
@@ -190,7 +190,7 @@
       <img id="poster" src="./poster.jpg">
     </a-assets>
 
-    <!-- CAMERA: NO A-FRAME CURSOR OR RAYCASTER -->
+    <!-- CAMERA -->
 
     <a-camera
       position="0 0 0"
@@ -222,7 +222,7 @@
           material="shader: flat; color: white; transparent: true; opacity: 0.001; depthWrite: false">
         </a-sphere>
 
-        <!-- SRIDEVI YELLOW MARKER -->
+        <!-- SRIDEVI MARKER -->
 
         <a-entity
           id="srideviMarker"
@@ -241,7 +241,7 @@
           material="shader: flat; color: white; transparent: true; opacity: 0.001; depthWrite: false">
         </a-sphere>
 
-        <!-- ANIL YELLOW MARKER -->
+        <!-- ANIL MARKER -->
 
         <a-entity
           id="anilMarker"
@@ -280,8 +280,12 @@
     let videoOpen = false;
     let switchingCamera = false;
     let targetVisible = false;
-
     let directClickInstalled = false;
+
+    // SAVE ORIGINAL POSTER TRANSFORM
+
+    let originalPosition = null;
+    let originalScale = null;
 
     // CAMERA READY
 
@@ -341,7 +345,7 @@
 
     });
 
-    // SRIDEVI VIDEO INTERACTION
+    // SRIDEVI CINEMATIC ZOOM
 
     async function openSridevi() {
 
@@ -353,18 +357,107 @@
 
       message.textContent = "ENTERING SEEMA'S WORLD";
 
+      // Save original position and scale
+
+      const object = posterContent.object3D;
+
+      originalPosition = object.position.clone();
+      originalScale = object.scale.clone();
+
+      // Stop the normal poster enlargement animation
+
+      posterContent.removeAttribute("animation");
+
+      // SRIDEVI FACE POSITION ON THE POSTER
+
+      const faceX = -0.28;
+      const faceY = 0.34;
+
+      // CINEMATIC ZOOM SETTINGS
+
+      const zoomScale = 4.5;
+      const duration = 1300;
+
+      const startPosition = object.position.clone();
+      const startScale = object.scale.clone();
+
+      const endPosition = new THREE.Vector3(
+        -faceX * zoomScale,
+        -faceY * zoomScale,
+        0
+      );
+
+      const endScale = new THREE.Vector3(
+        zoomScale,
+        zoomScale,
+        zoomScale
+      );
+
+      const startTime = performance.now();
+
+      // ANIMATE ZOOM
+
+      await new Promise(resolve => {
+
+        function animateZoom(now) {
+
+          const progress = Math.min(
+            (now - startTime) / duration,
+            1
+          );
+
+          // Smooth cinematic easing
+
+          const eased = 1 - Math.pow(1 - progress, 4);
+
+          object.position.lerpVectors(
+            startPosition,
+            endPosition,
+            eased
+          );
+
+          object.scale.lerpVectors(
+            startScale,
+            endScale,
+            eased
+          );
+
+          if (progress < 1) {
+
+            requestAnimationFrame(animateZoom);
+
+          } else {
+
+            resolve();
+
+          }
+
+        }
+
+        requestAnimationFrame(animateZoom);
+
+      });
+
+      // VIDEO TRANSITION
+
       video.currentTime = 0;
 
       screen.classList.add("active");
       screen.classList.remove("zooming", "playing");
 
       video.addEventListener("playing", () => {
+
         screen.classList.add("playing");
+
       }, { once: true });
 
       requestAnimationFrame(() => {
+
         screen.classList.add("zooming");
+
       });
+
+      // PLAY VIDEO
 
       try {
 
@@ -376,9 +469,9 @@
 
         console.error("VIDEO PLAYBACK ERROR:", error);
 
-        closeExperience();
-
         message.textContent = "VIDEO COULD NOT PLAY";
+
+        closeExperience();
 
       }
 
@@ -403,8 +496,11 @@
       if (directClickInstalled) return;
 
       if (!scene.renderer || !scene.camera) {
-        console.error("THREE.JS RENDERER OR CAMERA NOT READY");
+
+        console.error("THREE.JS NOT READY");
+
         return;
+
       }
 
       const canvas = scene.renderer.domElement;
@@ -421,8 +517,6 @@
 
         const rect = canvas.getBoundingClientRect();
 
-        // CHECK THAT CLICK IS INSIDE THE AR CANVAS
-
         if (
           event.clientX < rect.left ||
           event.clientX > rect.right ||
@@ -432,7 +526,7 @@
           return;
         }
 
-        // SCREEN COORDINATES TO THREE.JS COORDINATES
+        // Convert screen position to Three.js coordinates
 
         pointer.x =
           ((event.clientX - rect.left) / rect.width) * 2 - 1;
@@ -440,16 +534,12 @@
         pointer.y =
           -((event.clientY - rect.top) / rect.height) * 2 + 1;
 
-        // UPDATE WORLD MATRICES
-
         scene.object3D.updateMatrixWorld(true);
         scene.camera.updateMatrixWorld(true);
 
-        // CREATE RAY FROM CAMERA
-
         raycaster.setFromCamera(pointer, scene.camera);
 
-        // FIND CHARACTER INTERSECTIONS
+        // Check character hitboxes
 
         const srideviHits = raycaster.intersectObject(
           sridevi.object3D,
@@ -469,16 +559,12 @@
           ? anilHits[0].distance
           : Infinity;
 
-        // NO CHARACTER SELECTED
-
         if (
           srideviDistance === Infinity &&
           anilDistance === Infinity
         ) {
           return;
         }
-
-        // CLOSEST HITBOX WINS
 
         if (srideviDistance < anilDistance) {
 
@@ -502,7 +588,7 @@
 
     }
 
-    // INSTALL AFTER THREE.JS IS INITIALIZED
+    // INSTALL CLICK DETECTION
 
     if (scene.hasLoaded) {
 
@@ -518,7 +604,7 @@
 
     }
 
-    // CLOSE VIDEO
+    // CLOSE EXPERIENCE AND RESTORE POSTER
 
     function closeExperience() {
 
@@ -530,6 +616,17 @@
         "zooming",
         "playing"
       );
+
+      // RESTORE ORIGINAL POSTER POSITION AND SCALE
+
+      if (originalPosition && originalScale) {
+
+        const object = posterContent.object3D;
+
+        object.position.copy(originalPosition);
+        object.scale.copy(originalScale);
+
+      }
 
       videoOpen = false;
 
@@ -553,18 +650,20 @@
 
       targetVisible = true;
 
-      posterContent.removeAttribute("animation");
-
-      posterContent.setAttribute("animation", {
-        property: "scale",
-        from: "1 1 1",
-        to: "1.12 1.12 1",
-        dur: 900,
-        easing: "easeOutCubic"
-      });
-
       if (!videoOpen) {
+
+        posterContent.removeAttribute("animation");
+
+        posterContent.setAttribute("animation", {
+          property: "scale",
+          from: "1 1 1",
+          to: "1.12 1.12 1",
+          dur: 900,
+          easing: "easeOutCubic"
+        });
+
         message.textContent = "CHOOSE A CHARACTER";
+
       }
 
     });
@@ -577,12 +676,16 @@
 
       targetVisible = false;
 
-      posterContent.removeAttribute("animation");
-
-      posterContent.setAttribute("scale", "1 1 1");
+      // DO NOT INTERRUPT CINEMATIC ZOOM
 
       if (!videoOpen) {
+
+        posterContent.removeAttribute("animation");
+
+        posterContent.setAttribute("scale", "1 1 1");
+
         message.textContent = "SCAN THE MR. INDIA POSTER";
+
       }
 
     });
