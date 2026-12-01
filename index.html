@@ -10,6 +10,35 @@
   <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
 
+  <!-- Prefer the rear camera before MindAR requests camera access -->
+  <script>
+    (function () {
+      const originalGetUserMedia =
+        navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
+
+      navigator.mediaDevices.getUserMedia = function (constraints) {
+        if (constraints && constraints.video) {
+          const updated = { ...constraints };
+
+          if (updated.video === true) {
+            updated.video = {
+              facingMode: { ideal: "environment" }
+            };
+          } else {
+            updated.video = {
+              ...updated.video,
+              facingMode: { ideal: "environment" }
+            };
+          }
+
+          return originalGetUserMedia(updated);
+        }
+
+        return originalGetUserMedia(constraints);
+      };
+    })();
+  </script>
+
   <style>
     body {
       margin: 0;
@@ -28,6 +57,7 @@
       pointer-events: none;
     }
 
+    /* Video transition screen */
     #videoScreen {
       position: fixed;
       inset: 0;
@@ -61,9 +91,11 @@
         transform: scale(0.12);
         opacity: 0;
       }
+
       45% {
         opacity: 1;
       }
+
       100% {
         transform: scale(1);
         opacity: 1;
@@ -94,7 +126,9 @@
 
   <div id="message">SCAN THE MR. INDIA POSTER</div>
 
+  <!-- VIDEO SCREEN -->
   <div id="videoScreen">
+
     <video
       id="experienceVideo"
       src="./sridevi-video.mp4"
@@ -104,10 +138,12 @@
     </video>
 
     <button id="closeVideo">← BACK TO POSTER</button>
+
   </div>
 
+  <!-- AR SCENE -->
   <a-scene
-    mindar-image="imageTargetSrc: ./mrindia.mind;"
+    mindar-image="imageTargetSrc: ./mrindia.mind; filterMinCF: 0.0001; filterBeta: 0.001;"
     color-space="sRGB"
     vr-mode-ui="enabled: false"
     device-orientation-permission-ui="enabled: false">
@@ -116,6 +152,7 @@
       <img id="poster" src="./poster.jpg">
     </a-assets>
 
+    <!-- CAMERA -->
     <a-camera
       position="0 0 0"
       look-controls="enabled: false"
@@ -123,9 +160,10 @@
       raycaster="objects: .clickable; far: 10">
     </a-camera>
 
+    <!-- POSTER TARGET -->
     <a-entity mindar-image-target="targetIndex: 0">
 
-      <!-- Poster -->
+      <!-- POSTER -->
       <a-plane
         src="#poster"
         width="1"
@@ -133,7 +171,7 @@
         position="0 0 0">
       </a-plane>
 
-      <!-- SRIDEVI: invisible clickable hitbox -->
+      <!-- SRIDEVI CLICKABLE AREA -->
       <a-plane
         id="srideviHitbox"
         class="clickable"
@@ -143,7 +181,7 @@
         material="shader: flat; color: white; transparent: true; opacity: 0.001; side: double">
       </a-plane>
 
-      <!-- SRIDEVI: visible yellow marker -->
+      <!-- SRIDEVI YELLOW MARKER -->
       <a-entity
         geometry="primitive: ring; radiusInner: 0.075; radiusOuter: 0.09"
         material="color: #FFD447; shader: flat"
@@ -151,7 +189,7 @@
         animation="property: scale; from: 1 1 1; to: 1.18 1.18 1; dir: alternate; dur: 1000; loop: true">
       </a-entity>
 
-      <!-- ANIL: invisible clickable hitbox -->
+      <!-- ANIL KAPOOR CLICKABLE AREA -->
       <a-plane
         id="anilHitbox"
         class="clickable"
@@ -161,7 +199,7 @@
         material="shader: flat; color: white; transparent: true; opacity: 0.001; side: double">
       </a-plane>
 
-      <!-- ANIL: visible yellow marker -->
+      <!-- ANIL KAPOOR YELLOW MARKER -->
       <a-entity
         geometry="primitive: ring; radiusInner: 0.075; radiusOuter: 0.09"
         material="color: #FFD447; shader: flat"
@@ -169,6 +207,7 @@
       </a-entity>
 
     </a-entity>
+
   </a-scene>
 
   <script>
@@ -196,13 +235,13 @@
 
       message.textContent = "ENTERING SEEMA'S WORLD";
 
-      requestAnimationFrame(() => {
-        screen.classList.add("zooming");
-      });
-
       video.addEventListener("playing", () => {
         screen.classList.add("playing");
       }, { once: true });
+
+      requestAnimationFrame(() => {
+        screen.classList.add("zooming");
+      });
 
       try {
         await video.play();
@@ -217,13 +256,15 @@
 
     // ANIL KAPOOR INTERACTION
     anil.addEventListener("click", () => {
+
       if (videoOpen) return;
 
       message.textContent = "ANIL KAPOOR SELECTED";
+
       console.log("Anil Kapoor clicked!");
     });
 
-    // CLOSE EXPERIENCE
+    // CLOSE VIDEO
     function closeExperience() {
 
       video.pause();
@@ -243,17 +284,21 @@
 
     // POSTER TRACKING
     target.addEventListener("targetFound", () => {
+
       if (!videoOpen) {
         message.textContent = "CHOOSE A CHARACTER";
       }
+
     });
 
     target.addEventListener("targetLost", () => {
+
       if (videoOpen) {
         closeExperience();
       }
 
       message.textContent = "SCAN THE MR. INDIA POSTER";
+
     });
 
   </script>
