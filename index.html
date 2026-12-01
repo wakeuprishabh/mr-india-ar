@@ -157,13 +157,11 @@
   <div id="message">SCAN THE MR. INDIA POSTER</div>
 
   <!-- CAMERA SWITCH BUTTON -->
-
   <button id="cameraSwitch" aria-label="Switch camera">
     ⇄
   </button>
 
   <!-- VIDEO SCREEN -->
-
   <div id="videoScreen">
 
     <video
@@ -179,7 +177,6 @@
   </div>
 
   <!-- AR SCENE -->
-
   <a-scene
     mindar-image="imageTargetSrc: ./mrindia.mind; filterMinCF: 0.0001; filterBeta: 0.001;"
     color-space="sRGB"
@@ -190,25 +187,27 @@
       <img id="poster" src="./poster.jpg">
     </a-assets>
 
-    <!-- CAMERA AND CLICK DETECTION -->
-
+    <!-- CAMERA -->
     <a-camera
       position="0 0 0"
-      look-controls="enabled: false"
-      cursor="rayOrigin: mouse; fuse: false"
-      raycaster="objects: .clickable; far: 20; interval: 0">
+      look-controls="enabled: false">
+
+      <!-- SEPARATE MOUSE CURSOR AND RAYCASTER -->
+      <a-entity
+        id="mouseCursor"
+        cursor="rayOrigin: mouse; fuse: false"
+        raycaster="objects: .clickable; far: 20; interval: 0">
+      </a-entity>
+
     </a-camera>
 
     <!-- IMAGE TARGET -->
-
     <a-entity mindar-image-target="targetIndex: 0">
 
-      <!-- EVERYTHING ENLARGES TOGETHER -->
-
+      <!-- POSTER AND INTERACTIVE ELEMENTS -->
       <a-entity id="posterContent">
 
         <!-- POSTER -->
-
         <a-plane
           id="posterPlane"
           src="#poster"
@@ -217,18 +216,16 @@
           position="0 0 0">
         </a-plane>
 
-        <!-- SRIDEVI INVISIBLE 3D CLICK TARGET -->
-
+        <!-- SRIDEVI CLICK AREA -->
         <a-sphere
           id="srideviHitbox"
           class="clickable"
           radius="0.13"
           position="-0.28 0.34 0.13"
-          material="shader: flat; color: white; transparent: true; opacity: 0.001; side: double; depthWrite: false">
+          material="shader: flat; color: white; transparent: true; opacity: 0.001; depthWrite: false">
         </a-sphere>
 
-        <!-- SRIDEVI YELLOW RING -->
-
+        <!-- SRIDEVI YELLOW MARKER -->
         <a-entity
           id="srideviMarker"
           geometry="primitive: ring; radiusInner: 0.075; radiusOuter: 0.09"
@@ -237,18 +234,16 @@
           animation="property: scale; from: 1 1 1; to: 1.18 1.18 1; dir: alternate; dur: 1000; loop: true">
         </a-entity>
 
-        <!-- ANIL INVISIBLE 3D CLICK TARGET -->
-
+        <!-- ANIL CLICK AREA -->
         <a-sphere
           id="anilHitbox"
           class="clickable"
           radius="0.13"
           position="0.22 0.12 0.13"
-          material="shader: flat; color: white; transparent: true; opacity: 0.001; side: double; depthWrite: false">
+          material="shader: flat; color: white; transparent: true; opacity: 0.001; depthWrite: false">
         </a-sphere>
 
-        <!-- ANIL YELLOW RING -->
-
+        <!-- ANIL YELLOW MARKER -->
         <a-entity
           id="anilMarker"
           geometry="primitive: ring; radiusInner: 0.075; radiusOuter: 0.09"
@@ -261,8 +256,6 @@
     </a-entity>
 
   </a-scene>
-
-  <!-- JAVASCRIPT -->
 
   <script>
 
@@ -296,11 +289,11 @@
 
       switchingCamera = false;
 
+      console.log("CAMERA READY");
+
       message.textContent = targetVisible
         ? "CHOOSE A CHARACTER"
         : "SCAN THE MR. INDIA POSTER";
-
-      console.log("CAMERA READY");
 
     });
 
@@ -345,7 +338,7 @@
 
     });
 
-    // SRIDEVI VIDEO INTERACTION
+    // SRIDEVI VIDEO
 
     async function openSridevi() {
 
@@ -382,8 +375,6 @@
 
         closeExperience();
 
-        message.textContent = "VIDEO COULD NOT PLAY";
-
       }
 
     }
@@ -400,12 +391,12 @@
 
     }
 
-    // CLICK EVENTS
+    // CONNECT CLICK EVENTS
 
     sridevi.addEventListener("click", openSridevi);
     anil.addEventListener("click", selectAnil);
 
-    // DEBUGGING
+    // RAYCASTER DEBUGGING
 
     [sridevi, anil].forEach(element => {
 
@@ -479,10 +470,8 @@
       targetVisible = false;
 
       posterContent.removeAttribute("animation");
-
       posterContent.setAttribute("scale", "1 1 1");
 
-      // Do not close the video when tracking is lost.
       if (!videoOpen) {
         message.textContent = "SCAN THE MR. INDIA POSTER";
       }
