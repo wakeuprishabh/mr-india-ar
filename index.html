@@ -81,6 +81,10 @@
       touch-action: manipulation;
     }
 
+    #cameraSwitch:disabled {
+      opacity: 0.5;
+    }
+
     /* VIDEO SCREEN */
 
     #videoScreen {
@@ -152,11 +156,13 @@
 
   <div id="message">SCAN THE MR. INDIA POSTER</div>
 
+  <!-- CAMERA SWITCH BUTTON -->
+
   <button id="cameraSwitch" aria-label="Switch camera">
     ⇄
   </button>
 
-  <!-- VIDEO -->
+  <!-- VIDEO SCREEN -->
 
   <div id="videoScreen">
 
@@ -184,16 +190,14 @@
       <img id="poster" src="./poster.jpg">
     </a-assets>
 
-    <!-- CAMERA WITH MOUSE RAYCASTER -->
+    <!-- CAMERA: NO A-FRAME CURSOR OR RAYCASTER -->
 
     <a-camera
       position="0 0 0"
-      look-controls="enabled: false"
-      cursor="rayOrigin: mouse; fuse: false"
-      raycaster="objects: .clickable; far: 20; interval: 0">
+      look-controls="enabled: false">
     </a-camera>
 
-    <!-- IMAGE TRACKING -->
+    <!-- IMAGE TARGET -->
 
     <a-entity mindar-image-target="targetIndex: 0">
 
@@ -209,47 +213,41 @@
           position="0 0 0">
         </a-plane>
 
-        <!-- SRIDEVI CLICK AREA -->
+        <!-- SRIDEVI HITBOX -->
 
-        <a-plane
+        <a-sphere
           id="srideviHitbox"
-          class="clickable"
-          width="0.30"
-          height="0.30"
-          position="-0.28 0.34 0.035"
-          material="shader: flat; color: white; transparent: true; opacity: 0.01; side: double; depthWrite: false">
-        </a-plane>
+          radius="0.13"
+          position="-0.28 0.34 0.13"
+          material="shader: flat; color: white; transparent: true; opacity: 0.001; depthWrite: false">
+        </a-sphere>
 
-        <!-- SRIDEVI YELLOW RING -->
+        <!-- SRIDEVI YELLOW MARKER -->
 
         <a-entity
           id="srideviMarker"
-          class="clickable"
           geometry="primitive: ring; radiusInner: 0.075; radiusOuter: 0.09"
           material="color: #FFD447; shader: flat"
-          position="-0.28 0.34 0.045"
+          position="-0.28 0.34 0.15"
           animation="property: scale; from: 1 1 1; to: 1.18 1.18 1; dir: alternate; dur: 1000; loop: true">
         </a-entity>
 
-        <!-- ANIL CLICK AREA -->
+        <!-- ANIL HITBOX -->
 
-        <a-plane
+        <a-sphere
           id="anilHitbox"
-          class="clickable"
-          width="0.30"
-          height="0.30"
-          position="0.22 0.12 0.035"
-          material="shader: flat; color: white; transparent: true; opacity: 0.01; side: double; depthWrite: false">
-        </a-plane>
+          radius="0.13"
+          position="0.22 0.12 0.13"
+          material="shader: flat; color: white; transparent: true; opacity: 0.001; depthWrite: false">
+        </a-sphere>
 
-        <!-- ANIL YELLOW RING -->
+        <!-- ANIL YELLOW MARKER -->
 
         <a-entity
           id="anilMarker"
-          class="clickable"
           geometry="primitive: ring; radiusInner: 0.075; radiusOuter: 0.09"
           material="color: #FFD447; shader: flat"
-          position="0.22 0.12 0.045">
+          position="0.22 0.12 0.15">
         </a-entity>
 
       </a-entity>
@@ -269,10 +267,7 @@
     const posterContent = document.getElementById("posterContent");
 
     const sridevi = document.getElementById("srideviHitbox");
-    const srideviMarker = document.getElementById("srideviMarker");
-
     const anil = document.getElementById("anilHitbox");
-    const anilMarker = document.getElementById("anilMarker");
 
     const video = document.getElementById("experienceVideo");
     const screen = document.getElementById("videoScreen");
@@ -286,6 +281,8 @@
     let switchingCamera = false;
     let targetVisible = false;
 
+    let directClickInstalled = false;
+
     // CAMERA READY
 
     scene.addEventListener("arReady", () => {
@@ -296,6 +293,10 @@
       switchingCamera = false;
 
       console.log("CAMERA READY");
+
+      message.textContent = targetVisible
+        ? "CHOOSE A CHARACTER"
+        : "SCAN THE MR. INDIA POSTER";
 
     });
 
@@ -319,15 +320,17 @@
 
       try {
 
-        arSystem.stop();
+        await arSystem.stop();
 
         await new Promise(resolve => setTimeout(resolve, 500));
 
         await arSystem.start();
 
+        console.log("CAMERA SWITCHED");
+
       } catch (error) {
 
-        console.error("CAMERA ERROR:", error);
+        console.error("CAMERA SWITCH ERROR:", error);
 
         message.textContent = "CAMERA SWITCH FAILED";
 
@@ -338,7 +341,7 @@
 
     });
 
-    // SRIDEVI VIDEO
+    // SRIDEVI VIDEO INTERACTION
 
     async function openSridevi() {
 
@@ -346,9 +349,9 @@
 
       console.log("SRIDEVI CLICKED");
 
-      message.textContent = "ENTERING SEEMA'S WORLD";
-
       videoOpen = true;
+
+      message.textContent = "ENTERING SEEMA'S WORLD";
 
       video.currentTime = 0;
 
@@ -375,6 +378,8 @@
 
         closeExperience();
 
+        message.textContent = "VIDEO COULD NOT PLAY";
+
       }
 
     }
@@ -385,37 +390,133 @@
 
       if (videoOpen) return;
 
-      console.log("ANIL CLICKED");
+      console.log("ANIL KAPOOR CLICKED");
 
       message.textContent = "ANIL KAPOOR SELECTED";
 
     }
 
-    // SRIDEVI CLICK EVENTS
+    // DIRECT THREE.JS CLICK DETECTION
 
-    sridevi.addEventListener("click", openSridevi);
+    function installDirectClickDetection() {
 
-    srideviMarker.addEventListener("click", openSridevi);
+      if (directClickInstalled) return;
 
-    // ANIL CLICK EVENTS
+      if (!scene.renderer || !scene.camera) {
+        console.error("THREE.JS RENDERER OR CAMERA NOT READY");
+        return;
+      }
 
-    anil.addEventListener("click", selectAnil);
+      const canvas = scene.renderer.domElement;
 
-    anilMarker.addEventListener("click", selectAnil);
+      const raycaster = new THREE.Raycaster();
+      const pointer = new THREE.Vector2();
 
-    // CLICK DEBUGGING
+      canvas.style.pointerEvents = "auto";
+      canvas.style.touchAction = "manipulation";
 
-    [sridevi, srideviMarker, anil, anilMarker].forEach(element => {
+      canvas.addEventListener("pointerdown", (event) => {
 
-      element.addEventListener("raycaster-intersected", () => {
-        console.log("HOVER DETECTED:", element.id);
-      });
+        if (videoOpen || switchingCamera) return;
 
-      element.addEventListener("click", () => {
-        console.log("CLICK REGISTERED:", element.id);
-      });
+        const rect = canvas.getBoundingClientRect();
 
-    });
+        // CHECK THAT CLICK IS INSIDE THE AR CANVAS
+
+        if (
+          event.clientX < rect.left ||
+          event.clientX > rect.right ||
+          event.clientY < rect.top ||
+          event.clientY > rect.bottom
+        ) {
+          return;
+        }
+
+        // SCREEN COORDINATES TO THREE.JS COORDINATES
+
+        pointer.x =
+          ((event.clientX - rect.left) / rect.width) * 2 - 1;
+
+        pointer.y =
+          -((event.clientY - rect.top) / rect.height) * 2 + 1;
+
+        // UPDATE WORLD MATRICES
+
+        scene.object3D.updateMatrixWorld(true);
+        scene.camera.updateMatrixWorld(true);
+
+        // CREATE RAY FROM CAMERA
+
+        raycaster.setFromCamera(pointer, scene.camera);
+
+        // FIND CHARACTER INTERSECTIONS
+
+        const srideviHits = raycaster.intersectObject(
+          sridevi.object3D,
+          true
+        );
+
+        const anilHits = raycaster.intersectObject(
+          anil.object3D,
+          true
+        );
+
+        const srideviDistance = srideviHits.length
+          ? srideviHits[0].distance
+          : Infinity;
+
+        const anilDistance = anilHits.length
+          ? anilHits[0].distance
+          : Infinity;
+
+        // NO CHARACTER SELECTED
+
+        if (
+          srideviDistance === Infinity &&
+          anilDistance === Infinity
+        ) {
+          return;
+        }
+
+        // CLOSEST HITBOX WINS
+
+        if (srideviDistance < anilDistance) {
+
+          console.log("DIRECT CLICK: SRIDEVI");
+
+          openSridevi();
+
+        } else {
+
+          console.log("DIRECT CLICK: ANIL");
+
+          selectAnil();
+
+        }
+
+      }, true);
+
+      directClickInstalled = true;
+
+      console.log("DIRECT THREE.JS CLICK DETECTION READY");
+
+    }
+
+    // INSTALL AFTER THREE.JS IS INITIALIZED
+
+    if (scene.hasLoaded) {
+
+      installDirectClickDetection();
+
+    } else {
+
+      scene.addEventListener(
+        "loaded",
+        installDirectClickDetection,
+        { once: true }
+      );
+
+    }
 
     // CLOSE VIDEO
 
@@ -477,6 +578,7 @@
       targetVisible = false;
 
       posterContent.removeAttribute("animation");
+
       posterContent.setAttribute("scale", "1 1 1");
 
       if (!videoOpen) {
