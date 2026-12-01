@@ -28,7 +28,6 @@
       pointer-events: none;
     }
 
-    /* Full-screen video transition */
     #videoScreen {
       position: fixed;
       inset: 0;
@@ -121,7 +120,7 @@
       position="0 0 0"
       look-controls="enabled: false"
       cursor="rayOrigin: mouse; fuse: false"
-      raycaster="objects: .clickable">
+      raycaster="objects: .clickable; far: 10">
     </a-camera>
 
     <a-entity mindar-image-target="targetIndex: 0">
@@ -134,29 +133,48 @@
         position="0 0 0">
       </a-plane>
 
-      <!-- Sridevi -->
-      <a-entity
-        id="srideviMarker"
+      <!-- SRIDEVI: invisible clickable hitbox -->
+      <a-plane
+        id="srideviHitbox"
         class="clickable"
+        width="0.30"
+        height="0.30"
+        position="-0.28 0.34 0.05"
+        material="shader: flat; color: white; transparent: true; opacity: 0.001; side: double">
+      </a-plane>
+
+      <!-- SRIDEVI: visible yellow marker -->
+      <a-entity
         geometry="primitive: ring; radiusInner: 0.075; radiusOuter: 0.09"
         material="color: #FFD447; shader: flat"
-        position="-0.28 0.34 0.04"
+        position="-0.28 0.34 0.06"
         animation="property: scale; from: 1 1 1; to: 1.18 1.18 1; dir: alternate; dur: 1000; loop: true">
       </a-entity>
 
-      <!-- Anil Kapoor -->
-      <a-entity
+      <!-- ANIL: invisible clickable hitbox -->
+      <a-plane
+        id="anilHitbox"
         class="clickable"
+        width="0.30"
+        height="0.30"
+        position="0.22 0.12 0.05"
+        material="shader: flat; color: white; transparent: true; opacity: 0.001; side: double">
+      </a-plane>
+
+      <!-- ANIL: visible yellow marker -->
+      <a-entity
         geometry="primitive: ring; radiusInner: 0.075; radiusOuter: 0.09"
         material="color: #FFD447; shader: flat"
-        position="0.22 0.12 0.04">
+        position="0.22 0.12 0.06">
       </a-entity>
 
     </a-entity>
   </a-scene>
 
   <script>
-    const marker = document.getElementById("srideviMarker");
+    const sridevi = document.getElementById("srideviHitbox");
+    const anil = document.getElementById("anilHitbox");
+
     const video = document.getElementById("experienceVideo");
     const screen = document.getElementById("videoScreen");
     const closeButton = document.getElementById("closeVideo");
@@ -165,7 +183,9 @@
 
     let videoOpen = false;
 
-    marker.addEventListener("click", async () => {
+    // SRIDEVI INTERACTION
+    sridevi.addEventListener("click", async () => {
+
       if (videoOpen) return;
 
       videoOpen = true;
@@ -176,32 +196,41 @@
 
       message.textContent = "ENTERING SEEMA'S WORLD";
 
-      // Allow the screen to appear before starting the zoom
       requestAnimationFrame(() => {
         screen.classList.add("zooming");
       });
-
-      try {
-        await video.play();
-      } catch (error) {
-        console.error("Video playback failed:", error);
-        message.textContent = "VIDEO COULD NOT PLAY";
-        closeExperience();
-        return;
-      }
 
       video.addEventListener("playing", () => {
         screen.classList.add("playing");
       }, { once: true });
 
-      message.style.display = "none";
+      try {
+        await video.play();
+        message.style.display = "none";
+
+      } catch (error) {
+        console.error("Video playback failed:", error);
+        closeExperience();
+        message.textContent = "VIDEO COULD NOT PLAY";
+      }
     });
 
+    // ANIL KAPOOR INTERACTION
+    anil.addEventListener("click", () => {
+      if (videoOpen) return;
+
+      message.textContent = "ANIL KAPOOR SELECTED";
+      console.log("Anil Kapoor clicked!");
+    });
+
+    // CLOSE EXPERIENCE
     function closeExperience() {
+
       video.pause();
       video.currentTime = 0;
 
       screen.classList.remove("active", "zooming", "playing");
+
       videoOpen = false;
 
       message.style.display = "block";
@@ -212,6 +241,7 @@
 
     video.addEventListener("ended", closeExperience);
 
+    // POSTER TRACKING
     target.addEventListener("targetFound", () => {
       if (!videoOpen) {
         message.textContent = "CHOOSE A CHARACTER";
@@ -222,8 +252,10 @@
       if (videoOpen) {
         closeExperience();
       }
+
       message.textContent = "SCAN THE MR. INDIA POSTER";
     });
+
   </script>
 
 </body>
