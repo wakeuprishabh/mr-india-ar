@@ -18,9 +18,9 @@
       navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
 
     navigator.mediaDevices.getUserMedia = function (constraints) {
-      const updated = { ...constraints };
-
       if (constraints && constraints.video) {
+        const updated = { ...constraints };
+
         updated.video = constraints.video === true
           ? {}
           : { ...constraints.video };
@@ -28,9 +28,11 @@
         updated.video.facingMode = {
           ideal: window.mrIndiaFacingMode
         };
+
+        return originalGetUserMedia(updated);
       }
 
-      return originalGetUserMedia(updated);
+      return originalGetUserMedia(constraints);
     };
   </script>
 
@@ -153,10 +155,7 @@
   <div id="message">SCAN THE MR. INDIA POSTER</div>
 
   <!-- CAMERA SWITCH -->
-  <button
-    id="cameraSwitch"
-    aria-label="Switch camera"
-    title="Switch camera">
+  <button id="cameraSwitch" aria-label="Switch camera">
     ⇄
   </button>
 
@@ -199,6 +198,7 @@
 
       <!-- POSTER -->
       <a-plane
+        id="posterPlane"
         src="#poster"
         width="1"
         height="1.5"
@@ -250,6 +250,8 @@
 
     const cameraSwitch = document.getElementById("cameraSwitch");
 
+    const posterPlane = document.getElementById("posterPlane");
+
     const sridevi = document.getElementById("srideviHitbox");
     const anil = document.getElementById("anilHitbox");
 
@@ -263,6 +265,7 @@
 
     let videoOpen = false;
     let switchingCamera = false;
+    let targetVisible = false;
 
     // CAMERA READY
     scene.addEventListener("arReady", () => {
@@ -270,10 +273,7 @@
       cameraSwitch.style.display = "flex";
       cameraSwitch.disabled = false;
 
-      cameraSwitch.title =
-        window.mrIndiaFacingMode === "environment"
-          ? "Switch to front camera"
-          : "Switch to rear camera";
+      switchingCamera = false;
 
     });
 
@@ -289,7 +289,6 @@
 
       const arSystem = scene.systems["mindar-image-system"];
 
-      // Change camera preference
       window.mrIndiaFacingMode =
         window.mrIndiaFacingMode === "environment"
           ? "user"
@@ -297,10 +296,7 @@
 
       try {
 
-        // Stop the existing camera and AR session
         arSystem.stop();
-
-        // Restart MindAR with the selected camera
         arSystem.start();
 
       } catch (error) {
@@ -316,20 +312,10 @@
 
     });
 
-    // CAMERA RESTARTED
-    scene.addEventListener("arReady", () => {
-
-      switchingCamera = false;
-      cameraSwitch.disabled = false;
-
-      message.textContent = "SCAN THE MR. INDIA POSTER";
-
-    });
-
     // SRIDEVI INTERACTION
     sridevi.addEventListener("click", async () => {
 
-      if (videoOpen) return;
+      if (videoOpen || !targetVisible) return;
 
       videoOpen = true;
       video.currentTime = 0;
@@ -366,7 +352,7 @@
     // ANIL KAPOOR INTERACTION
     anil.addEventListener("click", () => {
 
-      if (videoOpen) return;
+      if (videoOpen || !targetVisible) return;
 
       message.textContent = "ANIL KAPOOR SELECTED";
 
@@ -389,7 +375,9 @@
       videoOpen = false;
 
       message.style.display = "block";
-      message.textContent = "CHOOSE A CHARACTER";
+      message.textContent = targetVisible
+        ? "CHOOSE A CHARACTER"
+        : "SCAN THE MR. INDIA POSTER";
 
     }
 
@@ -400,6 +388,18 @@
     // POSTER DETECTED
     target.addEventListener("targetFound", () => {
 
+      targetVisible = true;
+
+      posterPlane.removeAttribute("animation");
+
+      posterPlane.setAttribute("animation", {
+        property: "scale",
+        from: "1 1 1",
+        to: "1.12 1.12 1",
+        dur: 900,
+        easing: "easeOutCubic"
+      });
+
       if (!videoOpen) {
         message.textContent = "CHOOSE A CHARACTER";
       }
@@ -408,6 +408,11 @@
 
     // POSTER LOST
     target.addEventListener("targetLost", () => {
+
+      targetVisible = false;
+
+      posterPlane.removeAttribute("animation");
+      posterPlane.setAttribute("scale", "1 1 1");
 
       if (videoOpen) {
         closeExperience();
