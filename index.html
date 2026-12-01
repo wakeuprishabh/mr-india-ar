@@ -149,6 +149,46 @@
     #videoScreen.playing #closeVideo {
       display: block;
     }
+
+    /* ANIL CENTRE HOTSPOT */
+
+    #anilContinue {
+      display: none;
+      position: absolute;
+      z-index: 120;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      border: 2px solid #FFD447;
+      background: rgba(0,0,0,0.35);
+      color: #FFD447;
+      font-size: 32px;
+      cursor: pointer;
+      touch-action: manipulation;
+      box-shadow: 0 0 18px rgba(255,212,71,0.7);
+    }
+
+    #anilContinue.visible {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: hotspotPulse 1.2s infinite alternate;
+    }
+
+    @keyframes hotspotPulse {
+      from {
+        box-shadow: 0 0 10px rgba(255,212,71,0.4);
+        transform: translate(-50%, -50%) scale(1);
+      }
+
+      to {
+        box-shadow: 0 0 30px rgba(255,212,71,0.9);
+        transform: translate(-50%, -50%) scale(1.12);
+      }
+    }
   </style>
 </head>
 
@@ -175,6 +215,12 @@
     </video>
 
     <button id="closeVideo">← BACK TO POSTER</button>
+
+    <!-- ANIL CONTINUE HOTSPOT -->
+
+    <button id="anilContinue" aria-label="Continue scene">
+      ✦
+    </button>
 
   </div>
 
@@ -271,7 +317,9 @@
 
     const video = document.getElementById("experienceVideo");
     const screen = document.getElementById("videoScreen");
+
     const closeButton = document.getElementById("closeVideo");
+    const anilContinue = document.getElementById("anilContinue");
 
     const message = document.getElementById("message");
 
@@ -281,6 +329,17 @@
     let switchingCamera = false;
     let targetVisible = false;
     let directClickInstalled = false;
+
+    // ANIL VIDEO SEQUENCE
+
+    const anilVideos = [
+      "./part1.mp4",
+      "./part2.mp4",
+      "./part4.mp4"
+    ];
+
+    let anilSequence = false;
+    let anilPart = 0;
 
     // SAVE ORIGINAL POSTER TRANSFORM
 
@@ -354,6 +413,7 @@
       console.log("SRIDEVI CLICKED");
 
       videoOpen = true;
+      anilSequence = false;
 
       message.textContent = "ENTERING SEEMA'S WORLD";
 
@@ -406,8 +466,6 @@
             1
           );
 
-          // Smooth cinematic easing
-
           const eased = 1 - Math.pow(1 - progress, 4);
 
           object.position.lerpVectors(
@@ -423,13 +481,9 @@
           );
 
           if (progress < 1) {
-
             requestAnimationFrame(animateZoom);
-
           } else {
-
             resolve();
-
           }
 
         }
@@ -438,26 +492,25 @@
 
       });
 
-      // VIDEO TRANSITION
+      // PLAY SRIDEVI VIDEO
+
+      video.src = "./sridevivideo.mp4";
+      video.load();
 
       video.currentTime = 0;
 
       screen.classList.add("active");
       screen.classList.remove("zooming", "playing");
 
+      anilContinue.classList.remove("visible");
+
       video.addEventListener("playing", () => {
-
         screen.classList.add("playing");
-
       }, { once: true });
 
       requestAnimationFrame(() => {
-
         screen.classList.add("zooming");
-
       });
-
-      // PLAY VIDEO
 
       try {
 
@@ -467,9 +520,7 @@
 
       } catch (error) {
 
-        console.error("VIDEO PLAYBACK ERROR:", error);
-
-        message.textContent = "VIDEO COULD NOT PLAY";
+        console.error("SRIDEVI VIDEO PLAYBACK ERROR:", error);
 
         closeExperience();
 
@@ -479,15 +530,104 @@
 
     // ANIL INTERACTION
 
-    function selectAnil() {
+    async function selectAnil() {
 
       if (videoOpen) return;
 
       console.log("ANIL KAPOOR CLICKED");
 
-      message.textContent = "ANIL KAPOOR SELECTED";
+      videoOpen = true;
+      anilSequence = true;
+      anilPart = 0;
+
+      message.textContent = "ENTERING ANIL'S WORLD";
+
+      message.style.display = "none";
+
+      // Stop poster animation
+
+      posterContent.removeAttribute("animation");
+
+      // Show video screen
+
+      screen.classList.add("active");
+      screen.classList.remove("zooming", "playing");
+
+      anilContinue.classList.remove("visible");
+
+      // Load first Anil video
+
+      video.src = anilVideos[0];
+      video.load();
+
+      video.currentTime = 0;
+
+      // Play first part
+
+      requestAnimationFrame(() => {
+        screen.classList.add("zooming");
+      });
+
+      try {
+
+        await video.play();
+
+        screen.classList.add("playing");
+
+        console.log("ANIL PART 1 PLAYING");
+
+      } catch (error) {
+
+        console.error("ANIL VIDEO PLAYBACK ERROR:", error);
+
+        closeExperience();
+
+      }
 
     }
+
+    // ANIL CENTRE HOTSPOT
+
+    anilContinue.addEventListener("click", async () => {
+
+      if (!anilSequence || !videoOpen) return;
+
+      console.log("ANIL CONTINUE CLICKED");
+
+      anilContinue.classList.remove("visible");
+
+      // Move to next video
+
+      anilPart++;
+
+      if (anilPart < anilVideos.length) {
+
+        video.pause();
+
+        video.src = anilVideos[anilPart];
+        video.load();
+
+        video.currentTime = 0;
+
+        try {
+
+          await video.play();
+
+          screen.classList.add("playing");
+
+          console.log("ANIL PART " + (anilPart + 1) + " PLAYING");
+
+        } catch (error) {
+
+          console.error("ANIL NEXT VIDEO ERROR:", error);
+
+          closeExperience();
+
+        }
+
+      }
+
+    });
 
     // DIRECT THREE.JS CLICK DETECTION
 
@@ -604,6 +744,38 @@
 
     }
 
+    // VIDEO ENDED HANDLER
+
+    video.addEventListener("ended", () => {
+
+      if (!anilSequence) {
+
+        // Normal Sridevi video ending
+
+        closeExperience();
+
+        return;
+
+      }
+
+      console.log("ANIL PART " + (anilPart + 1) + " ENDED");
+
+      if (anilPart < 2) {
+
+        // Show centre hotspot between clips
+
+        anilContinue.classList.add("visible");
+
+      } else {
+
+        // All three Anil clips have finished
+
+        closeExperience();
+
+      }
+
+    });
+
     // CLOSE EXPERIENCE AND RESTORE POSTER
 
     function closeExperience() {
@@ -611,11 +783,21 @@
       video.pause();
       video.currentTime = 0;
 
+      anilSequence = false;
+      anilPart = 0;
+
+      anilContinue.classList.remove("visible");
+
       screen.classList.remove(
         "active",
         "zooming",
         "playing"
       );
+
+      // Reset video source for next Sridevi interaction
+
+      video.src = "./sridevivideo.mp4";
+      video.load();
 
       // RESTORE ORIGINAL POSTER POSITION AND SCALE
 
@@ -639,8 +821,6 @@
     }
 
     closeButton.addEventListener("click", closeExperience);
-
-    video.addEventListener("ended", closeExperience);
 
     // POSTER DETECTED
 
