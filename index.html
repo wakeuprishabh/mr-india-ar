@@ -19,14 +19,8 @@
     navigator.mediaDevices.getUserMedia = function (constraints) {
       if (constraints && constraints.video) {
         const updated = { ...constraints };
-        updated.video = constraints.video === true
-          ? {}
-          : { ...constraints.video };
-
-        updated.video.facingMode = {
-          ideal: window.mrIndiaFacingMode
-        };
-
+        updated.video = constraints.video === true ? {} : { ...constraints.video };
+        updated.video.facingMode = { ideal: window.mrIndiaFacingMode };
         return originalGetUserMedia(updated);
       }
       return originalGetUserMedia(constraints);
@@ -266,8 +260,6 @@
     </video>
 
     <button id="closeVideo">← BACK TO POSTER</button>
-
-    <!-- ANIL CONTINUE HOTSPOT -->
     <button id="anilContinue" aria-label="Continue scene">✦</button>
   </div>
 
@@ -277,7 +269,6 @@
       id="mogamboThroneImage"
       src="./mogambo-throne.png"
       alt="Mogambo seated on his throne">
-
     <button id="mogamboExit" type="button">EXIT</button>
   </div>
 
@@ -294,13 +285,8 @@
       <img id="poster" src="./poster.jpg">
     </a-assets>
 
-    <!-- CAMERA -->
-    <a-camera
-      position="0 0 0"
-      look-controls="enabled: false">
-    </a-camera>
+    <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
 
-    <!-- IMAGE TARGET -->
     <a-entity mindar-image-target="targetIndex: 0">
       <a-entity id="posterContent">
 
@@ -352,7 +338,6 @@
 
   <!-- JAVASCRIPT -->
   <script>
-
     const scene = document.querySelector("a-scene");
     const cameraSwitch = document.getElementById("cameraSwitch");
     const posterContent = document.getElementById("posterContent");
@@ -367,13 +352,9 @@
     const anilContinue = document.getElementById("anilContinue");
     const message = document.getElementById("message");
 
-    // MOGAMBO ENDING ELEMENTS
     const mogamboScreen = document.getElementById("mogamboScreen");
     const mogamboExit = document.getElementById("mogamboExit");
     const mogamboAudio = document.getElementById("mogamboAudio");
-
-    let mogamboUnlocked = false;
-    let mogamboUnlockTimer = null;
 
     const target = document.querySelector("[mindar-image-target]");
 
@@ -381,6 +362,11 @@
     let switchingCamera = false;
     let targetVisible = false;
     let directClickInstalled = false;
+
+    let mogamboUnlocked = false;
+    let mogamboUnlockTimer = null;
+    let mogamboRevealTimer = null;
+    let mogamboExitTimer = null;
 
     // ANIL VIDEO SEQUENCE
     const anilVideos = [
@@ -428,7 +414,6 @@
         await arSystem.stop();
         await new Promise(resolve => setTimeout(resolve, 500));
         await arSystem.start();
-
         console.log("CAMERA SWITCHED");
       } catch (error) {
         console.error("CAMERA SWITCH ERROR:", error);
@@ -443,25 +428,18 @@
       if (videoOpen) return;
 
       console.log("SRIDEVI CLICKED");
-
       videoOpen = true;
       anilSequence = false;
-
       message.textContent = "ENTERING SEEMA'S WORLD";
 
-      // Save original position and scale
       const object = posterContent.object3D;
       originalPosition = object.position.clone();
       originalScale = object.scale.clone();
 
-      // Stop the normal poster enlargement animation
       posterContent.removeAttribute("animation");
 
-      // SRIDEVI FACE POSITION ON THE POSTER
       const faceX = -0.28;
       const faceY = 0.34;
-
-      // CINEMATIC ZOOM SETTINGS
       const zoomScale = 4.5;
       const duration = 1300;
 
@@ -482,27 +460,13 @@
 
       const startTime = performance.now();
 
-      // ANIMATE ZOOM
       await new Promise(resolve => {
         function animateZoom(now) {
-          const progress = Math.min(
-            (now - startTime) / duration,
-            1
-          );
-
+          const progress = Math.min((now - startTime) / duration, 1);
           const eased = 1 - Math.pow(1 - progress, 4);
 
-          object.position.lerpVectors(
-            startPosition,
-            endPosition,
-            eased
-          );
-
-          object.scale.lerpVectors(
-            startScale,
-            endScale,
-            eased
-          );
+          object.position.lerpVectors(startPosition, endPosition, eased);
+          object.scale.lerpVectors(startScale, endScale, eased);
 
           if (progress < 1) {
             requestAnimationFrame(animateZoom);
@@ -510,18 +474,15 @@
             resolve();
           }
         }
-
         requestAnimationFrame(animateZoom);
       });
 
-      // PLAY SRIDEVI VIDEO
       video.src = "./sridevivideo.mp4";
       video.load();
       video.currentTime = 0;
 
       screen.classList.add("active");
       screen.classList.remove("zooming", "playing");
-
       anilContinue.classList.remove("visible");
 
       video.addEventListener("playing", () => {
@@ -554,21 +515,16 @@
       message.textContent = "ENTERING ANIL'S WORLD";
       message.style.display = "none";
 
-      // Stop poster animation
       posterContent.removeAttribute("animation");
 
-      // Show video screen
       screen.classList.add("active");
       screen.classList.remove("zooming", "playing");
-
       anilContinue.classList.remove("visible");
 
-      // Load first Anil video
       video.src = anilVideos[0];
       video.load();
       video.currentTime = 0;
 
-      // Play first part
       requestAnimationFrame(() => {
         screen.classList.add("zooming");
       });
@@ -590,7 +546,6 @@
       console.log("ANIL CONTINUE CLICKED");
       anilContinue.classList.remove("visible");
 
-      // Move to next video
       anilPart++;
 
       if (anilPart < anilVideos.length) {
@@ -636,32 +591,18 @@
           event.clientX > rect.right ||
           event.clientY < rect.top ||
           event.clientY > rect.bottom
-        ) {
-          return;
-        }
+        ) return;
 
-        // Convert screen position to Three.js coordinates
-        pointer.x =
-          ((event.clientX - rect.left) / rect.width) * 2 - 1;
-
-        pointer.y =
-          -((event.clientY - rect.top) / rect.height) * 2 + 1;
+        pointer.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+        pointer.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
 
         scene.object3D.updateMatrixWorld(true);
         scene.camera.updateMatrixWorld(true);
 
         raycaster.setFromCamera(pointer, scene.camera);
 
-        // Check character hitboxes
-        const srideviHits = raycaster.intersectObject(
-          sridevi.object3D,
-          true
-        );
-
-        const anilHits = raycaster.intersectObject(
-          anil.object3D,
-          true
-        );
+        const srideviHits = raycaster.intersectObject(sridevi.object3D, true);
+        const anilHits = raycaster.intersectObject(anil.object3D, true);
 
         const srideviDistance = srideviHits.length
           ? srideviHits[0].distance
@@ -671,12 +612,7 @@
           ? anilHits[0].distance
           : Infinity;
 
-        if (
-          srideviDistance === Infinity &&
-          anilDistance === Infinity
-        ) {
-          return;
-        }
+        if (srideviDistance === Infinity && anilDistance === Infinity) return;
 
         if (srideviDistance < anilDistance) {
           console.log("DIRECT CLICK: SRIDEVI");
@@ -695,17 +631,12 @@
     if (scene.hasLoaded) {
       installDirectClickDetection();
     } else {
-      scene.addEventListener(
-        "loaded",
-        installDirectClickDetection,
-        { once: true }
-      );
+      scene.addEventListener("loaded", installDirectClickDetection, { once: true });
     }
 
     // VIDEO ENDED HANDLER
     video.addEventListener("ended", () => {
       if (!anilSequence) {
-        // Normal Sridevi video ending
         closeExperience();
         return;
       }
@@ -713,17 +644,15 @@
       console.log("ANIL PART " + (anilPart + 1) + " ENDED");
 
       if (anilPart < 2) {
-        // Show centre hotspot between clips
         anilContinue.classList.add("visible");
       } else {
-        // All three Anil clips have finished: enter Mogambo's ending
+        // Third Anil clip ends: start Mogambo sequence.
         startMogamboEnding();
       }
     });
 
-    // MOGAMBO THRONE REVEAL + PLAYFUL EXIT BUTTON
+    // MOGAMBO EXIT BUTTON MOVEMENT
     function moveMogamboExit() {
-      // Keep the button safely inside the screen while it dodges.
       const marginX = 18;
       const x = marginX + Math.random() * (100 - marginX * 2);
       const y = 18 + Math.random() * 64;
@@ -733,6 +662,7 @@
       mogamboExit.style.transform = "translate(-50%, -50%)";
     }
 
+    // MOGAMBO THRONE ENDING
     function startMogamboEnding() {
       video.pause();
       video.currentTime = 0;
@@ -748,37 +678,37 @@
       mogamboExit.style.left = "50%";
       mogamboExit.style.top = "82%";
 
-      if (mogamboUnlockTimer) {
-        clearTimeout(mogamboUnlockTimer);
-        mogamboUnlockTimer = null;
-      }
+      clearTimeout(mogamboUnlockTimer);
+      clearTimeout(mogamboRevealTimer);
+      clearTimeout(mogamboExitTimer);
 
       mogamboScreen.classList.remove("revealed");
       mogamboScreen.classList.add("active");
       message.style.display = "none";
 
-      // Fade up from black, then slowly push in while keeping the full throne shot.
-      requestAnimationFrame(() => {
+      // Hold a completely black screen for 2.5 seconds.
+      mogamboRevealTimer = setTimeout(() => {
         requestAnimationFrame(() => {
           mogamboScreen.classList.add("revealed");
         });
-      });
+      }, 2500);
 
-      // Reveal EXIT after the slow throne zoom has settled.
-      setTimeout(() => {
+      // Show EXIT after the black hold and 6-second throne reveal.
+      mogamboExitTimer = setTimeout(() => {
         mogamboExit.classList.add("visible");
         moveMogamboExit();
 
-        // The button dodges for 2.8 seconds, then stays still and becomes clickable.
+        // Button dodges for 2.8 seconds, then becomes clickable.
         mogamboUnlockTimer = setTimeout(() => {
           mogamboUnlocked = true;
           mogamboExit.style.left = "50%";
           mogamboExit.style.top = "82%";
           mogamboExit.textContent = "EXIT";
         }, 2800);
-      }, 6000);
+      }, 8500);
     }
 
+    // EXIT DODGES THE POINTER
     mogamboExit.addEventListener("pointerenter", () => {
       if (!mogamboUnlocked) moveMogamboExit();
     });
@@ -790,6 +720,7 @@
       }
     });
 
+    // PLAY MOGAMBO AUDIO
     mogamboExit.addEventListener("click", async () => {
       if (!mogamboUnlocked) {
         moveMogamboExit();
@@ -800,7 +731,6 @@
       mogamboExit.textContent = "MOGAMBO...";
 
       try {
-        // A user click allows the browser to start audio playback.
         mogamboAudio.currentTime = 0;
         await mogamboAudio.play();
         mogamboAudio.onended = () => closeExperience();
@@ -816,36 +746,28 @@
       video.pause();
       video.currentTime = 0;
 
-      // Stop and hide the Mogambo ending if it is open.
       mogamboAudio.pause();
       mogamboAudio.currentTime = 0;
       mogamboAudio.onended = null;
+
       mogamboScreen.classList.remove("active", "revealed");
       mogamboExit.classList.remove("visible");
       mogamboExit.disabled = false;
       mogamboUnlocked = false;
 
-      if (mogamboUnlockTimer) {
-        clearTimeout(mogamboUnlockTimer);
-        mogamboUnlockTimer = null;
-      }
+      clearTimeout(mogamboUnlockTimer);
+      clearTimeout(mogamboRevealTimer);
+      clearTimeout(mogamboExitTimer);
 
       anilSequence = false;
       anilPart = 0;
-
       anilContinue.classList.remove("visible");
 
-      screen.classList.remove(
-        "active",
-        "zooming",
-        "playing"
-      );
+      screen.classList.remove("active", "zooming", "playing");
 
-      // Reset video source for next Sridevi interaction
       video.src = "./sridevivideo.mp4";
       video.load();
 
-      // RESTORE ORIGINAL POSTER POSITION AND SCALE
       if (originalPosition && originalScale) {
         const object = posterContent.object3D;
         object.position.copy(originalPosition);
@@ -887,7 +809,6 @@
       console.log("POSTER LOST");
       targetVisible = false;
 
-      // DO NOT INTERRUPT CINEMATIC ZOOM
       if (!videoOpen) {
         posterContent.removeAttribute("animation");
         posterContent.setAttribute("scale", "1 1 1");
@@ -902,7 +823,6 @@
       switchingCamera = false;
       cameraSwitch.disabled = false;
     });
-
   </script>
 
 </body>
