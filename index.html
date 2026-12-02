@@ -9,7 +9,6 @@
   <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
 
-  <!-- CAMERA SELECTION -->
   <script>
     window.mrIndiaFacingMode = "environment";
 
@@ -19,16 +18,25 @@
     navigator.mediaDevices.getUserMedia = function (constraints) {
       if (constraints && constraints.video) {
         const updated = { ...constraints };
-        updated.video = constraints.video === true ? {} : { ...constraints.video };
-        updated.video.facingMode = { ideal: window.mrIndiaFacingMode };
+        updated.video = constraints.video === true
+          ? {}
+          : { ...constraints.video };
+
+        updated.video.facingMode = {
+          ideal: window.mrIndiaFacingMode
+        };
+
         return originalGetUserMedia(updated);
       }
+
       return originalGetUserMedia(constraints);
     };
   </script>
 
   <style>
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
     body {
       margin: 0;
@@ -49,7 +57,6 @@
       pointer-events: none;
     }
 
-    /* CAMERA SWITCH */
     #cameraSwitch {
       position: fixed;
       bottom: 28px;
@@ -69,9 +76,12 @@
       touch-action: manipulation;
     }
 
-    #cameraSwitch:disabled { opacity: 0.5; }
+    #cameraSwitch:disabled {
+      opacity: 0.5;
+    }
 
     /* VIDEO SCREEN */
+
     #videoScreen {
       position: fixed;
       inset: 0;
@@ -101,9 +111,19 @@
     }
 
     @keyframes zoomIntoVideo {
-      0% { transform: scale(0.12); opacity: 0; }
-      45% { opacity: 1; }
-      100% { transform: scale(1); opacity: 1; }
+      0% {
+        transform: scale(0.12);
+        opacity: 0;
+      }
+
+      45% {
+        opacity: 1;
+      }
+
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
     }
 
     #closeVideo {
@@ -121,9 +141,12 @@
       cursor: pointer;
     }
 
-    #videoScreen.playing #closeVideo { display: block; }
+    #videoScreen.playing #closeVideo {
+      display: block;
+    }
 
     /* ANIL CENTRE HOTSPOT */
+
     #anilContinue {
       display: none;
       position: absolute;
@@ -155,6 +178,7 @@
         box-shadow: 0 0 10px rgba(255,212,71,0.4);
         transform: translate(-50%, -50%) scale(1);
       }
+
       to {
         box-shadow: 0 0 30px rgba(255,212,71,0.9);
         transform: translate(-50%, -50%) scale(1.12);
@@ -162,82 +186,78 @@
     }
 
     /* MOGAMBO ENDING */
+
     #mogamboScreen {
-      display: none;
       position: fixed;
       inset: 0;
       z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
       overflow: hidden;
       background: #000;
       opacity: 0;
-      transition: opacity 900ms ease;
+      transition: opacity 1s ease;
     }
 
     #mogamboScreen.active {
       display: flex;
-      align-items: center;
-      justify-content: center;
     }
 
-    #mogamboScreen.revealed { opacity: 1; }
+    #mogamboScreen.revealed {
+      opacity: 1;
+    }
 
-    #mogamboThroneImage {
+    #mogamboImage {
       width: 100%;
       height: 100%;
       object-fit: contain;
-      background: #000;
       opacity: 0;
       transform: scale(1);
+      transition: opacity 1.4s ease;
     }
 
-    #mogamboScreen.revealed #mogamboThroneImage {
-      animation: mogamboThronePush 6s cubic-bezier(.2,.65,.25,1) forwards;
+    #mogamboScreen.revealed #mogamboImage {
+      opacity: 1;
+      animation: mogamboReveal 6s ease-out forwards;
     }
 
-    @keyframes mogamboThronePush {
-      from { transform: scale(1); opacity: 0; }
-      15% { opacity: 1; }
-      to { transform: scale(1.075); opacity: 1; }
+    @keyframes mogamboReveal {
+      from {
+        transform: scale(1);
+      }
+
+      to {
+        transform: scale(1.075);
+      }
     }
 
     #mogamboExit {
-      display: none;
       position: absolute;
+      z-index: 210;
+      bottom: 8%;
       left: 50%;
-      top: 82%;
-      transform: translate(-50%, -50%);
-      min-width: 145px;
-      padding: 14px 30px;
-      border: 3px ridge #d6ad52;
-      border-radius: 7px;
-      color: #ffe7a0;
-      background:
-        repeating-linear-gradient(45deg, rgba(255,220,130,.12) 0 3px, transparent 3px 6px),
-        linear-gradient(135deg, #3c260d, #120d08 55%, #49300e);
-      box-shadow: 0 0 18px rgba(255,190,65,.45), inset 0 0 10px rgba(255,220,140,.18);
-      font-weight: 900;
-      font-size: 17px;
+      transform: translateX(-50%);
+      display: none;
+      padding: 14px 34px;
+      border: 2px solid #FFD447;
+      border-radius: 30px;
+      background: rgba(0,0,0,.82);
+      color: #FFD447;
+      font-size: 18px;
+      font-weight: bold;
       letter-spacing: 3px;
       cursor: pointer;
-      z-index: 210;
-      touch-action: none;
-      user-select: none;
-      opacity: 0;
+      box-shadow: 0 0 22px rgba(255,212,71,.55);
+      touch-action: manipulation;
     }
 
     #mogamboExit.visible {
       display: block;
-      animation: exitPop 450ms cubic-bezier(.2,.8,.2,1) forwards;
     }
 
-    #mogamboExit:disabled {
-      opacity: .65;
-      cursor: default;
-    }
-
-    @keyframes exitPop {
-      from { opacity: 0; scale: .65; }
-      to { opacity: 1; scale: 1; }
+    #mogamboExit.locked {
+      pointer-events: none;
     }
   </style>
 </head>
@@ -246,11 +266,14 @@
 
   <div id="message">SCAN THE MR. INDIA POSTER</div>
 
-  <!-- CAMERA SWITCH -->
-  <button id="cameraSwitch" aria-label="Switch camera">⇄</button>
+  <button id="cameraSwitch" aria-label="Switch camera">
+    ⇄
+  </button>
 
   <!-- VIDEO SCREEN -->
+
   <div id="videoScreen">
+
     <video
       id="experienceVideo"
       src="./sridevivideo.mp4"
@@ -260,21 +283,32 @@
     </video>
 
     <button id="closeVideo">← BACK TO POSTER</button>
-    <button id="anilContinue" aria-label="Continue scene">✦</button>
+
+    <button id="anilContinue" aria-label="Continue scene">
+      ✦
+    </button>
+
   </div>
 
   <!-- MOGAMBO ENDING SCREEN -->
-  <div id="mogamboScreen" aria-label="Mogambo throne scene">
+
+  <div id="mogamboScreen" aria-hidden="true">
     <img
-      id="mogamboThroneImage"
+      id="mogamboImage"
       src="./mogambo-throne.png"
       alt="Mogambo seated on his throne">
-    <button id="mogamboExit" type="button">EXIT</button>
+
+    <button id="mogamboExit" class="locked">EXIT</button>
   </div>
 
-  <audio id="mogamboAudio" src="./mogamboaudio.mp3" preload="auto"></audio>
+  <audio
+    id="mogamboAudio"
+    src="./mogamboaudio.mp3"
+    preload="auto">
+  </audio>
 
   <!-- AR SCENE -->
+
   <a-scene
     mindar-image="imageTargetSrc: ./mrindia.mind; filterMinCF: 0.0001; filterBeta: 0.001;"
     color-space="sRGB"
@@ -285,12 +319,17 @@
       <img id="poster" src="./poster.jpg">
     </a-assets>
 
-    <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
+    <a-camera
+      position="0 0 0"
+      look-controls="enabled: false">
+    </a-camera>
 
     <a-entity mindar-image-target="targetIndex: 0">
+
       <a-entity id="posterContent">
 
         <!-- POSTER -->
+
         <a-plane
           id="posterPlane"
           src="#poster"
@@ -300,6 +339,7 @@
         </a-plane>
 
         <!-- SRIDEVI HITBOX -->
+
         <a-sphere
           id="srideviHitbox"
           radius="0.13"
@@ -308,6 +348,7 @@
         </a-sphere>
 
         <!-- SRIDEVI MARKER -->
+
         <a-entity
           id="srideviMarker"
           geometry="primitive: ring; radiusInner: 0.075; radiusOuter: 0.09"
@@ -317,6 +358,7 @@
         </a-entity>
 
         <!-- ANIL HITBOX -->
+
         <a-sphere
           id="anilHitbox"
           radius="0.13"
@@ -325,6 +367,7 @@
         </a-sphere>
 
         <!-- ANIL MARKER -->
+
         <a-entity
           id="anilMarker"
           geometry="primitive: ring; radiusInner: 0.075; radiusOuter: 0.09"
@@ -333,12 +376,17 @@
         </a-entity>
 
       </a-entity>
+
     </a-entity>
+
   </a-scene>
 
   <!-- JAVASCRIPT -->
+
   <script>
+
     const scene = document.querySelector("a-scene");
+
     const cameraSwitch = document.getElementById("cameraSwitch");
     const posterContent = document.getElementById("posterContent");
 
@@ -350,11 +398,16 @@
 
     const closeButton = document.getElementById("closeVideo");
     const anilContinue = document.getElementById("anilContinue");
+
     const message = document.getElementById("message");
 
     const mogamboScreen = document.getElementById("mogamboScreen");
     const mogamboExit = document.getElementById("mogamboExit");
     const mogamboAudio = document.getElementById("mogamboAudio");
+
+    let mogamboTimers = [];
+    let mogamboExitUnlocked = false;
+    let mogamboEndingActive = false;
 
     const target = document.querySelector("[mindar-image-target]");
 
@@ -363,12 +416,8 @@
     let targetVisible = false;
     let directClickInstalled = false;
 
-    let mogamboUnlocked = false;
-    let mogamboUnlockTimer = null;
-    let mogamboRevealTimer = null;
-    let mogamboExitTimer = null;
-
     // ANIL VIDEO SEQUENCE
+
     const anilVideos = [
       "./part1.mp4",
       "./part2.mp4",
@@ -379,13 +428,17 @@
     let anilPart = 0;
 
     // SAVE ORIGINAL POSTER TRANSFORM
+
     let originalPosition = null;
     let originalScale = null;
 
     // CAMERA READY
+
     scene.addEventListener("arReady", () => {
+
       cameraSwitch.style.display = "flex";
       cameraSwitch.disabled = false;
+
       switchingCamera = false;
 
       console.log("CAMERA READY");
@@ -393,14 +446,18 @@
       message.textContent = targetVisible
         ? "CHOOSE A CHARACTER"
         : "SCAN THE MR. INDIA POSTER";
+
     });
 
     // CAMERA SWITCH
+
     cameraSwitch.addEventListener("click", async () => {
+
       if (switchingCamera || videoOpen) return;
 
       switchingCamera = true;
       cameraSwitch.disabled = true;
+
       message.textContent = "SWITCHING CAMERA...";
 
       const arSystem = scene.systems["mindar-image-system"];
@@ -411,28 +468,43 @@
           : "environment";
 
       try {
+
         await arSystem.stop();
+
         await new Promise(resolve => setTimeout(resolve, 500));
+
         await arSystem.start();
+
         console.log("CAMERA SWITCHED");
+
       } catch (error) {
+
         console.error("CAMERA SWITCH ERROR:", error);
+
         message.textContent = "CAMERA SWITCH FAILED";
+
         switchingCamera = false;
         cameraSwitch.disabled = false;
+
       }
+
     });
 
     // SRIDEVI CINEMATIC ZOOM
+
     async function openSridevi() {
+
       if (videoOpen) return;
 
       console.log("SRIDEVI CLICKED");
+
       videoOpen = true;
       anilSequence = false;
+
       message.textContent = "ENTERING SEEMA'S WORLD";
 
       const object = posterContent.object3D;
+
       originalPosition = object.position.clone();
       originalScale = object.scale.clone();
 
@@ -440,6 +512,7 @@
 
       const faceX = -0.28;
       const faceY = 0.34;
+
       const zoomScale = 4.5;
       const duration = 1300;
 
@@ -461,21 +534,41 @@
       const startTime = performance.now();
 
       await new Promise(resolve => {
+
         function animateZoom(now) {
-          const progress = Math.min((now - startTime) / duration, 1);
+
+          const progress = Math.min(
+            (now - startTime) / duration,
+            1
+          );
+
           const eased = 1 - Math.pow(1 - progress, 4);
 
-          object.position.lerpVectors(startPosition, endPosition, eased);
-          object.scale.lerpVectors(startScale, endScale, eased);
+          object.position.lerpVectors(
+            startPosition,
+            endPosition,
+            eased
+          );
+
+          object.scale.lerpVectors(
+            startScale,
+            endScale,
+            eased
+          );
 
           if (progress < 1) {
             requestAnimationFrame(animateZoom);
           } else {
             resolve();
           }
+
         }
+
         requestAnimationFrame(animateZoom);
+
       });
+
+      // PLAY SRIDEVI VIDEO
 
       video.src = "./sridevivideo.mp4";
       video.load();
@@ -483,6 +576,7 @@
 
       screen.classList.add("active");
       screen.classList.remove("zooming", "playing");
+
       anilContinue.classList.remove("visible");
 
       video.addEventListener("playing", () => {
@@ -494,16 +588,25 @@
       });
 
       try {
+
         await video.play();
+
         message.style.display = "none";
+
       } catch (error) {
+
         console.error("SRIDEVI VIDEO PLAYBACK ERROR:", error);
+
         closeExperience();
+
       }
+
     }
 
     // ANIL INTERACTION
+
     async function selectAnil() {
+
       if (videoOpen) return;
 
       console.log("ANIL KAPOOR CLICKED");
@@ -519,6 +622,7 @@
 
       screen.classList.add("active");
       screen.classList.remove("zooming", "playing");
+
       anilContinue.classList.remove("visible");
 
       video.src = anilVideos[0];
@@ -530,51 +634,79 @@
       });
 
       try {
+
         await video.play();
+
         screen.classList.add("playing");
+
         console.log("ANIL PART 1 PLAYING");
+
       } catch (error) {
+
         console.error("ANIL VIDEO PLAYBACK ERROR:", error);
+
         closeExperience();
+
       }
+
     }
 
     // ANIL CENTRE HOTSPOT
+
     anilContinue.addEventListener("click", async () => {
+
       if (!anilSequence || !videoOpen) return;
 
       console.log("ANIL CONTINUE CLICKED");
+
       anilContinue.classList.remove("visible");
 
       anilPart++;
 
       if (anilPart < anilVideos.length) {
+
         video.pause();
+
         video.src = anilVideos[anilPart];
         video.load();
         video.currentTime = 0;
 
         try {
+
           await video.play();
+
           screen.classList.add("playing");
+
           console.log("ANIL PART " + (anilPart + 1) + " PLAYING");
+
         } catch (error) {
+
           console.error("ANIL NEXT VIDEO ERROR:", error);
+
           closeExperience();
+
         }
+
       }
+
     });
 
     // DIRECT THREE.JS CLICK DETECTION
+
     function installDirectClickDetection() {
+
       if (directClickInstalled) return;
 
       if (!scene.renderer || !scene.camera) {
+
         console.error("THREE.JS NOT READY");
+
         return;
+
       }
 
       const canvas = scene.renderer.domElement;
+
       const raycaster = new THREE.Raycaster();
       const pointer = new THREE.Vector2();
 
@@ -582,6 +714,7 @@
       canvas.style.touchAction = "manipulation";
 
       canvas.addEventListener("pointerdown", (event) => {
+
         if (videoOpen || switchingCamera) return;
 
         const rect = canvas.getBoundingClientRect();
@@ -591,18 +724,30 @@
           event.clientX > rect.right ||
           event.clientY < rect.top ||
           event.clientY > rect.bottom
-        ) return;
+        ) {
+          return;
+        }
 
-        pointer.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
-        pointer.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
+        pointer.x =
+          ((event.clientX - rect.left) / rect.width) * 2 - 1;
+
+        pointer.y =
+          -((event.clientY - rect.top) / rect.height) * 2 + 1;
 
         scene.object3D.updateMatrixWorld(true);
         scene.camera.updateMatrixWorld(true);
 
         raycaster.setFromCamera(pointer, scene.camera);
 
-        const srideviHits = raycaster.intersectObject(sridevi.object3D, true);
-        const anilHits = raycaster.intersectObject(anil.object3D, true);
+        const srideviHits = raycaster.intersectObject(
+          sridevi.object3D,
+          true
+        );
+
+        const anilHits = raycaster.intersectObject(
+          anil.object3D,
+          true
+        );
 
         const srideviDistance = srideviHits.length
           ? srideviHits[0].distance
@@ -612,184 +757,329 @@
           ? anilHits[0].distance
           : Infinity;
 
-        if (srideviDistance === Infinity && anilDistance === Infinity) return;
+        if (
+          srideviDistance === Infinity &&
+          anilDistance === Infinity
+        ) {
+          return;
+        }
 
         if (srideviDistance < anilDistance) {
+
           console.log("DIRECT CLICK: SRIDEVI");
           openSridevi();
+
         } else {
+
           console.log("DIRECT CLICK: ANIL");
           selectAnil();
+
         }
+
       }, true);
 
       directClickInstalled = true;
+
       console.log("DIRECT THREE.JS CLICK DETECTION READY");
+
     }
 
     // INSTALL CLICK DETECTION
+
     if (scene.hasLoaded) {
+
       installDirectClickDetection();
+
     } else {
-      scene.addEventListener("loaded", installDirectClickDetection, { once: true });
+
+      scene.addEventListener(
+        "loaded",
+        installDirectClickDetection,
+        { once: true }
+      );
+
     }
 
     // VIDEO ENDED HANDLER
+
     video.addEventListener("ended", () => {
+
       if (!anilSequence) {
+
         closeExperience();
         return;
+
       }
 
       console.log("ANIL PART " + (anilPart + 1) + " ENDED");
 
       if (anilPart < 2) {
+
         anilContinue.classList.add("visible");
+
       } else {
-        // Third Anil clip ends: start Mogambo sequence.
+
+        // FINAL ANIL CLIP ENDED.
+        // TRANSITION DIRECTLY TO MOGAMBO.
+        // DO NOT RESTORE THE POSTER HERE.
+
         startMogamboEnding();
+
       }
+
     });
 
-    // MOGAMBO EXIT BUTTON MOVEMENT
+    // MOGAMBO ENDING
+
+    function clearMogamboTimers() {
+      mogamboTimers.forEach(timer => {
+        clearTimeout(timer);
+        clearInterval(timer);
+      });
+
+      mogamboTimers = [];
+    }
+
+    function startMogamboEnding() {
+
+      console.log("STARTING MOGAMBO ENDING");
+
+      // Hide video and keep poster hidden behind the ending screen.
+
+      video.pause();
+
+      screen.classList.remove(
+        "active",
+        "zooming",
+        "playing"
+      );
+
+      anilContinue.classList.remove("visible");
+
+      videoOpen = true;
+      anilSequence = false;
+
+      mogamboEndingActive = true;
+      mogamboExitUnlocked = false;
+
+      mogamboAudio.pause();
+      mogamboAudio.currentTime = 0;
+
+      mogamboScreen.classList.remove("revealed");
+
+      mogamboExit.classList.remove("visible");
+      mogamboExit.classList.add("locked");
+
+      mogamboScreen.classList.add("active");
+      mogamboScreen.setAttribute("aria-hidden", "false");
+
+      mogamboExit.textContent = "EXIT";
+      mogamboExit.style.left = "50%";
+      mogamboExit.style.top = "";
+      mogamboExit.style.bottom = "8%";
+      mogamboExit.style.transform = "translateX(-50%)";
+
+      // BLACK SCREEN HOLD: 2.5 SECONDS
+
+      mogamboTimers.push(setTimeout(() => {
+
+        if (!mogamboEndingActive) return;
+
+        mogamboScreen.classList.add("revealed");
+
+      }, 2500));
+
+      // SHOW EXIT AFTER BLACK HOLD + 6 SECOND REVEAL
+
+      mogamboTimers.push(setTimeout(() => {
+
+        if (!mogamboEndingActive) return;
+
+        mogamboExit.classList.add("visible", "locked");
+
+        mogamboExitUnlocked = false;
+
+        moveMogamboExit();
+
+        // EXIT DODGES FOR 2.8 SECONDS
+
+        const dodgeInterval = setInterval(() => {
+
+          if (!mogamboEndingActive || mogamboExitUnlocked) {
+            clearInterval(dodgeInterval);
+            return;
+          }
+
+          moveMogamboExit();
+
+        }, 560);
+
+        mogamboTimers.push(dodgeInterval);
+
+        mogamboTimers.push(setTimeout(() => {
+
+          if (!mogamboEndingActive) return;
+
+          mogamboExitUnlocked = true;
+
+          mogamboExit.classList.remove("locked");
+
+          mogamboExit.style.left = "50%";
+          mogamboExit.style.top = "";
+          mogamboExit.style.bottom = "8%";
+          mogamboExit.style.transform = "translateX(-50%)";
+
+        }, 2800));
+
+      }, 8500));
+
+    }
+
+    // MOVE EXIT BUTTON
+
     function moveMogamboExit() {
-      const marginX = 18;
-      const x = marginX + Math.random() * (100 - marginX * 2);
-      const y = 18 + Math.random() * 64;
+
+      if (!mogamboEndingActive || mogamboExitUnlocked) return;
+
+      const margin = 12;
+
+      const x = margin + Math.random() * (100 - margin * 2);
+      const y = 15 + Math.random() * 65;
 
       mogamboExit.style.left = x + "%";
       mogamboExit.style.top = y + "%";
+      mogamboExit.style.bottom = "auto";
       mogamboExit.style.transform = "translate(-50%, -50%)";
+
     }
 
-    // MOGAMBO THRONE ENDING
-    function startMogamboEnding() {
-      video.pause();
-      video.currentTime = 0;
-      screen.classList.remove("active", "zooming", "playing");
-
-      mogamboAudio.pause();
-      mogamboAudio.currentTime = 0;
-
-      mogamboUnlocked = false;
-      mogamboExit.disabled = false;
-      mogamboExit.textContent = "EXIT";
-      mogamboExit.classList.remove("visible");
-      mogamboExit.style.left = "50%";
-      mogamboExit.style.top = "82%";
-
-      clearTimeout(mogamboUnlockTimer);
-      clearTimeout(mogamboRevealTimer);
-      clearTimeout(mogamboExitTimer);
-
-      mogamboScreen.classList.remove("revealed");
-      mogamboScreen.classList.add("active");
-      message.style.display = "none";
-
-      // Hold a completely black screen for 2.5 seconds.
-      mogamboRevealTimer = setTimeout(() => {
-        requestAnimationFrame(() => {
-          mogamboScreen.classList.add("revealed");
-        });
-      }, 2500);
-
-      // Show EXIT after the black hold and 6-second throne reveal.
-      mogamboExitTimer = setTimeout(() => {
-        mogamboExit.classList.add("visible");
-        moveMogamboExit();
-
-        // Button dodges for 2.8 seconds, then becomes clickable.
-        mogamboUnlockTimer = setTimeout(() => {
-          mogamboUnlocked = true;
-          mogamboExit.style.left = "50%";
-          mogamboExit.style.top = "82%";
-          mogamboExit.textContent = "EXIT";
-        }, 2800);
-      }, 8500);
-    }
-
-    // EXIT DODGES THE POINTER
     mogamboExit.addEventListener("pointerenter", () => {
-      if (!mogamboUnlocked) moveMogamboExit();
+
+      if (mogamboEndingActive && !mogamboExitUnlocked) {
+        moveMogamboExit();
+      }
+
     });
 
     mogamboExit.addEventListener("pointerdown", (event) => {
-      if (!mogamboUnlocked) {
+
+      if (mogamboEndingActive && !mogamboExitUnlocked) {
+
         event.preventDefault();
         moveMogamboExit();
+
       }
+
     });
 
-    // PLAY MOGAMBO AUDIO
-    mogamboExit.addEventListener("click", async () => {
-      if (!mogamboUnlocked) {
-        moveMogamboExit();
-        return;
-      }
+    // CLICK EXIT TO PLAY MOGAMBO AUDIO
 
-      mogamboExit.disabled = true;
-      mogamboExit.textContent = "MOGAMBO...";
+    mogamboExit.addEventListener("click", async () => {
+
+      if (!mogamboEndingActive || !mogamboExitUnlocked) return;
+
+      mogamboExit.classList.remove("visible");
+
+      mogamboAudio.currentTime = 0;
 
       try {
-        mogamboAudio.currentTime = 0;
+
         await mogamboAudio.play();
-        mogamboAudio.onended = () => closeExperience();
+
       } catch (error) {
+
         console.error("MOGAMBO AUDIO PLAYBACK ERROR:", error);
-        mogamboExit.disabled = false;
-        mogamboExit.textContent = "TAP TO RETRY";
+
+        closeExperience();
+
       }
+
+    });
+
+    // AFTER AUDIO, RESTORE POSTER
+
+    mogamboAudio.addEventListener("ended", () => {
+
+      if (mogamboEndingActive) {
+        closeExperience();
+      }
+
     });
 
     // CLOSE EXPERIENCE AND RESTORE POSTER
+
     function closeExperience() {
-      video.pause();
-      video.currentTime = 0;
+
+      clearMogamboTimers();
+
+      mogamboEndingActive = false;
+      mogamboExitUnlocked = false;
+
+      mogamboScreen.classList.remove(
+        "active",
+        "revealed"
+      );
+
+      mogamboScreen.setAttribute("aria-hidden", "true");
+
+      mogamboExit.classList.remove("visible");
+      mogamboExit.classList.add("locked");
 
       mogamboAudio.pause();
       mogamboAudio.currentTime = 0;
-      mogamboAudio.onended = null;
 
-      mogamboScreen.classList.remove("active", "revealed");
-      mogamboExit.classList.remove("visible");
-      mogamboExit.disabled = false;
-      mogamboUnlocked = false;
-
-      clearTimeout(mogamboUnlockTimer);
-      clearTimeout(mogamboRevealTimer);
-      clearTimeout(mogamboExitTimer);
+      video.pause();
+      video.currentTime = 0;
 
       anilSequence = false;
       anilPart = 0;
+
       anilContinue.classList.remove("visible");
 
-      screen.classList.remove("active", "zooming", "playing");
+      screen.classList.remove(
+        "active",
+        "zooming",
+        "playing"
+      );
+
+      // RESET VIDEO SOURCE FOR NEXT SRIDEVI INTERACTION
 
       video.src = "./sridevivideo.mp4";
       video.load();
 
+      // RESTORE ORIGINAL POSTER POSITION AND SCALE
+
       if (originalPosition && originalScale) {
+
         const object = posterContent.object3D;
+
         object.position.copy(originalPosition);
         object.scale.copy(originalScale);
+
       }
 
       videoOpen = false;
+
       message.style.display = "block";
 
       message.textContent = targetVisible
         ? "CHOOSE A CHARACTER"
         : "SCAN THE MR. INDIA POSTER";
+
     }
 
     closeButton.addEventListener("click", closeExperience);
 
     // POSTER DETECTED
+
     target.addEventListener("targetFound", () => {
+
       console.log("POSTER DETECTED");
+
       targetVisible = true;
 
       if (!videoOpen) {
+
         posterContent.removeAttribute("animation");
 
         posterContent.setAttribute("animation", {
@@ -801,28 +1091,44 @@
         });
 
         message.textContent = "CHOOSE A CHARACTER";
+
       }
+
     });
 
     // POSTER LOST
+
     target.addEventListener("targetLost", () => {
+
       console.log("POSTER LOST");
+
       targetVisible = false;
 
       if (!videoOpen) {
+
         posterContent.removeAttribute("animation");
+
         posterContent.setAttribute("scale", "1 1 1");
+
         message.textContent = "SCAN THE MR. INDIA POSTER";
+
       }
+
     });
 
     // AR ERROR
+
     scene.addEventListener("arError", (event) => {
+
       console.error("AR ERROR:", event);
+
       message.textContent = "CAMERA ERROR - CHECK PERMISSIONS";
+
       switchingCamera = false;
       cameraSwitch.disabled = false;
+
     });
+
   </script>
 
 </body>
