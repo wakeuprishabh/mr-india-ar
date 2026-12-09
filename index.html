@@ -209,7 +209,7 @@
       font-weight: bold;
       cursor: pointer;
     }
-    #videoScreen.playing #pauseSrideviVideo { display: block; }
+    #videoScreen.sridevi-playing #pauseSrideviVideo { display: block; }
     #pauseSrideviVideo.paused { background: #FFD447; color: #111; }
     @media (max-width: 520px) {
       #pauseSrideviVideo { bottom: 24px; left: 50%; right: auto; }
@@ -613,6 +613,7 @@
       video.currentTime = 0;
       screen.classList.add("active");
       screen.classList.remove("zooming", "playing");
+      screen.classList.add("sridevi-playing");
       anilContinue.classList.remove("visible");
 
       video.addEventListener("playing", () => screen.classList.add("playing"), { once: true });
@@ -686,7 +687,10 @@
       posterContent.removeAttribute("animation");
 
       screen.classList.add("active");
-      screen.classList.remove("zooming", "playing");
+      screen.classList.remove("zooming", "playing", "sridevi-playing");
+      srideviPauseFact.classList.remove("visible");
+      pauseSrideviVideo.textContent = "Ⅱ PAUSE";
+      pauseSrideviVideo.classList.remove("paused");
       anilContinue.classList.remove("visible");
 
       video.src = anilVideos[0];
@@ -846,7 +850,7 @@
       console.log("STARTING MOGAMBO ENDING");
 
       video.pause();
-      screen.classList.remove("active", "zooming", "playing");
+      screen.classList.remove("active", "zooming", "playing", "sridevi-playing");
       srideviPauseFact.classList.remove("visible");
       pauseSrideviVideo.textContent = "Ⅱ PAUSE";
       pauseSrideviVideo.classList.remove("paused");
@@ -991,7 +995,8 @@
       anilPart = 0;
       anilContinue.classList.remove("visible");
 
-      screen.classList.remove("active", "zooming", "playing");
+      screen.classList.remove("active", "zooming", "playing", "sridevi-playing");
+      srideviPauseFact.classList.remove("visible");
       pauseSrideviVideo.textContent = "Ⅱ PAUSE";
       pauseSrideviVideo.classList.remove("paused");
 
