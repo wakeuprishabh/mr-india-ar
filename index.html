@@ -69,6 +69,63 @@
 
     #cameraSwitch:disabled { opacity: 0.5; }
 
+
+    /* SRIDEVI CHARACTER PROFILE */
+    #srideviProfile {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 22px;
+      background: rgba(0,0,0,.82);
+      backdrop-filter: blur(8px);
+      color: #f5f1e8;
+    }
+    #srideviProfile.active { display: flex; }
+    .profile-card {
+      position: relative;
+      width: min(900px, 100%);
+      max-height: 90vh;
+      overflow: auto;
+      display: grid;
+      grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+      gap: 28px;
+      align-items: center;
+      padding: clamp(20px, 4vw, 42px);
+      border: 1px solid rgba(255,212,71,.65);
+      border-radius: 22px;
+      background: linear-gradient(145deg, #171717, #080808);
+      box-shadow: 0 0 45px rgba(255,212,71,.12);
+    }
+    #srideviPortrait {
+      width: 100%;
+      max-height: 62vh;
+      object-fit: contain;
+      object-position: center bottom;
+      filter: drop-shadow(0 12px 24px rgba(0,0,0,.45));
+    }
+    .profile-kicker { color: #FFD447; letter-spacing: 4px; font-size: 11px; }
+    .profile-title { margin: 12px 0 4px; font-size: clamp(32px, 6vw, 56px); letter-spacing: 2px; }
+    .profile-subtitle { color: #c7c2b6; margin: 0 0 22px; }
+    .profile-description { color: #e4e0d8; line-height: 1.7; font-size: 15px; }
+    #playSrideviVideo {
+      width: 100%; margin-top: 24px; padding: 16px 18px;
+      border: 0; border-radius: 30px; background: #FFD447; color: #111;
+      font-weight: 800; letter-spacing: 1px; cursor: pointer;
+    }
+    #closeSrideviProfile {
+      position: absolute; top: 14px; right: 14px; z-index: 2;
+      border: 1px solid #FFD447; border-radius: 24px; padding: 9px 14px;
+      color: #FFD447; background: rgba(0,0,0,.75); cursor: pointer;
+    }
+    @media (max-width: 650px) {
+      .profile-card { grid-template-columns: 1fr; gap: 12px; text-align: center; padding: 28px 20px 22px; }
+      #srideviPortrait { max-height: 34vh; }
+      .profile-description { font-size: 14px; }
+    }
+
     /* VIDEO SCREEN */
 
     #videoScreen {
@@ -229,6 +286,26 @@
 
   <button id="cameraSwitch" aria-label="Switch camera">⇄</button>
 
+
+  <!-- SRIDEVI CHARACTER PROFILE -->
+  <div id="srideviProfile" aria-hidden="true">
+    <section class="profile-card" role="dialog" aria-modal="true" aria-labelledby="srideviProfileTitle">
+      <button id="closeSrideviProfile" aria-label="Close character profile">✕</button>
+      <img id="srideviPortrait" src="./sridevi-cutout.png" alt="Sridevi as Seema in Mr. India">
+      <div class="profile-copy">
+        <div class="profile-kicker">CHARACTER FILE · 01</div>
+        <h1 class="profile-title" id="srideviProfileTitle">SEEMA</h1>
+        <p class="profile-subtitle">Sridevi · Mr. India (1987)</p>
+        <p class="profile-description">
+          A spirited journalist with a playful, fearless personality.
+          Seema brings humour, warmth and a lively sense of adventure to
+          the story as she becomes part of Arun's extraordinary world.
+        </p>
+        <button id="playSrideviVideo">▶ &nbsp; CLICK HERE TO PLAY THE VIDEO</button>
+      </div>
+    </section>
+  </div>
+
   <!-- VIDEO SCREEN -->
 
   <div id="videoScreen">
@@ -331,6 +408,9 @@
     const video = document.getElementById("experienceVideo");
     const screen = document.getElementById("videoScreen");
     const closeButton = document.getElementById("closeVideo");
+    const srideviProfile = document.getElementById("srideviProfile");
+    const closeSrideviProfile = document.getElementById("closeSrideviProfile");
+    const playSrideviVideo = document.getElementById("playSrideviVideo");
     const anilContinue = document.getElementById("anilContinue");
     const message = document.getElementById("message");
     const mogamboScreen = document.getElementById("mogamboScreen");
@@ -339,6 +419,7 @@
     const target = document.querySelector("[mindar-image-target]");
 
     let videoOpen = false;
+    let profileOpen = false;
     let currentExperience = "idle";
     let switchingCamera = false;
     let targetVisible = false;
@@ -398,59 +479,57 @@
       }
     });
 
-    // SRIDEVI INTERACTION
+    // SRIDEVI PROFILE FIRST, VIDEO ONLY AFTER THE USER PRESSES PLAY
 
-    async function openSridevi() {
-      if (videoOpen) return;
+    function openSridevi() {
+      if (videoOpen || profileOpen) return;
+      profileOpen = true;
+      currentExperience = "sridevi-profile";
+      srideviProfile.classList.add("active");
+      srideviProfile.setAttribute("aria-hidden", "false");
+      message.style.display = "none";
+    }
 
-      console.log("SRIDEVI CLICKED");
+    function closeSrideviProfilePanel() {
+      profileOpen = false;
+      srideviProfile.classList.remove("active");
+      srideviProfile.setAttribute("aria-hidden", "true");
+      currentExperience = "idle";
+      message.style.display = "block";
+      message.textContent = targetVisible ? "CHOOSE A CHARACTER" : "SCAN THE MR. INDIA POSTER";
+    }
+
+    async function playSrideviExperience() {
+      if (!profileOpen || videoOpen) return;
+      closeSrideviProfilePanel();
 
       videoOpen = true;
       currentExperience = "sridevi";
-
       message.textContent = "ENTERING SEEMA'S WORLD";
 
       const object = posterContent.object3D;
       originalPosition = object.position.clone();
       originalScale = object.scale.clone();
-
       posterContent.removeAttribute("animation");
 
       const faceX = -0.28;
       const faceY = 0.34;
       const zoomScale = 4.5;
       const duration = 1300;
-
       const startPosition = object.position.clone();
       const startScale = object.scale.clone();
-
-      const endPosition = new THREE.Vector3(
-        -faceX * zoomScale,
-        -faceY * zoomScale,
-        0
-      );
-
-      const endScale = new THREE.Vector3(
-        zoomScale,
-        zoomScale,
-        zoomScale
-      );
-
+      const endPosition = new THREE.Vector3(-faceX * zoomScale, -faceY * zoomScale, 0);
+      const endScale = new THREE.Vector3(zoomScale, zoomScale, zoomScale);
       const startTime = performance.now();
 
       await new Promise(resolve => {
         function animateZoom(now) {
           const progress = Math.min((now - startTime) / duration, 1);
           const eased = 1 - Math.pow(1 - progress, 4);
-
           object.position.lerpVectors(startPosition, endPosition, eased);
           object.scale.lerpVectors(startScale, endScale, eased);
-
-          if (progress < 1) {
-            requestAnimationFrame(animateZoom);
-          } else {
-            resolve();
-          }
+          if (progress < 1) requestAnimationFrame(animateZoom);
+          else resolve();
         }
         requestAnimationFrame(animateZoom);
       });
@@ -458,18 +537,12 @@
       video.src = "./sridevivideo.mp4";
       video.load();
       video.currentTime = 0;
-
       screen.classList.add("active");
       screen.classList.remove("zooming", "playing");
       anilContinue.classList.remove("visible");
 
-      video.addEventListener("playing", () => {
-        screen.classList.add("playing");
-      }, { once: true });
-
-      requestAnimationFrame(() => {
-        screen.classList.add("zooming");
-      });
+      video.addEventListener("playing", () => screen.classList.add("playing"), { once: true });
+      requestAnimationFrame(() => screen.classList.add("zooming"));
 
       try {
         await video.play();
@@ -479,6 +552,12 @@
         closeExperience();
       }
     }
+
+    playSrideviVideo.addEventListener("click", playSrideviExperience);
+    closeSrideviProfile.addEventListener("click", closeSrideviProfilePanel);
+    srideviProfile.addEventListener("click", event => {
+      if (event.target === srideviProfile) closeSrideviProfilePanel();
+    });
 
     // ANIL INTERACTION
 
@@ -558,7 +637,7 @@
       canvas.style.touchAction = "manipulation";
 
       canvas.addEventListener("pointerdown", event => {
-        if (videoOpen || switchingCamera) return;
+        if (videoOpen || profileOpen || switchingCamera) return;
 
         const rect = canvas.getBoundingClientRect();
 
@@ -777,6 +856,9 @@
 
     function closeExperience() {
       clearMogamboTimers();
+      profileOpen = false;
+      srideviProfile.classList.remove("active");
+      srideviProfile.setAttribute("aria-hidden", "true");
 
       mogamboEndingActive = false;
       mogamboExitUnlocked = false;
