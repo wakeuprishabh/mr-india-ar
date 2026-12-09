@@ -209,7 +209,7 @@
       font-weight: bold;
       cursor: pointer;
     }
-    #videoScreen.sridevi-playing #pauseSrideviVideo { display: block; }
+    #videoScreen.sridevi-only-mode #pauseSrideviVideo { display: block !important; }
     #pauseSrideviVideo.paused { background: #FFD447; color: #111; }
     @media (max-width: 520px) {
       #pauseSrideviVideo { bottom: 24px; left: 50%; right: auto; }
@@ -318,10 +318,11 @@
       display: none;
       position: absolute;
       left: 50%;
-      bottom: 105px;
+      top: 22%;
+      bottom: auto;
       transform: translateX(-50%);
       z-index: 130;
-      width: min(680px, calc(100% - 36px));
+      width: min(560px, calc(100% - 36px));
       box-sizing: border-box;
       padding: 20px 24px;
       background: rgba(8,8,8,.91);
@@ -331,7 +332,7 @@
       text-align: center;
       box-shadow: 0 10px 35px rgba(0,0,0,.35);
     }
-    #srideviPauseFact.visible { display: block; }
+    #videoScreen.sridevi-only-mode #srideviPauseFact.visible { display: block !important; }
     #srideviPauseFact .fact-label {
       color: #FFD447; letter-spacing: 3px; font-size: 11px; font-weight: 800;
       margin-bottom: 8px;
@@ -613,7 +614,9 @@
       video.currentTime = 0;
       screen.classList.add("active");
       screen.classList.remove("zooming", "playing");
-      screen.classList.add("sridevi-playing");
+      screen.classList.add("sridevi-only-mode");
+      pauseSrideviVideo.style.display = "";
+      srideviPauseFact.style.display = "";
       anilContinue.classList.remove("visible");
 
       video.addEventListener("playing", () => screen.classList.add("playing"), { once: true });
@@ -663,7 +666,12 @@
     });
 
     video.addEventListener("pause", () => {
-      if (currentExperience === "sridevi" && videoOpen && !video.ended) {
+      if (currentExperience !== "sridevi") {
+        srideviPauseFact.classList.remove("visible");
+        pauseSrideviVideo.classList.remove("paused");
+        return;
+      }
+      if (videoOpen && !video.ended) {
         pauseSrideviVideo.textContent = "▶ RESUME";
         pauseSrideviVideo.classList.add("paused");
         showRandomSrideviFact();
@@ -679,6 +687,11 @@
 
       videoOpen = true;
       currentExperience = "anil";
+      // Hard-disable all Sridevi-only controls in Anil mode.
+      screen.classList.remove("sridevi-only-mode");
+      pauseSrideviVideo.style.display = "none";
+      srideviPauseFact.style.display = "none";
+      srideviPauseFact.classList.remove("visible");
       anilPart = 0;
 
       message.textContent = "ENTERING ANIL'S WORLD";
@@ -687,7 +700,7 @@
       posterContent.removeAttribute("animation");
 
       screen.classList.add("active");
-      screen.classList.remove("zooming", "playing", "sridevi-playing");
+      screen.classList.remove("zooming", "playing", "sridevi-only-mode");
       srideviPauseFact.classList.remove("visible");
       pauseSrideviVideo.textContent = "Ⅱ PAUSE";
       pauseSrideviVideo.classList.remove("paused");
@@ -850,7 +863,9 @@
       console.log("STARTING MOGAMBO ENDING");
 
       video.pause();
-      screen.classList.remove("active", "zooming", "playing", "sridevi-playing");
+      screen.classList.remove("active", "zooming", "playing", "sridevi-only-mode");
+      pauseSrideviVideo.style.display = "";
+      srideviPauseFact.style.display = "";
       srideviPauseFact.classList.remove("visible");
       pauseSrideviVideo.textContent = "Ⅱ PAUSE";
       pauseSrideviVideo.classList.remove("paused");
@@ -995,7 +1010,9 @@
       anilPart = 0;
       anilContinue.classList.remove("visible");
 
-      screen.classList.remove("active", "zooming", "playing", "sridevi-playing");
+      screen.classList.remove("active", "zooming", "playing", "sridevi-only-mode");
+      pauseSrideviVideo.style.display = "";
+      srideviPauseFact.style.display = "";
       srideviPauseFact.classList.remove("visible");
       pauseSrideviVideo.textContent = "Ⅱ PAUSE";
       pauseSrideviVideo.classList.remove("paused");
