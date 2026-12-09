@@ -178,6 +178,41 @@
     }
 
     #videoScreen.playing #closeVideo { display: block; }
+    #exitSrideviExperience {
+      display: none;
+      position: absolute;
+      bottom: 24px;
+      left: 24px;
+      z-index: 115;
+      background: rgba(0,0,0,.82);
+      color: #fff;
+      border: 1px solid rgba(255,212,71,.85);
+      padding: 12px 20px;
+      border-radius: 25px;
+      font-weight: 800;
+      letter-spacing: .8px;
+      cursor: pointer;
+    }
+    #videoScreen.active #exitSrideviExperience { display: block; }
+    #pauseSrideviVideo {
+      display: none;
+      position: absolute;
+      top: 25px;
+      right: 175px;
+      z-index: 110;
+      background: rgba(0,0,0,.8);
+      color: #FFD447;
+      border: 1px solid #FFD447;
+      padding: 12px 20px;
+      border-radius: 25px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    #videoScreen.playing #pauseSrideviVideo { display: block; }
+    #pauseSrideviVideo.paused { background: #FFD447; color: #111; }
+    @media (max-width: 520px) {
+      #pauseSrideviVideo { top: 78px; right: 20px; }
+    }
 
     /* ANIL CENTRE HOTSPOT */
 
@@ -317,7 +352,9 @@
       preload="auto">
     </video>
 
+    <button id="pauseSrideviVideo" aria-label="Pause or resume Sridevi video">Ⅱ PAUSE</button>
     <button id="closeVideo">← BACK TO POSTER</button>
+    <button id="exitSrideviExperience" aria-label="Exit Sridevi video and return to poster">✕ EXIT</button>
     <button id="anilContinue" aria-label="Continue scene">✦</button>
   </div>
 
@@ -408,6 +445,8 @@
     const video = document.getElementById("experienceVideo");
     const screen = document.getElementById("videoScreen");
     const closeButton = document.getElementById("closeVideo");
+    const exitSrideviExperience = document.getElementById("exitSrideviExperience");
+    const pauseSrideviVideo = document.getElementById("pauseSrideviVideo");
     const srideviProfile = document.getElementById("srideviProfile");
     const closeSrideviProfile = document.getElementById("closeSrideviProfile");
     const playSrideviVideo = document.getElementById("playSrideviVideo");
@@ -557,6 +596,33 @@
     closeSrideviProfile.addEventListener("click", closeSrideviProfilePanel);
     srideviProfile.addEventListener("click", event => {
       if (event.target === srideviProfile) closeSrideviProfilePanel();
+    });
+
+    // SRIDEVI VIDEO PAUSE / RESUME
+    pauseSrideviVideo.addEventListener("click", () => {
+      if (currentExperience !== "sridevi" || !videoOpen) return;
+      if (video.paused) {
+        video.play().catch(error => console.error("RESUME ERROR:", error));
+        pauseSrideviVideo.textContent = "Ⅱ PAUSE";
+        pauseSrideviVideo.classList.remove("paused");
+      } else {
+        video.pause();
+        pauseSrideviVideo.textContent = "▶ RESUME";
+        pauseSrideviVideo.classList.add("paused");
+      }
+    });
+
+    video.addEventListener("play", () => {
+      if (currentExperience === "sridevi") {
+        pauseSrideviVideo.textContent = "Ⅱ PAUSE";
+        pauseSrideviVideo.classList.remove("paused");
+      }
+    });
+    video.addEventListener("pause", () => {
+      if (currentExperience === "sridevi" && !video.ended) {
+        pauseSrideviVideo.textContent = "▶ RESUME";
+        pauseSrideviVideo.classList.add("paused");
+      }
     });
 
     // ANIL INTERACTION
@@ -737,6 +803,8 @@
 
       video.pause();
       screen.classList.remove("active", "zooming", "playing");
+      pauseSrideviVideo.textContent = "Ⅱ PAUSE";
+      pauseSrideviVideo.classList.remove("paused");
       anilContinue.classList.remove("visible");
 
       videoOpen = true;
@@ -879,6 +947,8 @@
       anilContinue.classList.remove("visible");
 
       screen.classList.remove("active", "zooming", "playing");
+      pauseSrideviVideo.textContent = "Ⅱ PAUSE";
+      pauseSrideviVideo.classList.remove("paused");
 
       video.src = "./sridevivideo.mp4";
       video.load();
@@ -899,6 +969,7 @@
     }
 
     closeButton.addEventListener("click", closeExperience);
+    exitSrideviExperience.addEventListener("click", closeExperience);
 
     // POSTER DETECTED
 
