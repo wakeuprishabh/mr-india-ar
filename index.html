@@ -70,6 +70,34 @@
     #cameraSwitch:disabled { opacity: 0.5; }
 
 
+
+    /* ANIL KAPOOR INTRO PROFILE */
+    #anilIntro {
+      position: fixed; inset: 0; z-index: 95; display: none;
+      align-items: center; justify-content: center; padding: 22px;
+      background: rgba(0,0,0,.84); backdrop-filter: blur(8px); color: #f5f1e8;
+    }
+    #anilIntro.active { display: flex; }
+    .anil-intro-card {
+      position: relative; width: min(820px, 100%); padding: clamp(26px, 5vw, 48px);
+      border: 1px solid rgba(255,212,71,.7); border-radius: 22px;
+      background: linear-gradient(145deg,#171717,#080808);
+      box-shadow: 0 0 45px rgba(255,212,71,.12); text-align: left;
+    }
+    .anil-intro-kicker { color:#FFD447; letter-spacing:4px; font-size:11px; }
+    #anilIntroTitle { margin:14px 0 4px; font-size:clamp(34px,7vw,64px); letter-spacing:2px; }
+    .anil-intro-sub { color:#c7c2b6; margin:0 0 22px; }
+    .anil-intro-description { color:#e4e0d8; line-height:1.75; max-width:650px; }
+    #startAnilExperience {
+      width:100%; margin-top:25px; padding:16px 18px; border:0; border-radius:30px;
+      background:#FFD447; color:#111; font-weight:800; letter-spacing:1px; cursor:pointer;
+    }
+    #closeAnilIntro {
+      position:absolute; top:14px; right:14px; border:1px solid #FFD447;
+      border-radius:24px; padding:9px 14px; color:#FFD447;
+      background:rgba(0,0,0,.75); cursor:pointer;
+    }
+
     /* SRIDEVI CHARACTER PROFILE */
     #srideviProfile {
       position: fixed;
@@ -341,6 +369,19 @@
     </section>
   </div>
 
+
+  <!-- ANIL KAPOOR INTRO PAGE -->
+  <div id="anilIntro" aria-hidden="true">
+    <section class="anil-intro-card" role="dialog" aria-modal="true" aria-labelledby="anilIntroTitle">
+      <button id="closeAnilIntro" aria-label="Close Anil Kapoor introduction">✕</button>
+      <div class="anil-intro-kicker">CHARACTER FILE · 02</div>
+      <h1 id="anilIntroTitle">ARUN</h1>
+      <p class="anil-intro-sub">Anil Kapoor · Mr. India (1987)</p>
+      <p class="anil-intro-description">A kind-hearted, resourceful man who becomes the invisible protector of a group of orphaned children. As Arun, Anil Kapoor brings warmth, courage and a playful spirit to this iconic sci-fi adventure.</p>
+      <button id="startAnilExperience">▶ &nbsp; ENTER ANIL'S EXPERIENCE</button>
+    </section>
+  </div>
+
   <!-- VIDEO SCREEN -->
 
   <div id="videoScreen">
@@ -450,6 +491,9 @@
     const srideviProfile = document.getElementById("srideviProfile");
     const closeSrideviProfile = document.getElementById("closeSrideviProfile");
     const playSrideviVideo = document.getElementById("playSrideviVideo");
+    const anilIntro = document.getElementById("anilIntro");
+    const closeAnilIntro = document.getElementById("closeAnilIntro");
+    const startAnilExperience = document.getElementById("startAnilExperience");
     const anilContinue = document.getElementById("anilContinue");
     const message = document.getElementById("message");
     const mogamboScreen = document.getElementById("mogamboScreen");
@@ -459,6 +503,7 @@
 
     let videoOpen = false;
     let profileOpen = false;
+    let anilIntroOpen = false;
     let currentExperience = "idle";
     let switchingCamera = false;
     let targetVisible = false;
@@ -531,6 +576,9 @@
 
     function closeSrideviProfilePanel() {
       profileOpen = false;
+      anilIntroOpen = false;
+      anilIntro.classList.remove("active");
+      anilIntro.setAttribute("aria-hidden", "true");
       srideviProfile.classList.remove("active");
       srideviProfile.setAttribute("aria-hidden", "true");
       currentExperience = "idle";
@@ -627,10 +675,40 @@
 
     // ANIL INTERACTION
 
-    async function selectAnil() {
+    function selectAnil() {
+      if (videoOpen || profileOpen || anilIntroOpen) return;
+      anilIntroOpen = true;
+      currentExperience = "anil-intro";
+      anilIntro.classList.add("active");
+      anilIntro.setAttribute("aria-hidden", "false");
+      message.style.display = "none";
+    }
+
+    function closeAnilIntroPanel() {
+      anilIntroOpen = false;
+      anilIntro.classList.remove("active");
+      anilIntro.setAttribute("aria-hidden", "true");
+      currentExperience = "idle";
+      message.style.display = "block";
+      message.textContent = targetVisible ? "CHOOSE A CHARACTER" : "SCAN THE MR. INDIA POSTER";
+    }
+
+    startAnilExperience.addEventListener("click", () => {
+      if (!anilIntroOpen || videoOpen) return;
+      anilIntroOpen = false;
+      anilIntro.classList.remove("active");
+      anilIntro.setAttribute("aria-hidden", "true");
+      beginAnilExperience();
+    });
+    closeAnilIntro.addEventListener("click", closeAnilIntroPanel);
+    anilIntro.addEventListener("click", event => {
+      if (event.target === anilIntro) closeAnilIntroPanel();
+    });
+
+    async function beginAnilExperience() {
       if (videoOpen) return;
 
-      console.log("ANIL KAPOOR CLICKED");
+      console.log("ANIL KAPOOR EXPERIENCE STARTED");
 
       videoOpen = true;
       currentExperience = "anil";
@@ -925,6 +1003,9 @@
     function closeExperience() {
       clearMogamboTimers();
       profileOpen = false;
+      anilIntroOpen = false;
+      anilIntro.classList.remove("active");
+      anilIntro.setAttribute("aria-hidden", "true");
       srideviProfile.classList.remove("active");
       srideviProfile.setAttribute("aria-hidden", "true");
 
