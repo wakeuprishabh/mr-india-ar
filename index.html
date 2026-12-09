@@ -197,8 +197,9 @@
     #pauseSrideviVideo {
       display: none;
       position: absolute;
-      top: 25px;
-      right: 175px;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%);
       z-index: 110;
       background: rgba(0,0,0,.8);
       color: #FFD447;
@@ -211,7 +212,7 @@
     #videoScreen.playing #pauseSrideviVideo { display: block; }
     #pauseSrideviVideo.paused { background: #FFD447; color: #111; }
     @media (max-width: 520px) {
-      #pauseSrideviVideo { top: 78px; right: 20px; }
+      #pauseSrideviVideo { bottom: 24px; left: 50%; right: auto; }
     }
 
     /* ANIL CENTRE HOTSPOT */
@@ -317,9 +318,9 @@
       display: none;
       position: absolute;
       left: 50%;
-      bottom: 95px;
+      bottom: 105px;
       transform: translateX(-50%);
-      z-index: 116;
+      z-index: 130;
       width: min(680px, calc(100% - 36px));
       box-sizing: border-box;
       padding: 20px 24px;
@@ -633,23 +634,22 @@
     });
 
     // SRIDEVI VIDEO PAUSE / RESUME
+    function showRandomSrideviFact() {
+      let factIndex = Math.floor(Math.random() * srideviFacts.length);
+      if (srideviFacts.length > 1 && factIndex === lastSrideviFactIndex) {
+        factIndex = (factIndex + 1 + Math.floor(Math.random() * (srideviFacts.length - 1))) % srideviFacts.length;
+      }
+      lastSrideviFactIndex = factIndex;
+      srideviPauseFactText.textContent = srideviFacts[factIndex];
+      srideviPauseFact.classList.add("visible");
+    }
+
     pauseSrideviVideo.addEventListener("click", () => {
       if (currentExperience !== "sridevi" || !videoOpen) return;
       if (video.paused) {
         video.play().catch(error => console.error("RESUME ERROR:", error));
-        pauseSrideviVideo.textContent = "Ⅱ PAUSE";
-        pauseSrideviVideo.classList.remove("paused");
       } else {
         video.pause();
-        pauseSrideviVideo.textContent = "▶ RESUME";
-        pauseSrideviVideo.classList.add("paused");
-        let factIndex = Math.floor(Math.random() * srideviFacts.length);
-        if (srideviFacts.length > 1 && factIndex === lastSrideviFactIndex) {
-          factIndex = (factIndex + 1 + Math.floor(Math.random() * (srideviFacts.length - 1))) % srideviFacts.length;
-        }
-        lastSrideviFactIndex = factIndex;
-        srideviPauseFactText.textContent = srideviFacts[factIndex];
-        srideviPauseFact.classList.add("visible");
       }
     });
 
@@ -660,10 +660,12 @@
         pauseSrideviVideo.classList.remove("paused");
       }
     });
+
     video.addEventListener("pause", () => {
-      if (currentExperience === "sridevi" && !video.ended) {
+      if (currentExperience === "sridevi" && videoOpen && !video.ended) {
         pauseSrideviVideo.textContent = "▶ RESUME";
         pauseSrideviVideo.classList.add("paused");
+        showRandomSrideviFact();
       }
     });
 
