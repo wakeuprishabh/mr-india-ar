@@ -126,6 +126,41 @@
       .profile-description { font-size: 14px; }
     }
 
+
+
+    /* ANIL CHARACTER PROFILE */
+    #anilProfile {
+      position: fixed; inset: 0; z-index: 95; display: none;
+      align-items: center; justify-content: center; padding: 22px;
+      background: rgba(0,0,0,.84); backdrop-filter: blur(8px); color: #f5f1e8;
+    }
+    #anilProfile.active { display: flex; }
+    .anil-profile-card {
+      position: relative; width: min(850px,100%); max-height: 90vh; overflow: auto;
+      display: grid; grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr);
+      gap: 28px; align-items: center; padding: clamp(20px,4vw,42px);
+      border: 1px solid rgba(255,212,71,.65); border-radius: 22px;
+      background: linear-gradient(145deg,#171717,#080808);
+      box-shadow: 0 0 45px rgba(255,212,71,.12);
+    }
+    #anilPortrait {
+      width: 100%; max-height: 62vh; object-fit: contain; object-position: center bottom;
+      filter: drop-shadow(0 12px 24px rgba(0,0,0,.45));
+    }
+    #closeAnilProfile {
+      position:absolute; top:14px; right:14px; z-index:2;
+      border:1px solid #FFD447; border-radius:24px; padding:9px 14px;
+      color:#FFD447; background:rgba(0,0,0,.75); cursor:pointer;
+    }
+    #playAnilExperience {
+      width:100%; margin-top:24px; padding:16px 18px; border:0; border-radius:30px;
+      background:#FFD447; color:#111; font-weight:800; letter-spacing:1px; cursor:pointer;
+    }
+    @media(max-width:650px) {
+      .anil-profile-card { grid-template-columns:1fr; gap:12px; text-align:center; padding:28px 20px 22px; }
+      #anilPortrait { max-height:32vh; }
+    }
+
     /* VIDEO SCREEN */
 
     #videoScreen {
@@ -368,6 +403,21 @@
     </section>
   </div>
 
+  <!-- ANIL KAPOOR CHARACTER PROFILE -->
+  <div id="anilProfile" aria-hidden="true">
+    <section class="anil-profile-card" role="dialog" aria-modal="true" aria-labelledby="anilProfileTitle">
+      <button id="closeAnilProfile" aria-label="Close Anil profile">✕</button>
+      <img id="anilPortrait" src="./anil-cutout.png" alt="Anil Kapoor as Arun in Mr. India">
+      <div class="profile-copy">
+        <div class="profile-kicker">CHARACTER FILE · 02</div>
+        <h1 class="profile-title" id="anilProfileTitle">ARUN</h1>
+        <p class="profile-subtitle">Anil Kapoor · Mr. India (1987)</p>
+        <p class="profile-description">A warm-hearted, resourceful man who secretly uses an extraordinary invisibility device to protect a group of orphaned children. Arun's courage, humour, and compassion turn an ordinary life into an unforgettable fight against Mogambo.</p>
+        <button id="playAnilExperience">▶ &nbsp; ENTER ARUN'S STORY</button>
+      </div>
+    </section>
+  </div>
+
   <!-- VIDEO SCREEN -->
 
   <div id="videoScreen">
@@ -483,6 +533,10 @@
     const srideviPauseFactText = document.getElementById("srideviPauseFactText");
     const srideviFacts = ['The song was composed by Laxmikant–Pyarelal, with lyrics by Javed Akhtar.', 'Javed Akhtar shortened an Urdu expression to “Hawa Hawai,” liking its catchy sound.', 'Kavita Krishnamurthy sang the song; the composers felt her voice suited it perfectly.', 'Javed Akhtar deliberately wrote playful opening sounds such as “Laki Chiki,” adding comic flair.', 'The extravagant costume, energetic choreography, and Sridevi’s charismatic performance made the number iconic.', 'The Mr. India soundtrack sold millions of cassettes, and “Hawa Hawai” became a major highlight.', '“Hawa Hawai” has remained popular for decades, inspiring remixes, tributes, film references, and stage performances.'];
     let lastSrideviFactIndex = -1;
+    const anilProfile = document.getElementById("anilProfile");
+    const closeAnilProfile = document.getElementById("closeAnilProfile");
+    const playAnilExperience = document.getElementById("playAnilExperience");
+    let anilProfileOpen = false;
     const srideviProfile = document.getElementById("srideviProfile");
     const closeSrideviProfile = document.getElementById("closeSrideviProfile");
     const playSrideviVideo = document.getElementById("playSrideviVideo");
@@ -567,6 +621,9 @@
 
     function closeSrideviProfilePanel() {
       profileOpen = false;
+      anilProfileOpen = false;
+      anilProfile.classList.remove("active");
+      anilProfile.setAttribute("aria-hidden", "true");
       srideviProfile.classList.remove("active");
       srideviProfile.setAttribute("aria-hidden", "true");
       currentExperience = "idle";
@@ -680,40 +737,45 @@
 
     // ANIL INTERACTION
 
+    function openAnilProfile() {
+      if (videoOpen || profileOpen || anilProfileOpen) return;
+      anilProfileOpen = true;
+      currentExperience = "anil-profile";
+      anilProfile.classList.add("active");
+      anilProfile.setAttribute("aria-hidden", "false");
+      message.style.display = "none";
+    }
+
+    function closeAnilProfilePanel() {
+      anilProfileOpen = false;
+      anilProfile.classList.remove("active");
+      anilProfile.setAttribute("aria-hidden", "true");
+      currentExperience = "idle";
+      message.style.display = "block";
+      message.textContent = targetVisible ? "CHOOSE A CHARACTER" : "SCAN THE MR. INDIA POSTER";
+    }
+
     async function selectAnil() {
-      if (videoOpen) return;
-
+      if (videoOpen || anilProfileOpen) return;
       console.log("ANIL KAPOOR CLICKED");
-
       videoOpen = true;
       currentExperience = "anil";
-      // Hard-disable all Sridevi-only controls in Anil mode.
-      screen.classList.remove("sridevi-only-mode");
-      pauseSrideviVideo.style.display = "none";
-      srideviPauseFact.style.display = "none";
-      srideviPauseFact.classList.remove("visible");
       anilPart = 0;
-
       message.textContent = "ENTERING ANIL'S WORLD";
       message.style.display = "none";
-
       posterContent.removeAttribute("animation");
-
       screen.classList.add("active");
       screen.classList.remove("zooming", "playing", "sridevi-only-mode");
+      pauseSrideviVideo.style.display = "none";
+      srideviPauseFact.style.display = "none";
       srideviPauseFact.classList.remove("visible");
       pauseSrideviVideo.textContent = "Ⅱ PAUSE";
       pauseSrideviVideo.classList.remove("paused");
       anilContinue.classList.remove("visible");
-
       video.src = anilVideos[0];
       video.load();
       video.currentTime = 0;
-
-      requestAnimationFrame(() => {
-        screen.classList.add("zooming");
-      });
-
+      requestAnimationFrame(() => screen.classList.add("zooming"));
       try {
         await video.play();
         screen.classList.add("playing");
@@ -723,6 +785,15 @@
         closeExperience();
       }
     }
+
+    closeAnilProfile.addEventListener("click", closeAnilProfilePanel);
+    anilProfile.addEventListener("click", event => {
+      if (event.target === anilProfile) closeAnilProfilePanel();
+    });
+    playAnilExperience.addEventListener("click", () => {
+      closeAnilProfilePanel();
+      selectAnil();
+    });
 
     // ANIL CENTRE HOTSPOT
 
@@ -799,7 +870,7 @@
         if (srideviDistance < anilDistance) {
           openSridevi();
         } else {
-          selectAnil();
+          openAnilProfile();
         }
       }, true);
 
