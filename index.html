@@ -1107,28 +1107,36 @@
       currentExperience = "mogambo";
       mogamboEndingActive = true;
       mogamboExitUnlocked = false;
-      mogamboExit.disabled = false;
-      mogamboExitAudioStarted = false;
-      mogamboDodgeUntil = performance.now() + 5000;
       clearMogamboTimers();
 
-      mogamboScreen.classList.add("revealed");
-      mogamboScreen.classList.add("active");
+      mogamboScreen.style.display = "flex";
+      mogamboScreen.style.opacity = "1";
+      mogamboScreen.classList.add("active", "revealed");
       mogamboScreen.setAttribute("aria-hidden", "false");
       message.style.display = "none";
+
       mogamboExit.textContent = "EXIT";
+      mogamboExit.disabled = false;
       mogamboExit.classList.add("visible");
       mogamboExit.classList.remove("locked");
+      mogamboExit.style.position = "fixed";
       mogamboExit.style.left = "50%";
-      mogamboExit.style.top = "";
-      mogamboExit.style.bottom = "8%";
-      mogamboExit.style.transform = "translateX(-50%)";
+      mogamboExit.style.top = "50%";
+      mogamboExit.style.bottom = "auto";
+      mogamboExit.style.transform = "translate(-50%, -50%)";
 
-      // The only animated element is EXIT. Dodge for five seconds, then unlock.
+      // Autonomous random hops: reliably animates without needing pointer proximity.
+      const hop = () => {
+        if (!mogamboEndingActive || mogamboExitUnlocked) return;
+        mogamboExit.style.left = (12 + Math.random() * 76) + "vw";
+        mogamboExit.style.top = (15 + Math.random() * 70) + "vh";
+      };
+      hop();
+      mogamboTimers.push(setInterval(hop, 260));
       mogamboTimers.push(setTimeout(() => {
         if (!mogamboEndingActive) return;
         mogamboExitUnlocked = true;
-        mogamboExit.disabled = false;
+        clearMogamboTimers();
         mogamboExit.style.left = "50%";
         mogamboExit.style.top = "";
         mogamboExit.style.bottom = "8%";
@@ -1137,23 +1145,18 @@
     }
 
     function moveMogamboExitAwayFromPointer() {
-      if (!mogamboEndingActive || mogamboExitUnlocked || performance.now() > mogamboDodgeUntil) return;
-      const margin = 14;
-      const x = margin + Math.random() * (100 - margin * 2);
-      const y = 18 + Math.random() * 64;
-      mogamboExit.style.left = x + "%";
-      mogamboExit.style.top = y + "%";
+      if (!mogamboEndingActive || mogamboExitUnlocked) return;
+      mogamboExit.style.left = (12 + Math.random() * 76) + "vw";
+      mogamboExit.style.top = (15 + Math.random() * 70) + "vh";
       mogamboExit.style.bottom = "auto";
       mogamboExit.style.transform = "translate(-50%, -50%)";
     }
 
     document.addEventListener("pointermove", event => {
-      if (!mogamboEndingActive || mogamboExitUnlocked || performance.now() > mogamboDodgeUntil) return;
+      if (!mogamboEndingActive || mogamboExitUnlocked) return;
       const rect = mogamboExit.getBoundingClientRect();
-      const cx = rect.left + rect.width / 2;
-      const cy = rect.top + rect.height / 2;
-      // Trigger before the pointer reaches the button, creating a playful dodge.
-      if (Math.hypot(event.clientX - cx, event.clientY - cy) < 125) {
+      if (Math.hypot(event.clientX - (rect.left + rect.width / 2),
+                      event.clientY - (rect.top + rect.height / 2)) < 150) {
         moveMogamboExitAwayFromPointer();
       }
     });
