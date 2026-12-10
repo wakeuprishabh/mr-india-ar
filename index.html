@@ -374,6 +374,82 @@
     }
     #srideviPauseFact p { margin: 0; line-height: 1.6; font-size: clamp(14px, 2.5vw, 18px); }
 
+
+    /* CRITICAL CONTEXT HOTSPOT — HAWA HAWAI */
+    #blackfaceContextMarker {
+      display: none;
+      position: absolute;
+      top: 24px;
+      left: 20px;
+      z-index: 125;
+      padding: 12px 16px;
+      border: 1px solid #FFD447;
+      border-radius: 24px;
+      color: #FFD447;
+      background: rgba(0,0,0,.86);
+      font-weight: 800;
+      letter-spacing: 1px;
+      cursor: pointer;
+      box-shadow: 0 0 18px rgba(255,212,71,.28);
+    }
+    #videoScreen.sridevi-only-mode #blackfaceContextMarker.visible {
+      display: block;
+    }
+    #blackfaceContextPanel {
+      display: none;
+      position: absolute;
+      inset: 0;
+      z-index: 140;
+      align-items: center;
+      justify-content: center;
+      padding: 22px;
+      background: rgba(0,0,0,.72);
+      backdrop-filter: blur(5px);
+    }
+    #blackfaceContextPanel.visible { display: flex; }
+    .critical-context-card {
+      position: relative;
+      width: min(620px, 100%);
+      max-height: 86vh;
+      overflow: auto;
+      padding: 28px;
+      border: 1px solid #FFD447;
+      border-radius: 18px;
+      color: #f5f1e8;
+      background: linear-gradient(145deg,#171717,#080808);
+      box-shadow: 0 0 38px rgba(255,212,71,.12);
+    }
+    .critical-context-kicker {
+      color: #FFD447;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 3px;
+    }
+    .critical-context-card h2 {
+      margin: 12px 0;
+      font-size: clamp(24px,5vw,36px);
+    }
+    .critical-context-card p {
+      line-height: 1.7;
+      color: #e4e0d8;
+      font-size: 15px;
+    }
+    #closeBlackfaceContext {
+      margin-top: 12px;
+      width: 100%;
+      padding: 14px 18px;
+      border: 0;
+      border-radius: 28px;
+      background: #FFD447;
+      color: #111;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    @media(max-width:520px) {
+      #blackfaceContextMarker { top: 18px; left: 12px; padding: 10px 12px; font-size: 12px; }
+      .critical-context-card { padding: 22px; }
+    }
+
   </style>
 </head>
 
@@ -432,6 +508,30 @@
     <div id="srideviPauseFact" role="status" aria-live="polite">
       <div class="fact-label">DID YOU KNOW?</div>
       <p id="srideviPauseFactText"></p>
+    </div>
+
+
+    <button id="blackfaceContextMarker" aria-label="Open critical context about representation in Hawa Hawai">
+      ✦ CRITICAL CONTEXT
+    </button>
+    <div id="blackfaceContextPanel" role="dialog" aria-modal="true" aria-labelledby="blackfaceContextTitle">
+      <section class="critical-context-card">
+        <div class="critical-context-kicker">REPRESENTATION · CRITICAL VIEWING</div>
+        <h2 id="blackfaceContextTitle">Skin Tone & Spectacle</h2>
+        <p>
+          The darkened makeup used on background performers in this sequence invites
+          critical discussion of colourism and racialised visual conventions in Indian
+          popular cinema. It raises questions about how darker skin is styled and
+          presented as spectacle, and how theatrical makeup can intersect with
+          colourist stereotypes.
+        </p>
+        <p>
+          This is a critical reading of the visual representation—not a claim about
+          the filmmakers’ intent. The history and context of theatrical makeup should
+          be considered alongside its impact and the stereotypes it may reproduce.
+        </p>
+        <button id="closeBlackfaceContext">CLOSE & RESUME VIDEO</button>
+      </section>
     </div>
 
     <button id="pauseSrideviVideo" aria-label="Pause or resume Sridevi video">Ⅱ PAUSE</button>
@@ -531,6 +631,14 @@
     const pauseSrideviVideo = document.getElementById("pauseSrideviVideo");
     const srideviPauseFact = document.getElementById("srideviPauseFact");
     const srideviPauseFactText = document.getElementById("srideviPauseFactText");
+    const blackfaceContextMarker = document.getElementById("blackfaceContextMarker");
+    const blackfaceContextPanel = document.getElementById("blackfaceContextPanel");
+    const closeBlackfaceContext = document.getElementById("closeBlackfaceContext");
+    // Set this to the timestamp where the darkened-makeup performers appear in your clip.
+    // Example: 42 means 00:42. This is a placeholder, not a verified timestamp.
+    const BLACKFACE_CONTEXT_AT = 42;
+    let blackfaceContextOpen = false;
+    let blackfaceContextShown = false;
     const srideviFacts = ['The song was composed by Laxmikant–Pyarelal, with lyrics by Javed Akhtar.', 'Javed Akhtar shortened an Urdu expression to “Hawa Hawai,” liking its catchy sound.', 'Kavita Krishnamurthy sang the song; the composers felt her voice suited it perfectly.', 'Javed Akhtar deliberately wrote playful opening sounds such as “Laki Chiki,” adding comic flair.', 'The extravagant costume, energetic choreography, and Sridevi’s charismatic performance made the number iconic.', 'The Mr. India soundtrack sold millions of cassettes, and “Hawa Hawai” became a major highlight.', '“Hawa Hawai” has remained popular for decades, inspiring remixes, tributes, film references, and stage performances.'];
     let lastSrideviFactIndex = -1;
     const anilProfile = document.getElementById("anilProfile");
@@ -669,6 +777,10 @@
       video.src = "./sridevivideo.mp4";
       video.load();
       video.currentTime = 0;
+      blackfaceContextShown = false;
+      blackfaceContextOpen = false;
+      blackfaceContextMarker.classList.remove("visible");
+      blackfaceContextPanel.classList.remove("visible");
       screen.classList.add("active");
       screen.classList.remove("zooming", "playing");
       screen.classList.add("sridevi-only-mode");
@@ -692,6 +804,36 @@
     closeSrideviProfile.addEventListener("click", closeSrideviProfilePanel);
     srideviProfile.addEventListener("click", event => {
       if (event.target === srideviProfile) closeSrideviProfilePanel();
+    });
+
+    // TIMED CRITICAL-CONTEXT MARKER FOR HAWA HAWAI
+    video.addEventListener("timeupdate", () => {
+      if (
+        currentExperience === "sridevi" &&
+        videoOpen &&
+        !blackfaceContextShown &&
+        video.currentTime >= BLACKFACE_CONTEXT_AT
+      ) {
+        blackfaceContextShown = true;
+        blackfaceContextMarker.classList.add("visible");
+      }
+    });
+
+    blackfaceContextMarker.addEventListener("click", () => {
+      if (currentExperience !== "sridevi" || !videoOpen) return;
+      blackfaceContextOpen = true;
+      video.pause();
+      srideviPauseFact.classList.remove("visible");
+      blackfaceContextMarker.classList.remove("visible");
+      blackfaceContextPanel.classList.add("visible");
+    });
+
+    closeBlackfaceContext.addEventListener("click", () => {
+      blackfaceContextOpen = false;
+      blackfaceContextPanel.classList.remove("visible");
+      if (currentExperience === "sridevi" && videoOpen && !video.ended) {
+        video.play().catch(error => console.error("CONTEXT RESUME ERROR:", error));
+      }
     });
 
     // SRIDEVI VIDEO PAUSE / RESUME
@@ -728,7 +870,7 @@
         pauseSrideviVideo.classList.remove("paused");
         return;
       }
-      if (videoOpen && !video.ended) {
+      if (videoOpen && !video.ended && !blackfaceContextOpen) {
         pauseSrideviVideo.textContent = "▶ RESUME";
         pauseSrideviVideo.classList.add("paused");
         showRandomSrideviFact();
@@ -1077,6 +1219,10 @@
 
       video.pause();
       video.currentTime = 0;
+      blackfaceContextOpen = false;
+      blackfaceContextShown = false;
+      blackfaceContextMarker.classList.remove("visible");
+      blackfaceContextPanel.classList.remove("visible");
 
       anilPart = 0;
       anilContinue.classList.remove("visible");
