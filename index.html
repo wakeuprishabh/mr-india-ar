@@ -820,6 +820,12 @@
       try {
         await video.play();
         message.style.display = "none";
+        // At a zero-second trigger, reveal immediately after playback successfully starts;
+        // do not depend on the browser's first timeupdate event.
+        if (!blackfaceContextShown && video.currentTime >= BLACKFACE_CONTEXT_AT) {
+          blackfaceContextShown = true;
+          blackfaceContextMarker.classList.add("visible");
+        }
       } catch (error) {
         console.error("SRIDEVI VIDEO PLAYBACK ERROR:", error);
         closeExperience();
