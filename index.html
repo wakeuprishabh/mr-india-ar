@@ -380,7 +380,8 @@
       display: none;
       position: absolute;
       top: 22px;
-      right: 18px;
+      left: 18px;
+      right: auto;
       z-index: 125;
       padding: 7px 11px;
       border: 1px solid rgba(255,212,71,.75);
@@ -474,7 +475,7 @@
       cursor: pointer;
     }
     @media(max-width:520px) {
-      #blackfaceContextMarker { top: 14px; right: 12px; padding: 7px 9px; font-size: 11px; }
+      #blackfaceContextMarker { top: 14px; left: 12px; right: auto; padding: 7px 9px; font-size: 11px; }
       .critical-context-card { padding: 22px; }
     }
 
@@ -660,8 +661,8 @@
     const blackfaceContextMarker = document.getElementById("blackfaceContextMarker");
     const blackfaceContextPanel = document.getElementById("blackfaceContextPanel");
     const closeBlackfaceContext = document.getElementById("closeBlackfaceContext");
-    // Visual Footnote marker appears at 00:03 (3 seconds).
-    const BLACKFACE_CONTEXT_AT = 3; // marker becomes available at 00:03
+    // Visual Footnote marker is moved to the left and appears 3 seconds earlier (at 00:00).
+    const BLACKFACE_CONTEXT_AT = 0; // 3 seconds earlier than the previous 00:03 trigger
     let blackfaceContextOpen = false;
     let blackfaceContextShown = false;
     const srideviFacts = ['The song was composed by Laxmikant–Pyarelal, with lyrics by Javed Akhtar.', 'Javed Akhtar shortened an Urdu expression to “Hawa Hawai,” liking its catchy sound.', 'Kavita Krishnamurthy sang the song; the composers felt her voice suited it perfectly.', 'Javed Akhtar deliberately wrote playful opening sounds such as “Laki Chiki,” adding comic flair.', 'The extravagant costume, energetic choreography, and Sridevi’s charismatic performance made the number iconic.', 'The Mr. India soundtrack sold millions of cassettes, and “Hawa Hawai” became a major highlight.', '“Hawa Hawai” has remained popular for decades, inspiring remixes, tributes, film references, and stage performances.'];
