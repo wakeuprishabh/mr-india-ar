@@ -379,18 +379,20 @@
     #blackfaceContextMarker {
       display: none;
       position: absolute;
-      top: 24px;
-      left: 20px;
+      top: 22px;
+      right: 18px;
       z-index: 125;
-      padding: 12px 16px;
-      border: 1px solid #FFD447;
-      border-radius: 24px;
+      padding: 7px 11px;
+      border: 1px solid rgba(255,212,71,.75);
+      border-radius: 7px;
       color: #FFD447;
-      background: rgba(0,0,0,.86);
-      font-weight: 800;
-      letter-spacing: 1px;
+      background: rgba(0,0,0,.58);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .6px;
       cursor: pointer;
-      box-shadow: 0 0 18px rgba(255,212,71,.28);
+      box-shadow: 0 0 12px rgba(255,212,71,.12);
+      backdrop-filter: blur(4px);
     }
     #videoScreen.sridevi-only-mode #blackfaceContextMarker.visible {
       display: block;
@@ -446,7 +448,7 @@
       cursor: pointer;
     }
     @media(max-width:520px) {
-      #blackfaceContextMarker { top: 18px; left: 12px; padding: 10px 12px; font-size: 12px; }
+      #blackfaceContextMarker { top: 14px; right: 12px; padding: 7px 9px; font-size: 11px; }
       .critical-context-card { padding: 22px; }
     }
 
@@ -512,11 +514,11 @@
 
 
     <button id="blackfaceContextMarker" aria-label="Open critical context about representation in Hawa Hawai">
-      ✦ CRITICAL CONTEXT
+      ¹ VISUAL FOOTNOTE
     </button>
     <div id="blackfaceContextPanel" role="dialog" aria-modal="true" aria-labelledby="blackfaceContextTitle">
       <section class="critical-context-card">
-        <div class="critical-context-kicker">REPRESENTATION · CRITICAL VIEWING</div>
+        <div class="critical-context-kicker">VISUAL FOOTNOTE 01 · CRITICAL VIEWING</div>
         <h2 id="blackfaceContextTitle">Skin Tone & Spectacle</h2>
         <p>
           The darkened makeup used on background performers in this sequence invites
@@ -530,7 +532,7 @@
           the filmmakers’ intent. The history and context of theatrical makeup should
           be considered alongside its impact and the stereotypes it may reproduce.
         </p>
-        <button id="closeBlackfaceContext">CLOSE & RESUME VIDEO</button>
+        <button id="closeBlackfaceContext">RETURN TO THE SCENE</button>
       </section>
     </div>
 
@@ -806,7 +808,7 @@
       if (event.target === srideviProfile) closeSrideviProfilePanel();
     });
 
-    // TIMED CRITICAL-CONTEXT MARKER FOR HAWA HAWAI
+    // TIMED, NON-INTRUSIVE VISUAL FOOTNOTE FOR HAWA HAWAI
     video.addEventListener("timeupdate", () => {
       if (
         currentExperience === "sridevi" &&
@@ -824,7 +826,6 @@
       blackfaceContextOpen = true;
       video.pause();
       srideviPauseFact.classList.remove("visible");
-      blackfaceContextMarker.classList.remove("visible");
       blackfaceContextPanel.classList.add("visible");
     });
 
@@ -832,6 +833,7 @@
       blackfaceContextOpen = false;
       blackfaceContextPanel.classList.remove("visible");
       if (currentExperience === "sridevi" && videoOpen && !video.ended) {
+        blackfaceContextMarker.classList.add("visible");
         video.play().catch(error => console.error("CONTEXT RESUME ERROR:", error));
       }
     });
