@@ -1107,6 +1107,7 @@
       currentExperience = "mogambo";
       mogamboEndingActive = true;
       mogamboExitUnlocked = false;
+      mogamboDodgeUntil = performance.now() + 5000;
       clearMogamboTimers();
 
       mogamboScreen.style.display = "flex";
@@ -1136,6 +1137,7 @@
       mogamboTimers.push(setTimeout(() => {
         if (!mogamboEndingActive) return;
         mogamboExitUnlocked = true;
+        mogamboDodgeUntil = 0;
         clearMogamboTimers();
         mogamboExit.style.left = "50%";
         mogamboExit.style.top = "";
@@ -1145,7 +1147,7 @@
     }
 
     function moveMogamboExitAwayFromPointer() {
-      if (!mogamboEndingActive || mogamboExitUnlocked) return;
+      if (!mogamboEndingActive || mogamboExitUnlocked || performance.now() >= mogamboDodgeUntil) return;
       mogamboExit.style.left = (12 + Math.random() * 76) + "vw";
       mogamboExit.style.top = (15 + Math.random() * 70) + "vh";
       mogamboExit.style.bottom = "auto";
@@ -1153,7 +1155,7 @@
     }
 
     document.addEventListener("pointermove", event => {
-      if (!mogamboEndingActive || mogamboExitUnlocked) return;
+      if (!mogamboEndingActive || mogamboExitUnlocked || performance.now() >= mogamboDodgeUntil) return;
       const rect = mogamboExit.getBoundingClientRect();
       if (Math.hypot(event.clientX - (rect.left + rect.width / 2),
                       event.clientY - (rect.top + rect.height / 2)) < 150) {
