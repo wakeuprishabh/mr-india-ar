@@ -294,7 +294,7 @@
     #mogamboScreen {
       position: fixed;
       inset: 0;
-      z-index: 200;
+      z-index: 2147483000;
       display: none;
       align-items: center;
       justify-content: center;
@@ -351,7 +351,10 @@
     #mogamboExit.visible { display: block; pointer-events: auto; }
     #mogamboExit.locked { pointer-events: none; }
     #mogamboVideo { position: relative; z-index: 1; pointer-events: none; }
-    #mogamboExit { z-index: 9999; pointer-events: auto; }
+    #mogamboExit { z-index: 2147483001; pointer-events: auto; }
+    #mogamboScreen.active #mogamboExit.visible { display: block !important; visibility: visible !important; opacity: 1 !important; }
+    #mogamboScreen.active #mogamboExit { position: fixed !important; }
+    #mogamboScreen.active #mogamboVideo { pointer-events: none !important; }
   
     #srideviPauseFact {
       display: none;
@@ -1133,8 +1136,9 @@
       mogamboVideo.pause();
       mogamboVideo.currentTime = 0;
       mogamboScreen.classList.remove("revealed");
-      mogamboExit.classList.remove("visible");
-      mogamboExit.classList.add("locked");
+      mogamboExit.classList.add("visible");
+      mogamboExit.classList.remove("locked");
+      mogamboExitUnlocked = true;
       mogamboScreen.classList.add("active");
       mogamboScreen.setAttribute("aria-hidden", "false");
       message.style.display = "none";
@@ -1154,13 +1158,14 @@
         } catch (error) {
           console.error("MOGAMBO VIDEO PLAYBACK ERROR:", error);
           // Keep the screen and expose EXIT so the experience remains usable.
-          showMogamboExit();
+          mogamboExit.classList.add("visible");
+          mogamboExit.classList.remove("locked");
+          mogamboExitUnlocked = true;
         }
       }, 900));
 
-      mogamboTimers.push(setTimeout(() => {
-        if (mogamboEndingActive) showMogamboExit();
-      }, 9900));
+      // EXIT is intentionally available immediately; no timed lockout.
+      // The video can continue behind it until the user chooses EXIT.
     }
 
     function showMogamboExit() {
@@ -1168,6 +1173,14 @@
       mogamboExit.classList.remove("locked");
       mogamboExitUnlocked = true;
     }
+
+    mogamboVideo.addEventListener("ended", () => {
+      if (mogamboEndingActive) {
+        mogamboExit.classList.add("visible");
+        mogamboExit.classList.remove("locked");
+        mogamboExitUnlocked = true;
+      }
+    });
 
     // EXIT: user gesture starts the separate audio track (browser autoplay-safe),
     // then returns to the poster when the track finishes or is clicked again.
@@ -1189,6 +1202,8 @@
           console.error("MOGAMBO AUDIO PLAYBACK ERROR:", error);
           mogamboExitAudioStarted = false;
           mogamboExit.textContent = "EXIT";
+          // Keep the exit functional even if the MP3 is unavailable or blocked.
+          closeExperience();
         }
       } else {
         closeExperience();
