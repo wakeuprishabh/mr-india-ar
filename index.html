@@ -1107,12 +1107,12 @@
       currentExperience = "mogambo";
       mogamboEndingActive = true;
       mogamboExitUnlocked = false;
-      mogamboExit.disabled = true;
+      mogamboExit.disabled = false;
       mogamboExitAudioStarted = false;
       mogamboDodgeUntil = performance.now() + 5000;
       clearMogamboTimers();
 
-      mogamboScreen.classList.remove("revealed");
+      mogamboScreen.classList.add("revealed");
       mogamboScreen.classList.add("active");
       mogamboScreen.setAttribute("aria-hidden", "false");
       message.style.display = "none";
@@ -1167,7 +1167,12 @@
     mogamboExit.addEventListener("click", event => {
       event.preventDefault();
       event.stopPropagation();
-      if (!mogamboEndingActive || !mogamboExitUnlocked) return;
+      if (!mogamboEndingActive) return;
+      if (!mogamboExitUnlocked || performance.now() < mogamboDodgeUntil) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        return;
+      }
       closeExperience();
     }, true);
 
