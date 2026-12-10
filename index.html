@@ -348,8 +348,10 @@
       touch-action: manipulation;
     }
 
-    #mogamboExit.visible { display: block; }
+    #mogamboExit.visible { display: block; pointer-events: auto; }
     #mogamboExit.locked { pointer-events: none; }
+    #mogamboVideo { position: relative; z-index: 1; pointer-events: none; }
+    #mogamboExit { z-index: 9999; pointer-events: auto; }
   
     #srideviPauseFact {
       display: none;
@@ -573,7 +575,7 @@
   <!-- MOGAMBO ENDING SCREEN -->
 
   <div id="mogamboScreen" aria-hidden="true">
-    <video id="mogamboVideo" src="./mogambo.mp4" playsinline webkit-playsinline preload="auto" muted></video>
+    <video id="mogamboVideo" src="./mogambo.mp4" playsinline webkit-playsinline preload="auto"></video>
     <button id="mogamboExit" class="locked">EXIT</button>
   </div>
 
@@ -1123,6 +1125,7 @@
       currentExperience = "mogambo";
       mogamboEndingActive = true;
       mogamboExitUnlocked = false;
+      mogamboExitAudioStarted = false;
       clearMogamboTimers();
 
       mogamboAudio.pause();
@@ -1166,10 +1169,33 @@
       mogamboExitUnlocked = true;
     }
 
-    // EXIT remains stationary and clickable after the nine-second video.
-    mogamboExit.addEventListener("pointerenter", () => {});
-    mogamboExit.addEventListener("pointerdown", event => {
-      if (mogamboEndingActive && !mogamboExitUnlocked) event.preventDefault();
+    // EXIT: user gesture starts the separate audio track (browser autoplay-safe),
+    // then returns to the poster when the track finishes or is clicked again.
+    let mogamboExitAudioStarted = false;
+    mogamboExit.addEventListener("click", async event => {
+      event.preventDefault();
+      event.stopPropagation();
+      if (!mogamboEndingActive || !mogamboExitUnlocked) return;
+
+      if (!mogamboExitAudioStarted) {
+        mogamboExitAudioStarted = true;
+        mogamboVideo.pause();
+        mogamboAudio.pause();
+        mogamboAudio.currentTime = 0;
+        mogamboExit.textContent = "✕ CLOSE";
+        try {
+          await mogamboAudio.play();
+        } catch (error) {
+          console.error("MOGAMBO AUDIO PLAYBACK ERROR:", error);
+          mogamboExitAudioStarted = false;
+          mogamboExit.textContent = "EXIT";
+        }
+      } else {
+        closeExperience();
+      }
+    });
+    mogamboAudio.addEventListener("ended", () => {
+      if (mogamboEndingActive && mogamboExitAudioStarted) closeExperience();
     });
 
     // CLOSE EXPERIENCE AND RESTORE POSTER
@@ -1182,6 +1208,7 @@
 
       mogamboEndingActive = false;
       mogamboExitUnlocked = false;
+      mogamboExitAudioStarted = false;
 
       mogamboScreen.classList.remove("active", "revealed");
       mogamboScreen.setAttribute("aria-hidden", "true");
