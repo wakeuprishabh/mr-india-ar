@@ -307,18 +307,12 @@
     #mogamboScreen.active { display: flex; }
     #mogamboScreen.revealed { opacity: 1; }
 
-    #mogamboImage {
+    #mogamboVideo {
       width: 100%;
       height: 100%;
       object-fit: contain;
-      opacity: 0;
-      transform: scale(1);
-      transition: opacity 1.4s ease;
-    }
-
-    #mogamboScreen.revealed #mogamboImage {
+      background: #000;
       opacity: 1;
-      animation: mogamboReveal 6s ease-out forwards;
     }
 
     @keyframes mogamboReveal {
@@ -571,7 +565,7 @@
   <!-- MOGAMBO ENDING SCREEN -->
 
   <div id="mogamboScreen" aria-hidden="true">
-    <img id="mogamboImage" src="./mogambo.webp" alt="Mogambo seated on his throne">
+    <video id="mogamboVideo" src="./mogambo.mp4" playsinline webkit-playsinline preload="auto"></video>
     <button id="mogamboExit" class="locked">EXIT</button>
   </div>
 
@@ -680,6 +674,7 @@
     const mogamboScreen = document.getElementById("mogamboScreen");
     const mogamboExit = document.getElementById("mogamboExit");
     const mogamboAudio = document.getElementById("mogamboAudio");
+    const mogamboVideo = document.getElementById("mogamboVideo");
     const target = document.querySelector("[mindar-image-target]");
 
     let videoOpen = false;
@@ -1107,6 +1102,8 @@
     function startMogamboEnding() {
       console.log("STARTING MOGAMBO ENDING");
 
+      clearMogamboTimers();
+
       video.pause();
       screen.classList.remove("active", "zooming", "playing", "sridevi-only-mode");
       pauseSrideviVideo.style.display = "";
@@ -1118,7 +1115,6 @@
 
       videoOpen = true;
       currentExperience = "mogambo";
-
       mogamboEndingActive = true;
       mogamboExitUnlocked = false;
 
@@ -1131,54 +1127,30 @@
 
       mogamboScreen.classList.add("active");
       mogamboScreen.setAttribute("aria-hidden", "false");
-
       message.style.display = "none";
 
       mogamboExit.textContent = "EXIT";
       mogamboExit.style.left = "50%";
       mogamboExit.style.top = "";
       mogamboExit.style.bottom = "8%";
+      mogamboExit.style.transform = "translateX(-50%)";
 
-      // Hold black screen for 2.5 seconds.
+      // Play the 9-second Mogambo clip before revealing/unlocking EXIT.
+      mogamboVideo.pause();
+      mogamboVideo.currentTime = 0;
+      const playPromise = mogamboVideo.play();
+      if (playPromise && typeof playPromise.catch === "function") {
+        playPromise.catch(error => {
+          console.error("MOGAMBO VIDEO PLAYBACK ERROR:", error);
+        });
+      }
 
       mogamboTimers.push(setTimeout(() => {
         if (!mogamboEndingActive) return;
-        mogamboScreen.classList.add("revealed");
-      }, 2500));
-
-      // Show EXIT after 2.5-second black hold + 6-second reveal.
-
-      mogamboTimers.push(setTimeout(() => {
-        if (!mogamboEndingActive) return;
-
-        mogamboExit.classList.add("visible", "locked");
-        mogamboExitUnlocked = false;
-        moveMogamboExit();
-
-        const dodgeInterval = setInterval(() => {
-          if (!mogamboEndingActive || mogamboExitUnlocked) {
-            clearInterval(dodgeInterval);
-            return;
-          }
-          moveMogamboExit();
-        }, 560);
-
-        mogamboTimers.push(dodgeInterval);
-
-        // Unlock EXIT after 2.8 seconds.
-
-        mogamboTimers.push(setTimeout(() => {
-          if (!mogamboEndingActive) return;
-
-          mogamboExitUnlocked = true;
-          mogamboExit.classList.remove("locked");
-
-          mogamboExit.style.left = "50%";
-          mogamboExit.style.top = "";
-          mogamboExit.style.bottom = "8%";
-        }, 2800));
-
-      }, 8500));
+        mogamboExitUnlocked = true;
+        mogamboExit.classList.remove("locked");
+        mogamboExit.classList.add("visible");
+      }, 9000));
     }
 
     function moveMogamboExit() {
@@ -1248,6 +1220,9 @@
 
       mogamboAudio.pause();
       mogamboAudio.currentTime = 0;
+
+      mogamboVideo.pause();
+      mogamboVideo.currentTime = 0;
 
       video.pause();
       video.currentTime = 0;
