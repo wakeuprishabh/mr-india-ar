@@ -382,6 +382,7 @@
       top: 22px;
       left: 18px;
       right: auto;
+      margin-right: auto;
       z-index: 125;
       padding: 7px 11px;
       border: 1px solid rgba(255,212,71,.75);
@@ -475,7 +476,7 @@
       cursor: pointer;
     }
     @media(max-width:520px) {
-      #blackfaceContextMarker { top: 14px; left: 12px; right: auto; padding: 7px 9px; font-size: 11px; }
+      #blackfaceContextMarker { top: 14px; left: 12px; right: auto; margin-right: auto; padding: 7px 9px; font-size: 11px; }
       .critical-context-card { padding: 22px; }
     }
 
@@ -820,8 +821,7 @@
       try {
         await video.play();
         message.style.display = "none";
-        // At a zero-second trigger, reveal immediately after playback successfully starts;
-        // do not depend on the browser's first timeupdate event.
+        // Keep the marker reveal tied to the video beginning, after the poster zoom.
         if (!blackfaceContextShown && video.currentTime >= BLACKFACE_CONTEXT_AT) {
           blackfaceContextShown = true;
           blackfaceContextMarker.classList.add("visible");
