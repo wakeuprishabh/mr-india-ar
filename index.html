@@ -712,6 +712,7 @@
     let mogamboTimers = [];
     let mogamboExitUnlocked = false;
     let mogamboEndingActive = false;
+    let mogamboDodgeUntil = 0;
 
     // CAMERA READY
 
@@ -1131,6 +1132,7 @@
       mogamboEndingActive = true;
       mogamboExitUnlocked = false;
       mogamboExitAudioStarted = false;
+      mogamboDodgeUntil = performance.now() + 9000;
       clearMogamboTimers();
 
       mogamboAudio.pause();
@@ -1140,7 +1142,7 @@
       mogamboScreen.classList.remove("revealed");
       mogamboExit.classList.add("visible");
       mogamboExit.classList.remove("locked");
-      mogamboExitUnlocked = true;
+      mogamboExitUnlocked = false;
       mogamboScreen.classList.add("active");
       mogamboScreen.setAttribute("aria-hidden", "false");
       message.style.display = "none";
@@ -1166,14 +1168,45 @@
         }
       }, 900));
 
-      // EXIT is intentionally available immediately; no timed lockout.
-      // The video can continue behind it until the user chooses EXIT.
+      mogamboTimers.push(setTimeout(() => {
+        if (!mogamboEndingActive) return;
+        mogamboExitUnlocked = true;
+        mogamboExit.style.left = "50%";
+        mogamboExit.style.top = "";
+        mogamboExit.style.bottom = "8%";
+        mogamboExit.style.transform = "translateX(-50%)";
+      }, 9000));
+
+      // Cursor-proximity dodge lasts 9 seconds from the start of this ending.
+      // Afterward EXIT stays in its resting position and is normally clickable.
     }
+
+    function moveMogamboExitAwayFromPointer() {
+      if (!mogamboEndingActive || mogamboExitUnlocked || performance.now() > mogamboDodgeUntil) return;
+      const margin = 14;
+      const x = margin + Math.random() * (100 - margin * 2);
+      const y = 18 + Math.random() * 64;
+      mogamboExit.style.left = x + "%";
+      mogamboExit.style.top = y + "%";
+      mogamboExit.style.bottom = "auto";
+      mogamboExit.style.transform = "translate(-50%, -50%)";
+    }
+
+    document.addEventListener("pointermove", event => {
+      if (!mogamboEndingActive || mogamboExitUnlocked || performance.now() > mogamboDodgeUntil) return;
+      const rect = mogamboExit.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      // Trigger before the pointer reaches the button, creating a playful dodge.
+      if (Math.hypot(event.clientX - cx, event.clientY - cy) < 125) {
+        moveMogamboExitAwayFromPointer();
+      }
+    });
 
     function showMogamboExit() {
       mogamboExit.classList.add("visible");
       mogamboExit.classList.remove("locked");
-      mogamboExitUnlocked = true;
+      mogamboExitUnlocked = false;
     }
 
     mogamboVideo.addEventListener("ended", () => {
