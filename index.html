@@ -1131,6 +1131,7 @@
       currentExperience = "mogambo";
       mogamboEndingActive = true;
       mogamboExitUnlocked = false;
+      mogamboExit.disabled = true;
       mogamboExitAudioStarted = false;
       mogamboDodgeUntil = performance.now() + 9000;
       clearMogamboTimers();
@@ -1171,6 +1172,7 @@
       mogamboTimers.push(setTimeout(() => {
         if (!mogamboEndingActive) return;
         mogamboExitUnlocked = true;
+        mogamboExit.disabled = false;
         mogamboExit.style.left = "50%";
         mogamboExit.style.top = "";
         mogamboExit.style.bottom = "8%";
@@ -1213,7 +1215,7 @@
       if (mogamboEndingActive) {
         mogamboExit.classList.add("visible");
         mogamboExit.classList.remove("locked");
-        mogamboExitUnlocked = true;
+        // Keep EXIT locked until the full nine-second dodge window ends.
       }
     });
 
@@ -1231,8 +1233,13 @@
 
     // Robust top-level button handling: EXIT starts the MP3 from a real user gesture;
     // second click closes. The video is non-interactive so it cannot steal taps.
-    mogamboExit.addEventListener("pointerup", () => {
+    mogamboExit.addEventListener("pointerup", event => {
       if (!mogamboEndingActive) return;
+      if (!mogamboExitUnlocked || performance.now() < mogamboDodgeUntil) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        return;
+      }
       if (!mogamboExitAudioStarted) {
         mogamboExitAudioStarted = true;
         mogamboVideo.pause();
