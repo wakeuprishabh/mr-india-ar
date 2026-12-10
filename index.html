@@ -1125,7 +1125,7 @@
       mogamboExit.classList.remove("visible");
       mogamboExit.classList.add("locked");
 
-      mogamboScreen.classList.add("active");
+      mogamboScreen.classList.add("active", "revealed");
       mogamboScreen.setAttribute("aria-hidden", "false");
       message.style.display = "none";
 
@@ -1138,6 +1138,7 @@
       // Play the 9-second Mogambo clip before revealing/unlocking EXIT.
       mogamboVideo.pause();
       mogamboVideo.currentTime = 0;
+      mogamboVideo.load();
       const playPromise = mogamboVideo.play();
       if (playPromise && typeof playPromise.catch === "function") {
         playPromise.catch(error => {
