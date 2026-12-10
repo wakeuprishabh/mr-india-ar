@@ -308,6 +308,7 @@
     #mogamboScreen.revealed { opacity: 1; }
 
     #mogamboVideo {
+      position: absolute; inset: 0; pointer-events: none;
       display: block;
       width: 100%;
       height: 100%;
@@ -329,8 +330,9 @@
     }
 
     #mogamboExit {
-      position: absolute;
-      z-index: 210;
+      position: fixed !important;
+      z-index: 2147483647 !important;
+      pointer-events: auto !important;
       bottom: 8%;
       left: 50%;
       transform: translateX(-50%);
@@ -348,7 +350,7 @@
       touch-action: manipulation;
     }
 
-    #mogamboExit.visible { display: block; pointer-events: auto; }
+    #mogamboExit.visible { display: block !important; visibility: visible !important; opacity: 1 !important; pointer-events: auto !important; }
     #mogamboExit.locked { pointer-events: none; }
     #mogamboVideo { position: relative; z-index: 1; pointer-events: none; }
     #mogamboExit { z-index: 2147483001; pointer-events: auto; }
@@ -1185,33 +1187,35 @@
     // EXIT: user gesture starts the separate audio track (browser autoplay-safe),
     // then returns to the poster when the track finishes or is clicked again.
     let mogamboExitAudioStarted = false;
-    mogamboExit.addEventListener("click", async event => {
+    mogamboExit.addEventListener("click", event => {
       event.preventDefault();
       event.stopPropagation();
-      if (!mogamboEndingActive || !mogamboExitUnlocked) return;
+    });
 
+    mogamboAudio.addEventListener("ended", () => {
+      if (mogamboEndingActive && mogamboExitAudioStarted) closeExperience();
+    });
+
+    // Robust top-level button handling: EXIT starts the MP3 from a real user gesture;
+    // second click closes. The video is non-interactive so it cannot steal taps.
+    mogamboExit.addEventListener("pointerup", () => {
+      if (!mogamboEndingActive) return;
       if (!mogamboExitAudioStarted) {
         mogamboExitAudioStarted = true;
         mogamboVideo.pause();
         mogamboAudio.pause();
         mogamboAudio.currentTime = 0;
-        mogamboExit.textContent = "✕ CLOSE";
-        try {
-          await mogamboAudio.play();
-        } catch (error) {
-          console.error("MOGAMBO AUDIO PLAYBACK ERROR:", error);
+        mogamboExit.textContent = "CLOSE";
+        const playPromise = mogamboAudio.play();
+        if (playPromise && playPromise.catch) playPromise.catch(err => {
+          console.error("MP3 playback failed", err);
           mogamboExitAudioStarted = false;
           mogamboExit.textContent = "EXIT";
-          // Keep the exit functional even if the MP3 is unavailable or blocked.
-          closeExperience();
-        }
+        });
       } else {
         closeExperience();
       }
-    });
-    mogamboAudio.addEventListener("ended", () => {
-      if (mogamboEndingActive && mogamboExitAudioStarted) closeExperience();
-    });
+    }, true);
 
     // CLOSE EXPERIENCE AND RESTORE POSTER
 
