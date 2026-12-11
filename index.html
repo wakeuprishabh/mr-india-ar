@@ -1,147 +1,315 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mr. India WebAR</title>
+  <title>Mr. India AR Experience</title>
 
-  <!-- A-Frame and MindAR -->
-  <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
 
-  <style>
-    * {
-      box-sizing: border-box;
-    }
+  <script>
+    window.mrIndiaFacingMode = "environment";
 
-    html, body {
+    const originalGetUserMedia =
+      navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
+
+    navigator.mediaDevices.getUserMedia = function (constraints) {
+      if (constraints && constraints.video) {
+        const updated = { ...constraints };
+        updated.video = constraints.video === true ? {} : { ...constraints.video };
+        updated.video.facingMode = { ideal: window.mrIndiaFacingMode };
+        return originalGetUserMedia(updated);
+      }
+      return originalGetUserMedia(constraints);
+    };
+  </script>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
       margin: 0;
-      padding: 0;
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      background: #000;
+      background: #080808;
       font-family: Arial, sans-serif;
     }
 
-    a-scene {
-      position: fixed !important;
-      inset: 0 !important;
-      width: 100vw !important;
-      height: 100vh !important;
-    }
-
-    .a-canvas {
-      width: 100% !important;
-      height: 100% !important;
-    }
-
-    #hint {
+    #message {
       position: fixed;
-      top: 22px;
+      top: 20px;
       left: 0;
       width: 100%;
-      z-index: 999;
       text-align: center;
       color: white;
-      font-size: 16px;
-      text-shadow: 0 2px 6px black;
+      z-index: 10;
+      letter-spacing: 2px;
+      font-size: 13px;
       pointer-events: none;
     }
 
-    #error {
-      display: none;
+    #cameraSwitch {
       position: fixed;
-      z-index: 1000;
-      left: 10%;
-      width: 80%;
-      top: 40%;
-      text-align: center;
-      color: white;
-      background: #171717;
-      border: 1px solid #FFD700;
-      padding: 20px;
+      bottom: 28px;
+      right: 22px;
+      z-index: 20;
+      width: 55px;
+      height: 55px;
+      border-radius: 50%;
+      border: 1px solid #FFD447;
+      background: rgba(0,0,0,0.8);
+      color: #FFD447;
+      font-size: 28px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      touch-action: manipulation;
     }
+
+    #cameraSwitch:disabled { opacity: 0.5; }
   </style>
 </head>
 
 <body>
 
-  <div id="hint">Scan the Mr. India poster</div>
-  <div id="error"></div>
+  <div id="message">SCAN THE MR. INDIA POSTER</div>
+
+  <button id="cameraSwitch" aria-label="Switch camera">⇄</button>
+
+  <!-- AR SCENE -->
 
   <a-scene
-    mindar-image="imageTargetSrc: ./poster.mind; autoStart: true;"
-    embedded
-    renderer="colorManagement: true; alpha: true"
+    mindar-image="imageTargetSrc: ./mrindia.mind; filterMinCF: 0.0001; filterBeta: 0.001;"
+    color-space="sRGB"
     vr-mode-ui="enabled: false"
     device-orientation-permission-ui="enabled: false">
 
-    <a-camera
-      position="0 0 0"
-      look-controls="enabled: false">
-    </a-camera>
+    <a-assets>
+      <img id="poster" src="./poster.jpg">
+    </a-assets>
 
-    <!-- Poster tracking target -->
+    <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
+
     <a-entity mindar-image-target="targetIndex: 0">
 
-      <!-- Sridevi marker -->
-      <a-ring
-        position="-0.25 0.05 0.03"
-        radius-inner="0.085"
-        radius-outer="0.105"
-        material="color: #FFD700; shader: flat; opacity: 0.95">
-      </a-ring>
+      <a-entity id="posterContent">
 
-      <!-- Anil Kapoor marker -->
-      <a-ring
-        position="0.20 0.05 0.03"
-        radius-inner="0.085"
-        radius-outer="0.105"
-        material="color: #FFD700; shader: flat; opacity: 0.95">
-      </a-ring>
+        <a-plane
+          id="posterPlane"
+          src="#poster"
+          width="1"
+          height="1.5"
+          position="0 0 0">
+        </a-plane>
 
-      <!-- Mogambo marker -->
-      <a-ring
-        position="0.48 0.38 0.03"
-        radius-inner="0.085"
-        radius-outer="0.105"
-        material="color: #FFD700; shader: flat; opacity: 0.95">
-      </a-ring>
+        <!-- SRIDEVI HITBOX -->
 
+        <a-sphere
+          id="srideviHitbox"
+          radius="0.20"
+          position="-0.28 0.34 0.18"
+          material="shader: flat; color: white; transparent: true; opacity: 0.001; depthWrite: false">
+        </a-sphere>
+
+        <!-- SRIDEVI MARKER -->
+
+        <a-entity
+          id="srideviMarker"
+          geometry="primitive: ring; radiusInner: 0.075; radiusOuter: 0.09"
+          material="color: #FFD447; shader: flat"
+          position="-0.28 0.34 0.15"
+          animation="property: scale; from: 1 1 1; to: 1.18 1.18 1; dir: alternate; dur: 1000; loop: true">
+        </a-entity>
+
+        <!-- ANIL HITBOX -->
+
+        <a-sphere
+          id="anilHitbox"
+          radius="0.20"
+          position="0.22 0.12 0.18"
+          material="shader: flat; color: white; transparent: true; opacity: 0.001; depthWrite: false">
+        </a-sphere>
+
+        <!-- ANIL MARKER -->
+
+        <a-entity
+          id="anilMarker"
+          geometry="primitive: ring; radiusInner: 0.075; radiusOuter: 0.09"
+          material="color: #FFD447; shader: flat"
+          position="0.22 0.12 0.15">
+        </a-entity>
+
+      </a-entity>
     </a-entity>
   </a-scene>
 
+  <!-- JAVASCRIPT -->
+
   <script>
     const scene = document.querySelector("a-scene");
-    const hint = document.getElementById("hint");
-    const errorBox = document.getElementById("error");
-
-    scene.addEventListener("loaded", () => {
-      console.log("A-Frame scene loaded");
-    });
-
-    scene.addEventListener("arReady", () => {
-      hint.textContent = "Scan the Mr. India poster";
-      console.log("MindAR ready");
-    });
-
-    scene.addEventListener("arError", (event) => {
-      errorBox.style.display = "block";
-      errorBox.textContent =
-        "AR failed to start. Check camera permissions and poster.mind.";
-      console.error("MindAR error:", event);
-    });
-
+    const cameraSwitch = document.getElementById("cameraSwitch");
+    const posterContent = document.getElementById("posterContent");
+    const sridevi = document.getElementById("srideviHitbox");
+    const anil = document.getElementById("anilHitbox");
+    const message = document.getElementById("message");
     const target = document.querySelector("[mindar-image-target]");
 
-    target.addEventListener("targetFound", () => {
-      hint.textContent = "Poster detected";
+    let switchingCamera = false;
+    let targetVisible = false;
+    let directClickInstalled = false;
+
+    // CAMERA READY
+
+    scene.addEventListener("arReady", () => {
+      cameraSwitch.style.display = "flex";
+      cameraSwitch.disabled = false;
+      switchingCamera = false;
+
+      message.textContent = targetVisible
+        ? "CHOOSE A CHARACTER"
+        : "SCAN THE MR. INDIA POSTER";
     });
 
+    // CAMERA SWITCH
+
+    cameraSwitch.addEventListener("click", async () => {
+      if (switchingCamera) return;
+
+      switchingCamera = true;
+      cameraSwitch.disabled = true;
+      message.textContent = "SWITCHING CAMERA...";
+
+      const arSystem = scene.systems["mindar-image-system"];
+
+      window.mrIndiaFacingMode =
+        window.mrIndiaFacingMode === "environment"
+          ? "user"
+          : "environment";
+
+      try {
+        await arSystem.stop();
+        await new Promise(resolve => setTimeout(resolve, 500));
+        await arSystem.start();
+      } catch (error) {
+        console.error("CAMERA SWITCH ERROR:", error);
+        message.textContent = "CAMERA SWITCH FAILED";
+        switchingCamera = false;
+        cameraSwitch.disabled = false;
+      }
+    });
+
+    // MARKER CLICK HANDLERS (placeholders: add your profile / video logic here)
+
+    function openSridevi() {
+      console.log("SRIDEVI MARKER CLICKED");
+    }
+
+    function openAnilProfile() {
+      console.log("ANIL MARKER CLICKED");
+    }
+
+    // POSTER CLICK DETECTION (raycast against the invisible hitboxes)
+
+    function installDirectClickDetection() {
+      if (directClickInstalled) return;
+
+      const tryInstall = () => {
+        if (!scene.renderer || !scene.camera) {
+          requestAnimationFrame(tryInstall);
+          return;
+        }
+
+        const canvas = scene.renderer.domElement;
+        const raycaster = new THREE.Raycaster();
+        const pointer = new THREE.Vector2();
+
+        const srideviMesh = sridevi.getObject3D("mesh");
+        const anilMesh = anil.getObject3D("mesh");
+        if (!srideviMesh || !anilMesh) {
+          requestAnimationFrame(tryInstall);
+          return;
+        }
+
+        canvas.style.pointerEvents = "auto";
+        canvas.style.touchAction = "manipulation";
+
+        const onTap = event => {
+          if (switchingCamera || !targetVisible) return;
+
+          // Ignore taps on buttons / links
+          if (event.target && event.target.closest &&
+              event.target.closest("button, a, input, textarea, select, video")) return;
+
+          const rect = canvas.getBoundingClientRect();
+          if (rect.width <= 0 || rect.height <= 0 ||
+              event.clientX < rect.left || event.clientX > rect.right ||
+              event.clientY < rect.top || event.clientY > rect.bottom) return;
+
+          pointer.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+          pointer.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
+
+          scene.object3D.updateMatrixWorld(true);
+          scene.camera.updateMatrixWorld(true);
+          srideviMesh.updateMatrixWorld(true);
+          anilMesh.updateMatrixWorld(true);
+          raycaster.setFromCamera(pointer, scene.camera);
+
+          const hitS = raycaster.intersectObject(srideviMesh, true)[0];
+          const hitA = raycaster.intersectObject(anilMesh, true)[0];
+          if (!hitS && !hitA) return;
+
+          if (hitS && (!hitA || hitS.distance <= hitA.distance)) openSridevi();
+          else openAnilProfile();
+        };
+
+        document.addEventListener("pointerup", onTap, false);
+        directClickInstalled = true;
+        console.log("AR HOTSPOT RAYCAST READY");
+      };
+
+      tryInstall();
+    }
+
+    scene.addEventListener("loaded", installDirectClickDetection);
+    scene.addEventListener("renderstart", installDirectClickDetection);
+    installDirectClickDetection();
+
+    // POSTER DETECTED
+
+    target.addEventListener("targetFound", () => {
+      console.log("POSTER DETECTED");
+      targetVisible = true;
+
+      posterContent.removeAttribute("animation");
+      posterContent.setAttribute("animation", {
+        property: "scale",
+        from: "1 1 1",
+        to: "1.12 1.12 1",
+        dur: 900,
+        easing: "easeOutCubic"
+      });
+
+      message.textContent = "CHOOSE A CHARACTER";
+    });
+
+    // POSTER LOST
+
     target.addEventListener("targetLost", () => {
-      hint.textContent = "Scan the Mr. India poster";
+      console.log("POSTER LOST");
+      targetVisible = false;
+
+      posterContent.removeAttribute("animation");
+      posterContent.setAttribute("scale", "1 1 1");
+      message.textContent = "SCAN THE MR. INDIA POSTER";
+    });
+
+    // AR ERROR
+
+    scene.addEventListener("arError", event => {
+      console.error("AR ERROR:", event);
+      message.textContent = "CAMERA ERROR - CHECK PERMISSIONS";
+      switchingCamera = false;
+      cameraSwitch.disabled = false;
     });
   </script>
 
