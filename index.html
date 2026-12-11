@@ -574,7 +574,7 @@
   <!-- MOGAMBO ENDING SCREEN -->
 
   <div id="mogamboScreen" aria-hidden="true">
-    <video id="mogamboVideo" src="./mogambo.mp4" playsinline webkit-playsinline preload="auto"></video>
+    <video id="mogamboVideo" src="./mogambofinal.mp4" playsinline webkit-playsinline preload="auto"></video>
     <button id="mogamboExit" disabled>EXIT</button>
   </div>
 
@@ -1177,11 +1177,11 @@
       mogamboEndingActive = true;
       mogamboFinalStarted = false;
 
-      // make sure the intro clip is loaded (not the final one)
+      // screen stays pure black: preload the final clip but do NOT show or play it yet
       mogamboVideo.pause();
-      mogamboVideo.src = "./mogambo.mp4";
+      mogamboVideo.muted = false;
+      mogamboVideo.src = "./mogambofinal.mp4";
       mogamboVideo.load();
-      mogamboVideo.currentTime = 0;
       mogamboScreen.classList.remove("revealed");
 
       mogamboExit.textContent = "EXIT";
@@ -1191,23 +1191,6 @@
       mogamboScreen.classList.add("active");   // black screen appears
       mogamboScreen.setAttribute("aria-hidden", "false");
       message.style.display = "none";
-
-      // after a brief black hold, play the Mogambo clip
-      mogamboTimers.push(setTimeout(async () => {
-        if (!mogamboEndingActive) return;
-        mogamboScreen.classList.add("revealed");
-        try {
-          await mogamboVideo.play();
-        } catch (error) {
-          console.warn("Mogambo autoplay with sound blocked, retrying muted:", error);
-          try {
-            mogamboVideo.muted = true;
-            await mogamboVideo.play();
-          } catch (e2) {
-            console.error("MOGAMBO VIDEO PLAYBACK ERROR:", e2);
-          }
-        }
-      }, 900));
 
       // after 5 seconds the button stops dodging and becomes clickable
       mogamboTimers.push(setTimeout(() => {
@@ -1224,16 +1207,16 @@
 
       if (!mogamboFinalStarted) {
         mogamboFinalStarted = true;
-        mogamboVideo.pause();
         mogamboVideo.muted = false;
-        mogamboVideo.src = "./mogambofinal.mp4";
-        mogamboVideo.load();
+        mogamboVideo.currentTime = 0;
+        mogamboScreen.classList.add("revealed");   // black screen ends here
         mogamboExit.textContent = "CLOSE";
-        const p = mogamboVideo.play();     // inside the click gesture
+        const p = mogamboVideo.play();             // inside the click gesture
         if (p && p.catch) {
           p.catch(error => {
             console.error("MOGAMBO FINAL VIDEO PLAYBACK ERROR:", error);
             mogamboFinalStarted = false;
+            mogamboScreen.classList.remove("revealed");
             mogamboExit.textContent = "EXIT";
           });
         }
@@ -1262,7 +1245,7 @@
       mogamboAudio.pause();
       mogamboVideo.pause();
       mogamboVideo.muted = false;
-      mogamboVideo.src = "./mogambo.mp4";   // reset so the next run doesn't replay the final clip
+      mogamboVideo.src = "./mogambofinal.mp4";
       mogamboVideo.load();
 
       video.pause();
