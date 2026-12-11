@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -302,45 +301,39 @@
       background: #000;
       opacity: 0;
       transition: opacity 1s ease;
+      pointer-events: auto;
     }
 
     #mogamboScreen.active { display: flex; }
     #mogamboScreen.revealed { opacity: 1; }
-      to { transform: scale(1.075); }
-    }
 
+    /* EXIT button: styled to match the other buttons (dark pill, gold border, white bold text) */
     #mogamboExit {
-      position: fixed !important;
-      z-index: 2147483647 !important;
-      pointer-events: auto !important;
+      position: fixed;
+      z-index: 2147483647;
       bottom: 8%;
       left: 50%;
       transform: translateX(-50%);
       display: none;
-      padding: 14px 34px;
-      border: 2px solid #FFD447;
-      border-radius: 30px;
-      background: #FFD447;
-      color: #111;
-      font-size: 18px;
-      font-weight: bold;
-      letter-spacing: 3px;
+      padding: 12px 20px;
+      border: 1px solid rgba(255,212,71,.85);
+      border-radius: 25px;
+      background: rgba(0,0,0,.82);
+      color: #fff;
+      font-family: Arial, sans-serif;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: .8px;
       cursor: pointer;
-      box-shadow: 0 0 22px rgba(255,212,71,.55);
       appearance: none;
       -webkit-appearance: none;
       touch-action: manipulation;
+      pointer-events: auto;
     }
 
-    #mogamboExit.visible { display: block !important; visibility: visible !important; opacity: 1 !important; pointer-events: auto !important; }
-    #mogamboExit.locked { pointer-events: auto !important; }
-    #mogamboScreen { pointer-events: auto !important; }
-    #mogamboExit, #mogamboExit * { pointer-events: auto !important; }
-    #mogamboExit:disabled { opacity: 1 !important; cursor: pointer !important; }
-    #mogamboExit { z-index: 2147483001; pointer-events: auto; }
-    #mogamboScreen.active #mogamboExit.visible { display: block !important; visibility: visible !important; opacity: 1 !important; }
-    #mogamboScreen.active #mogamboExit { position: fixed !important; }
-  
+    #mogamboExit.visible { display: block; }
+    #mogamboExit:disabled { opacity: 1; cursor: pointer; }
+
     #srideviPauseFact {
       display: none;
       position: absolute;
@@ -563,11 +556,10 @@
   <!-- MOGAMBO ENDING SCREEN -->
 
   <div id="mogamboScreen" aria-hidden="true">
-    
-    <button id="mogamboExit" class="locked">EXIT</button>
+    <button id="mogamboExit" class="locked">✕ EXIT</button>
   </div>
 
-  
+
 
   <!-- AR SCENE -->
 
@@ -654,8 +646,8 @@
     const blackfaceContextMarker = document.getElementById("blackfaceContextMarker");
     const blackfaceContextPanel = document.getElementById("blackfaceContextPanel");
     const closeBlackfaceContext = document.getElementById("closeBlackfaceContext");
-    // Visual Footnote marker is moved to the left and appears 3 seconds earlier (at 00:00).
-    const BLACKFACE_CONTEXT_AT = 0; // 3 seconds earlier than the previous 00:03 trigger
+    // Visual Footnote marker appears at the start of the video (00:00).
+    const BLACKFACE_CONTEXT_AT = 0;
     let blackfaceContextOpen = false;
     let blackfaceContextShown = false;
     const srideviFacts = ['The song was composed by Laxmikant–Pyarelal, with lyrics by Javed Akhtar.', 'Javed Akhtar shortened an Urdu expression to “Hawa Hawai,” liking its catchy sound.', 'Kavita Krishnamurthy sang the song; the composers felt her voice suited it perfectly.', 'Javed Akhtar deliberately wrote playful opening sounds such as “Laki Chiki,” adding comic flair.', 'The extravagant costume, energetic choreography, and Sridevi’s charismatic performance made the number iconic.', 'The Mr. India soundtrack sold millions of cassettes, and “Hawa Hawai” became a major highlight.', '“Hawa Hawai” has remained popular for decades, inspiring remixes, tributes, film references, and stage performances.'];
@@ -1121,7 +1113,7 @@
       mogamboScreen.setAttribute("aria-hidden", "false");
       message.style.display = "none";
 
-      mogamboExit.textContent = "EXIT";
+      mogamboExit.textContent = "✕ EXIT";
       mogamboExit.disabled = false;
       mogamboExit.classList.add("visible");
       mogamboExit.classList.remove("locked");
@@ -1131,7 +1123,7 @@
       mogamboExit.style.bottom = "auto";
       mogamboExit.style.transform = "translate(-50%, -50%)";
 
-      // Autonomous random hops: reliably animates without needing pointer proximity.
+      // Autonomous random hops for the first 5 seconds.
       const hop = () => {
         if (!mogamboEndingActive || mogamboExitUnlocked) return;
         mogamboExit.style.left = (12 + Math.random() * 76) + "vw";
@@ -1170,12 +1162,6 @@
       }
     });
 
-    function showMogamboExit() {
-      mogamboExit.classList.add("visible");
-      mogamboExit.classList.remove("locked");
-      mogamboExitUnlocked = false;
-    }
-
     // Capture the click on the actual button; no AR canvas handler can swallow it.
     mogamboExit.addEventListener("click", event => {
       event.preventDefault();
@@ -1202,8 +1188,9 @@
 
       mogamboEndingActive = false;
       mogamboExitUnlocked = false;
-      mogamboExitAudioStarted = false;
 
+      mogamboScreen.style.display = "";
+      mogamboScreen.style.opacity = "";
       mogamboScreen.classList.remove("active", "revealed");
       mogamboScreen.setAttribute("aria-hidden", "true");
 
