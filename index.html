@@ -1,236 +1,1377 @@
-
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Mr. India WebAR</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mr. India AR Experience</title>
 
-  <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
 
+  <script>
+    window.mrIndiaFacingMode = "environment";
+
+    const originalGetUserMedia =
+      navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
+
+    navigator.mediaDevices.getUserMedia = function (constraints) {
+      if (constraints && constraints.video) {
+        const updated = { ...constraints };
+        updated.video = constraints.video === true ? {} : { ...constraints.video };
+        updated.video.facingMode = { ideal: window.mrIndiaFacingMode };
+        return originalGetUserMedia(updated);
+      }
+      return originalGetUserMedia(constraints);
+    };
+  </script>
+
   <style>
+    * { box-sizing: border-box; }
+
     body {
       margin: 0;
-      overflow: hidden;
+      background: #080808;
       font-family: Arial, sans-serif;
     }
 
-    #intro {
-      position: fixed;
-      inset: 0;
-      background: #080808;
-      color: white;
-      z-index: 10;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-    }
-
-    #intro button {
-      background: #e9c34a;
-      border: none;
-      padding: 15px 30px;
-      font-size: 16px;
-      cursor: pointer;
-      border-radius: 5px;
-    }
-
-    #info {
-      display: none;
-      position: fixed;
-      left: 50%;
-      bottom: 30px;
-      transform: translateX(-50%);
-      background: rgba(0,0,0,.9);
-      color: white;
-      padding: 20px;
-      width: 80%;
-      max-width: 400px;
-      border: 1px solid #e9c34a;
-      z-index: 20;
-      text-align: center;
-    }
-
-    #info button {
-      background: #e9c34a;
-      border: none;
-      padding: 8px 20px;
-      margin-top: 10px;
-      cursor: pointer;
-    }
-
-    #hint {
+    #message {
       position: fixed;
       top: 20px;
       left: 0;
-      right: 0;
+      width: 100%;
       text-align: center;
       color: white;
-      z-index: 5;
-      text-shadow: 0 2px 5px black;
+      z-index: 10;
+      letter-spacing: 2px;
+      font-size: 13px;
       pointer-events: none;
     }
+
+    #cameraSwitch {
+      position: fixed;
+      bottom: 28px;
+      right: 22px;
+      z-index: 20;
+      width: 55px;
+      height: 55px;
+      border-radius: 50%;
+      border: 1px solid #FFD447;
+      background: rgba(0,0,0,0.8);
+      color: #FFD447;
+      font-size: 28px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    #cameraSwitch:disabled { opacity: 0.5; }
+
+
+    /* SRIDEVI CHARACTER PROFILE */
+    #srideviProfile {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 22px;
+      background: rgba(0,0,0,.82);
+      backdrop-filter: blur(8px);
+      color: #f5f1e8;
+    }
+    #srideviProfile.active { display: flex; }
+    .profile-card {
+      position: relative;
+      width: min(900px, 100%);
+      max-height: 90vh;
+      overflow: auto;
+      display: grid;
+      grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+      gap: 28px;
+      align-items: center;
+      padding: clamp(20px, 4vw, 42px);
+      border: 1px solid rgba(255,212,71,.65);
+      border-radius: 22px;
+      background: linear-gradient(145deg, #171717, #080808);
+      box-shadow: 0 0 45px rgba(255,212,71,.12);
+    }
+    #srideviPortrait {
+      width: 100%;
+      max-height: 62vh;
+      object-fit: contain;
+      object-position: center bottom;
+      filter: drop-shadow(0 12px 24px rgba(0,0,0,.45));
+    }
+    .profile-kicker { color: #FFD447; letter-spacing: 4px; font-size: 11px; }
+    .profile-title { margin: 12px 0 4px; font-size: clamp(32px, 6vw, 56px); letter-spacing: 2px; }
+    .profile-subtitle { color: #c7c2b6; margin: 0 0 22px; }
+    .profile-description { color: #e4e0d8; line-height: 1.7; font-size: 15px; }
+    #playSrideviVideo {
+      width: 100%; margin-top: 24px; padding: 16px 18px;
+      border: 0; border-radius: 30px; background: #FFD447; color: #111;
+      font-weight: 800; letter-spacing: 1px; cursor: pointer;
+    }
+    #closeSrideviProfile {
+      position: absolute; top: 14px; right: 14px; z-index: 2;
+      border: 1px solid #FFD447; border-radius: 24px; padding: 9px 14px;
+      color: #FFD447; background: rgba(0,0,0,.75); cursor: pointer;
+    }
+    @media (max-width: 650px) {
+      .profile-card { grid-template-columns: 1fr; gap: 12px; text-align: center; padding: 28px 20px 22px; }
+      #srideviPortrait { max-height: 34vh; }
+      .profile-description { font-size: 14px; }
+    }
+
+
+
+    /* ANIL CHARACTER PROFILE */
+    #anilProfile {
+      position: fixed; inset: 0; z-index: 95; display: none;
+      align-items: center; justify-content: center; padding: 22px;
+      background: rgba(0,0,0,.84); backdrop-filter: blur(8px); color: #f5f1e8;
+    }
+    #anilProfile.active { display: flex; }
+    .anil-profile-card {
+      position: relative; width: min(850px,100%); max-height: 90vh; overflow: auto;
+      display: grid; grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr);
+      gap: 28px; align-items: center; padding: clamp(20px,4vw,42px);
+      border: 1px solid rgba(255,212,71,.65); border-radius: 22px;
+      background: linear-gradient(145deg,#171717,#080808);
+      box-shadow: 0 0 45px rgba(255,212,71,.12);
+    }
+    #anilPortrait {
+      width: 100%; max-height: 62vh; object-fit: contain; object-position: center bottom;
+      filter: drop-shadow(0 12px 24px rgba(0,0,0,.45));
+    }
+    #closeAnilProfile {
+      position:absolute; top:14px; right:14px; z-index:2;
+      border:1px solid #FFD447; border-radius:24px; padding:9px 14px;
+      color:#FFD447; background:rgba(0,0,0,.75); cursor:pointer;
+    }
+    #playAnilExperience {
+      width:100%; margin-top:24px; padding:16px 18px; border:0; border-radius:30px;
+      background:#FFD447; color:#111; font-weight:800; letter-spacing:1px; cursor:pointer;
+    }
+    @media(max-width:650px) {
+      .anil-profile-card { grid-template-columns:1fr; gap:12px; text-align:center; padding:28px 20px 22px; }
+      #anilPortrait { max-height:32vh; }
+    }
+
+    /* VIDEO SCREEN */
+
+    #videoScreen {
+      position: fixed;
+      inset: 0;
+      background: black;
+      z-index: 100;
+      display: none;
+      overflow: hidden;
+    }
+
+    #videoScreen.active {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #experienceVideo {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: black;
+      transform: scale(0.12);
+      opacity: 0;
+    }
+
+    #videoScreen.zooming #experienceVideo {
+      animation: zoomIntoVideo 1.1s cubic-bezier(.2,.8,.2,1) forwards;
+    }
+
+    @keyframes zoomIntoVideo {
+      0% { transform: scale(0.12); opacity: 0; }
+      45% { opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    #closeVideo {
+      display: none;
+      position: absolute;
+      top: 25px;
+      right: 20px;
+      z-index: 110;
+      background: rgba(0,0,0,.8);
+      color: white;
+      border: 1px solid #FFD447;
+      padding: 12px 20px;
+      border-radius: 25px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    #videoScreen.playing #closeVideo { display: block; }
+    #exitSrideviExperience {
+      display: none;
+      position: absolute;
+      bottom: 24px;
+      left: 24px;
+      z-index: 115;
+      background: rgba(0,0,0,.82);
+      color: #fff;
+      border: 1px solid rgba(255,212,71,.85);
+      padding: 12px 20px;
+      border-radius: 25px;
+      font-weight: 800;
+      letter-spacing: .8px;
+      cursor: pointer;
+    }
+    #videoScreen.active #exitSrideviExperience { display: block; }
+    #pauseSrideviVideo {
+      display: none;
+      position: absolute;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 110;
+      background: rgba(0,0,0,.8);
+      color: #FFD447;
+      border: 1px solid #FFD447;
+      padding: 12px 20px;
+      border-radius: 25px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    #videoScreen.sridevi-only-mode #pauseSrideviVideo { display: block !important; }
+    #pauseSrideviVideo.paused { background: #FFD447; color: #111; }
+    @media (max-width: 520px) {
+      #pauseSrideviVideo { bottom: 24px; left: 50%; right: auto; }
+    }
+
+    /* ANIL CENTRE HOTSPOT */
+
+    #anilContinue {
+      display: none;
+      position: absolute;
+      z-index: 120;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      border: 2px solid #FFD447;
+      background: rgba(0,0,0,0.35);
+      color: #FFD447;
+      font-size: 32px;
+      cursor: pointer;
+      touch-action: manipulation;
+      box-shadow: 0 0 18px rgba(255,212,71,0.7);
+    }
+
+    #anilContinue.visible {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: hotspotPulse 1.2s infinite alternate;
+    }
+
+    @keyframes hotspotPulse {
+      from {
+        box-shadow: 0 0 10px rgba(255,212,71,0.4);
+        transform: translate(-50%, -50%) scale(1);
+      }
+      to {
+        box-shadow: 0 0 30px rgba(255,212,71,0.9);
+        transform: translate(-50%, -50%) scale(1.12);
+      }
+    }
+
+    /* MOGAMBO ENDING */
+
+    #mogamboScreen {
+      position: fixed;
+      inset: 0;
+      z-index: 2147483000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: #000;
+      opacity: 0;
+      transition: opacity 1s ease;
+    }
+
+    /* black screen appears immediately; only the video fades in */
+    #mogamboScreen.active { display: flex; opacity: 1; }
+
+    #mogamboVideo {
+      position: absolute; inset: 0; pointer-events: none;
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #000;
+      opacity: 0;
+      transform: scale(1);
+      transition: opacity 0.35s ease;
+    }
+
+    #mogamboScreen.revealed #mogamboVideo {
+      opacity: 1;
+      animation: mogamboReveal 9s ease-out forwards;
+    }
+
+    @keyframes mogamboReveal {
+      from { transform: scale(1); }
+      to { transform: scale(1.075); }
+    }
+
+    #mogamboFactPopup {
+      position: fixed;
+      z-index: 2147483000;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: min(560px, calc(100% - 36px));
+      padding: 24px 28px;
+      border: 1px solid #FFD447;
+      border-radius: 16px;
+      background: rgba(8,8,8,.94);
+      color: #f5f1e8;
+      text-align: center;
+      box-shadow: 0 0 35px rgba(255,212,71,.2);
+      display: none;
+      pointer-events: none;
+    }
+    #mogamboFactPopup.visible { display: block; }
+    #mogamboFactPopup .fact-label {
+      color: #FFD447;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 3px;
+      margin-bottom: 12px;
+    }
+    #mogamboFactPopup p {
+      margin: 0;
+      line-height: 1.65;
+      font-size: clamp(14px, 2.5vw, 18px);
+    }
+
+    #mogamboExit {
+      position: fixed;
+      z-index: 2147483001;
+      left: 50%;
+      bottom: 8%;
+      top: auto;
+      transform: translateX(-50%);
+      display: none;
+      padding: 14px 34px;
+      border: 2px solid #FFD447;
+      border-radius: 30px;
+      background: rgba(0,0,0,.82);
+      color: #FFD447;
+      font-size: 18px;
+      font-weight: bold;
+      letter-spacing: 3px;
+      cursor: pointer;
+      box-shadow: 0 0 22px rgba(255,212,71,.55);
+      touch-action: manipulation;
+    }
+    #mogamboScreen.active #mogamboExit { display: block; }
+    /* Genuinely untouchable while disabled */
+    #mogamboExit:disabled { pointer-events: none; cursor: not-allowed; opacity: .75; }
+
+    #srideviPauseFact {
+      display: none;
+      position: absolute;
+      left: 50%;
+      top: 22%;
+      bottom: auto;
+      transform: translateX(-50%);
+      z-index: 130;
+      width: min(560px, calc(100% - 36px));
+      box-sizing: border-box;
+      padding: 20px 24px;
+      background: rgba(8,8,8,.91);
+      border: 1px solid #FFD447;
+      border-radius: 16px;
+      color: #f5f1e8;
+      text-align: center;
+      box-shadow: 0 10px 35px rgba(0,0,0,.35);
+    }
+    #videoScreen.sridevi-only-mode #srideviPauseFact.visible { display: block !important; }
+    #srideviPauseFact .fact-label {
+      color: #FFD447; letter-spacing: 3px; font-size: 11px; font-weight: 800;
+      margin-bottom: 8px;
+    }
+    #srideviPauseFact p { margin: 0; line-height: 1.6; font-size: clamp(14px, 2.5vw, 18px); }
+
+
+    /* CRITICAL CONTEXT HOTSPOT — HAWA HAWAI */
+    #blackfaceContextMarker {
+      display: none;
+      position: absolute;
+      top: 22px;
+      left: 18px;
+      right: auto;
+      margin-right: auto;
+      z-index: 125;
+      padding: 7px 11px;
+      border: 1px solid rgba(255,212,71,.75);
+      border-radius: 7px;
+      color: #FFD447;
+      background: rgba(0,0,0,.58);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .6px;
+      cursor: pointer;
+      box-shadow: 0 0 12px rgba(255,212,71,.12);
+      backdrop-filter: blur(4px);
+    }
+    #videoScreen.sridevi-only-mode #blackfaceContextMarker.visible {
+      display: block;
+    }
+    #blackfaceContextPanel {
+      display: none;
+      position: absolute;
+      inset: 0;
+      z-index: 140;
+      align-items: center;
+      justify-content: center;
+      padding: 22px;
+      background: rgba(0,0,0,.72);
+      backdrop-filter: blur(5px);
+    }
+    #blackfaceContextPanel.visible { display: flex; }
+    .critical-context-card {
+      position: relative;
+      width: min(680px, 100%);
+      max-height: 88vh;
+      overflow: auto;
+      padding: clamp(18px,4vw,30px);
+      border: 1px solid rgba(255,212,71,.72);
+      border-radius: 5px;
+      color: #f5f1e8;
+      background: linear-gradient(145deg,#191919,#070707);
+      box-shadow: 0 22px 70px rgba(0,0,0,.55);
+    }
+    .critical-context-kicker {
+      color: #FFD447;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 2.8px;
+      text-transform: uppercase;
+    }
+    .critical-context-card h2 {
+      margin: 10px 0 18px;
+      font-family: Georgia, 'Times New Roman', serif;
+      font-weight: 500;
+      font-size: clamp(27px,5vw,39px);
+      letter-spacing: -.5px;
+    }
+    .footnote-image-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 7;
+      margin: 0 0 20px;
+      overflow: hidden;
+      border: 1px dashed rgba(255,212,71,.55);
+      background: repeating-linear-gradient(135deg,#171717,#171717 12px,#202020 12px,#202020 24px);
+      display: grid;
+      place-items: center;
+    }
+    .footnote-image-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .footnote-image-placeholder {
+      position: absolute; inset: 0; display: grid; place-items: center;
+      padding: 12px; color: #b8b2a4; text-align: center; font-size: 11px;
+      letter-spacing: 1.5px; text-transform: uppercase; pointer-events: none;
+    }
+    .visual-footnote-points { list-style: none; counter-reset: footnote; padding: 0; margin: 0 0 20px; }
+    .visual-footnote-points li {
+      counter-increment: footnote; position: relative; padding: 13px 0 13px 42px;
+      border-top: 1px solid rgba(255,255,255,.13); color: #e8e4dc;
+      font-size: 14px; line-height: 1.6;
+    }
+    .visual-footnote-points li::before {
+      content: "0" counter(footnote); position: absolute; left: 0; top: 15px;
+      color: #FFD447; font-size: 11px; font-weight: 800; letter-spacing: 1px;
+    }
+    #closeBlackfaceContext {
+      margin-top: 12px;
+      width: 100%;
+      padding: 14px 18px;
+      border: 0;
+      border-radius: 28px;
+      background: #FFD447;
+      color: #111;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    @media(max-width:520px) {
+      #blackfaceContextMarker { top: 14px; left: 12px; right: auto; margin-right: auto; padding: 7px 9px; font-size: 11px; }
+      .critical-context-card { padding: 22px; }
+    }
+
   </style>
 </head>
 
 <body>
 
-<div id="intro">
-  <h1>MR. INDIA</h1>
-  <p>Enter the world of invisible adventures.</p>
-  <button id="start">START EXPERIENCE</button>
-</div>
+  <div id="message">SCAN THE MR. INDIA POSTER</div>
 
-<div id="hint">Scan the Mr. India poster</div>
+  <button id="cameraSwitch" aria-label="Switch camera">⇄</button>
 
-<div id="info">
-  <h2 id="infoTitle"></h2>
-  <p id="infoText"></p>
-  <button onclick="closeInfo()">CLOSE</button>
-</div>
 
-<a-scene
-  mindar-image="imageTargetSrc: ./poster.mind; autoStart: false;"
-  embedded
-  color-space="sRGB"
-  renderer="colorManagement: true; physicallyCorrectLights"
-  vr-mode-ui="enabled: false"
-  device-orientation-permission-ui="enabled: false">
+  <!-- SRIDEVI CHARACTER PROFILE -->
+  <div id="srideviProfile" aria-hidden="true">
+    <section class="profile-card" role="dialog" aria-modal="true" aria-labelledby="srideviProfileTitle">
+      <button id="closeSrideviProfile" aria-label="Close character profile">✕</button>
+      <img id="srideviPortrait" src="./sridevi-cutout.png" alt="Sridevi as Seema in Mr. India">
+      <div class="profile-copy">
+        <div class="profile-kicker">CHARACTER FILE · 01</div>
+        <h1 class="profile-title" id="srideviProfileTitle">SEEMA</h1>
+        <p class="profile-subtitle">Sridevi · Mr. India (1987)</p>
+        <p class="profile-description">
+          A spirited journalist with a playful, fearless personality.
+          Seema brings humour, warmth and a lively sense of adventure to
+          the story as she becomes part of Arun's extraordinary world.
+        </p>
+        <button id="playSrideviVideo">▶ &nbsp; CLICK HERE TO PLAY THE VIDEO</button>
+      </div>
+    </section>
+  </div>
 
-  <a-assets>
+  <!-- ANIL KAPOOR CHARACTER PROFILE -->
+  <div id="anilProfile" aria-hidden="true">
+    <section class="anil-profile-card" role="dialog" aria-modal="true" aria-labelledby="anilProfileTitle">
+      <button id="closeAnilProfile" aria-label="Close Anil profile">✕</button>
+      <img id="anilPortrait" src="./anil-cutout.png" alt="Anil Kapoor as Arun in Mr. India" onerror="this.style.display='none'">
+      <div class="profile-copy">
+        <div class="profile-kicker">CHARACTER FILE · 02</div>
+        <h1 class="profile-title" id="anilProfileTitle">ARUN</h1>
+        <p class="profile-subtitle">Anil Kapoor · Mr. India (1987)</p>
+        <p class="profile-description">A warm-hearted, resourceful man who secretly uses an extraordinary invisibility device to protect a group of orphaned children. Arun's courage, humour, and compassion turn an ordinary life into an unforgettable fight against Mogambo.</p>
+        <button id="playAnilExperience">▶ &nbsp; ENTER ARUN'S STORY</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- VIDEO SCREEN -->
+
+  <div id="videoScreen">
     <video
-      id="srideviVideo"
-      src="./sridevi.mp4"
-      loop
+      id="experienceVideo"
+      src="./sridevivideo.mp4"
       playsinline
-      crossorigin="anonymous">
+      webkit-playsinline
+      preload="auto">
     </video>
-  </a-assets>
 
-  <a-camera
-    position="0 0 0"
-    look-controls="enabled: false">
-  </a-camera>
+    <div id="srideviPauseFact" role="status" aria-live="polite">
+      <div class="fact-label">DID YOU KNOW?</div>
+      <p id="srideviPauseFactText"></p>
+    </div>
 
-  <a-entity mindar-image-target="targetIndex: 0">
 
-    <!-- SRIDEVI CLICK HOTSPOT -->
-    <a-entity
-      id="srideviHotspot"
-      class="clickable"
-      geometry="primitive: plane; width: 0.30; height: 0.55"
-      material="color: #FFD700; opacity: 0.12; transparent: true"
-      position="-0.25 0.05 0.02"
-      visible="true">
+    <button id="blackfaceContextMarker" aria-label="Open critical context about representation in Hawa Hawai">
+      ¹ VISUAL FOOTNOTE
+    </button>
+    <div id="blackfaceContextPanel" role="dialog" aria-modal="true" aria-labelledby="blackfaceContextTitle">
+      <section class="critical-context-card">
+        <div class="critical-context-kicker">VISUAL FOOTNOTE 01 · CRITICAL VIEWING</div>
+        <h2 id="blackfaceContextTitle">Skin Tone & Spectacle</h2>
+        <div class="footnote-image-frame">
+          <img src="./visual-footnote-image.jpeg" alt="Your supporting image for Visual Footnote 01" onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none'">
+          <span class="footnote-image-placeholder">Image slot · add your image as<br>visual-footnote-image.jpg</span>
+        </div>
+        <ul class="visual-footnote-points">
+          <li>The background dancers appear with darkened skin and Afro wigs.</li>
+          <li>This invokes blackface, a historically racist theatrical practice.</li>
+          <li>Black bodies and features are used as exotic visual decoration rather than represented respectfully.</li>
+          <li>It reinforces racial stereotypes and anti-Black imagery.</li>
+        </ul>
+        <button id="closeBlackfaceContext">RETURN TO THE SCENE</button>
+      </section>
+    </div>
+
+    <button id="pauseSrideviVideo" aria-label="Pause or resume Sridevi video">Ⅱ PAUSE</button>
+    <button id="closeVideo">← BACK TO POSTER</button>
+    <button id="exitSrideviExperience" aria-label="Exit Sridevi video and return to poster">✕ EXIT</button>
+    <button id="anilContinue" aria-label="Continue scene">✦</button>
+  </div>
+
+  <!-- MOGAMBO ENDING SCREEN -->
+
+  <div id="mogamboScreen" aria-hidden="true">
+    <video id="mogamboVideo" src="./mogambofinal.mp4" playsinline webkit-playsinline preload="auto"></video>
+    <button id="mogamboExit" disabled>EXIT</button>
+  </div>
+
+  <audio id="mogamboAudio" src="./mogamboaudio.mp3" preload="auto"></audio>
+
+  <!-- AR SCENE -->
+
+  <a-scene
+    mindar-image="imageTargetSrc: ./mrindia.mind; filterMinCF: 0.0001; filterBeta: 0.001;"
+    color-space="sRGB"
+    vr-mode-ui="enabled: false"
+    device-orientation-permission-ui="enabled: false">
+
+    <a-assets>
+      <img id="poster" src="./poster.jpg">
+    </a-assets>
+
+    <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
+
+    <a-entity mindar-image-target="targetIndex: 0">
+
+      <a-entity id="posterContent">
+
+        <a-plane
+          id="posterPlane"
+          src="#poster"
+          width="1"
+          height="1.5"
+          position="0 0 0">
+        </a-plane>
+
+        <!-- SRIDEVI HITBOX -->
+
+        <a-sphere
+          id="srideviHitbox"
+          radius="0.20"
+          position="-0.28 0.34 0.18"
+          material="shader: flat; color: white; transparent: true; opacity: 0.001; depthWrite: false">
+        </a-sphere>
+
+        <!-- SRIDEVI MARKER -->
+
+        <a-entity
+          id="srideviMarker"
+          geometry="primitive: ring; radiusInner: 0.075; radiusOuter: 0.09"
+          material="color: #FFD447; shader: flat"
+          position="-0.28 0.34 0.15"
+          animation="property: scale; from: 1 1 1; to: 1.18 1.18 1; dir: alternate; dur: 1000; loop: true">
+        </a-entity>
+
+        <!-- ANIL HITBOX -->
+
+        <a-sphere
+          id="anilHitbox"
+          radius="0.20"
+          position="0.22 0.12 0.18"
+          material="shader: flat; color: white; transparent: true; opacity: 0.001; depthWrite: false">
+        </a-sphere>
+
+        <!-- ANIL MARKER -->
+
+        <a-entity
+          id="anilMarker"
+          geometry="primitive: ring; radiusInner: 0.075; radiusOuter: 0.09"
+          material="color: #FFD447; shader: flat"
+          position="0.22 0.12 0.15">
+        </a-entity>
+
+      </a-entity>
     </a-entity>
+  </a-scene>
 
-    <!-- SRIDEVI VIDEO -->
-    <a-video
-      id="srideviOverlay"
-      src="#srideviVideo"
-      width="0.48"
-      height="0.72"
-      position="-0.65 -0.05 0.08"
-      visible="false">
-    </a-video>
+  <!-- JAVASCRIPT -->
 
-    <!-- ANIL KAPOOR HOTSPOT -->
-    <a-entity
-      id="anilHotspot"
-      class="clickable"
-      geometry="primitive: plane; width: 0.30; height: 0.55"
-      material="color: #FFD700; opacity: 0.12; transparent: true"
-      position="0.20 0.05 0.03">
-    </a-entity>
+  <script>
+    const scene = document.querySelector("a-scene");
+    const cameraSwitch = document.getElementById("cameraSwitch");
+    const posterContent = document.getElementById("posterContent");
+    const sridevi = document.getElementById("srideviHitbox");
+    const anil = document.getElementById("anilHitbox");
+    const video = document.getElementById("experienceVideo");
+    const screen = document.getElementById("videoScreen");
+    const closeButton = document.getElementById("closeVideo");
+    const exitSrideviExperience = document.getElementById("exitSrideviExperience");
+    const pauseSrideviVideo = document.getElementById("pauseSrideviVideo");
+    const srideviPauseFact = document.getElementById("srideviPauseFact");
+    const srideviPauseFactText = document.getElementById("srideviPauseFactText");
+    const blackfaceContextMarker = document.getElementById("blackfaceContextMarker");
+    const blackfaceContextPanel = document.getElementById("blackfaceContextPanel");
+    const closeBlackfaceContext = document.getElementById("closeBlackfaceContext");
+    // Visual Footnote marker is moved to the left and appears 3 seconds earlier (at 00:00).
+    const BLACKFACE_CONTEXT_AT = 0; // 3 seconds earlier than the previous 00:03 trigger
+    let blackfaceContextOpen = false;
+    let blackfaceContextShown = false;
+    const srideviFacts = ['The song was composed by Laxmikant–Pyarelal, with lyrics by Javed Akhtar.', 'Javed Akhtar shortened an Urdu expression to “Hawa Hawai,” liking its catchy sound.', 'Kavita Krishnamurthy sang the song; the composers felt her voice suited it perfectly.', 'Javed Akhtar deliberately wrote playful opening sounds such as “Laki Chiki,” adding comic flair.', 'The extravagant costume, energetic choreography, and Sridevi’s charismatic performance made the number iconic.', 'The Mr. India soundtrack sold millions of cassettes, and “Hawa Hawai” became a major highlight.', '“Hawa Hawai” has remained popular for decades, inspiring remixes, tributes, film references, and stage performances.'];
+    let lastSrideviFactIndex = -1;
+    const anilProfile = document.getElementById("anilProfile");
+    const closeAnilProfile = document.getElementById("closeAnilProfile");
+    const playAnilExperience = document.getElementById("playAnilExperience");
+    let anilProfileOpen = false;
+    const srideviProfile = document.getElementById("srideviProfile");
+    const closeSrideviProfile = document.getElementById("closeSrideviProfile");
+    const playSrideviVideo = document.getElementById("playSrideviVideo");
+    const anilContinue = document.getElementById("anilContinue");
+    const message = document.getElementById("message");
+    const mogamboScreen = document.getElementById("mogamboScreen");
+    const mogamboExit = document.getElementById("mogamboExit");
+    const mogamboVideo = document.getElementById("mogamboVideo");
+    const mogamboFactPopup = document.getElementById("mogamboFactPopup");
+    const mogamboAudio = document.getElementById("mogamboAudio");
+    const target = document.querySelector("[mindar-image-target]");
 
-    <!-- MOGAMBO HOTSPOT -->
-    <a-entity
-      id="mogamboHotspot"
-      class="clickable"
-      geometry="primitive: plane; width: 0.30; height: 0.55"
-      material="color: #FFD700; opacity: 0.12; transparent: true"
-      position="0.48 0.38 0.03">
-    </a-entity>
+    let videoOpen = false;
+    let profileOpen = false;
+    let currentExperience = "idle";
+    let switchingCamera = false;
+    let targetVisible = false;
+    let directClickInstalled = false;
 
-  </a-entity>
-</a-scene>
+    const anilVideos = [
+      "./part1.mp4",
+      "./part2.mp4",
+      "./part4.mp4"
+    ];
 
-<script>
-  const scene = document.querySelector("a-scene");
-  const arSystem = scene.systems["mindar-image-system"];
+    let anilPart = 0;
+    let originalPosition = null;
+    let originalScale = null;
 
-  const intro = document.getElementById("intro");
-  const startButton = document.getElementById("start");
+    let mogamboTimers = [];
+    let mogamboExitUnlocked = false;
+    let mogamboEndingActive = false;
 
-  const video = document.getElementById("srideviVideo");
-  const videoOverlay = document.getElementById("srideviOverlay");
+    // CAMERA READY
 
-  const hint = document.getElementById("hint");
+    scene.addEventListener("arReady", () => {
+      cameraSwitch.style.display = "flex";
+      cameraSwitch.disabled = false;
+      switchingCamera = false;
 
-  startButton.addEventListener("click", async () => {
-    intro.style.display = "none";
-    await arSystem.start();
-  });
+      message.textContent = targetVisible
+        ? "CHOOSE A CHARACTER"
+        : "SCAN THE MR. INDIA POSTER";
+    });
 
-  // Sridevi interaction
-  document.getElementById("srideviHotspot")
-    .addEventListener("click", async () => {
+    // CAMERA SWITCH
 
-      videoOverlay.setAttribute("visible", true);
+    cameraSwitch.addEventListener("click", async () => {
+      if (switchingCamera || videoOpen) return;
+
+      switchingCamera = true;
+      cameraSwitch.disabled = true;
+      message.textContent = "SWITCHING CAMERA...";
+
+      const arSystem = scene.systems["mindar-image-system"];
+
+      window.mrIndiaFacingMode =
+        window.mrIndiaFacingMode === "environment"
+          ? "user"
+          : "environment";
 
       try {
-        await video.play();
-      } catch (e) {
-        console.log("Video playback requires user interaction.");
+        await arSystem.stop();
+        await new Promise(resolve => setTimeout(resolve, 500));
+        await arSystem.start();
+      } catch (error) {
+        console.error("CAMERA SWITCH ERROR:", error);
+        message.textContent = "CAMERA SWITCH FAILED";
+        switchingCamera = false;
+        cameraSwitch.disabled = false;
       }
     });
 
-  // Anil Kapoor information
-  document.getElementById("anilHotspot")
-    .addEventListener("click", () => {
+    // SRIDEVI PROFILE FIRST, VIDEO ONLY AFTER THE USER PRESSES PLAY
 
-      showInfo(
-        "ARUN / MR. INDIA",
-        "The man who became invisible and fought to protect the children."
-      );
+    function openSridevi() {
+      if (videoOpen || profileOpen) return;
+      profileOpen = true;
+      currentExperience = "sridevi-profile";
+      srideviProfile.classList.add("active");
+      srideviProfile.setAttribute("aria-hidden", "false");
+      message.style.display = "none";
+    }
+
+    function closeSrideviProfilePanel() {
+      profileOpen = false;
+      anilProfileOpen = false;
+      anilProfile.classList.remove("active");
+      anilProfile.setAttribute("aria-hidden", "true");
+      srideviProfile.classList.remove("active");
+      srideviProfile.setAttribute("aria-hidden", "true");
+      currentExperience = "idle";
+      message.style.display = "block";
+      message.textContent = targetVisible ? "CHOOSE A CHARACTER" : "SCAN THE MR. INDIA POSTER";
+    }
+
+    async function playSrideviExperience() {
+      if (!profileOpen || videoOpen) return;
+      closeSrideviProfilePanel();
+
+      videoOpen = true;
+      currentExperience = "sridevi";
+      message.textContent = "ENTERING SEEMA'S WORLD";
+
+      const object = posterContent.object3D;
+      originalPosition = object.position.clone();
+      originalScale = object.scale.clone();
+      posterContent.removeAttribute("animation");
+
+      const faceX = -0.28;
+      const faceY = 0.34;
+      const zoomScale = 4.5;
+      const duration = 1300;
+      const startPosition = object.position.clone();
+      const startScale = object.scale.clone();
+      const endPosition = new THREE.Vector3(-faceX * zoomScale, -faceY * zoomScale, 0);
+      const endScale = new THREE.Vector3(zoomScale, zoomScale, zoomScale);
+      const startTime = performance.now();
+
+      await new Promise(resolve => {
+        function animateZoom(now) {
+          const progress = Math.min((now - startTime) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 4);
+          object.position.lerpVectors(startPosition, endPosition, eased);
+          object.scale.lerpVectors(startScale, endScale, eased);
+          if (progress < 1) requestAnimationFrame(animateZoom);
+          else resolve();
+        }
+        requestAnimationFrame(animateZoom);
+      });
+
+      video.src = "./sridevivideo.mp4";
+      video.load();
+      video.currentTime = 0;
+      blackfaceContextShown = false;
+      blackfaceContextOpen = false;
+      blackfaceContextMarker.classList.remove("visible");
+      blackfaceContextPanel.classList.remove("visible");
+      screen.classList.add("active");
+      screen.classList.remove("zooming", "playing");
+      screen.classList.add("sridevi-only-mode");
+      pauseSrideviVideo.style.display = "";
+      srideviPauseFact.style.display = "";
+      anilContinue.classList.remove("visible");
+
+      video.addEventListener("playing", () => screen.classList.add("playing"), { once: true });
+      requestAnimationFrame(() => screen.classList.add("zooming"));
+
+      try {
+        await video.play();
+        message.style.display = "none";
+        // Keep the marker reveal tied to the video beginning, after the poster zoom.
+        if (!blackfaceContextShown && video.currentTime >= BLACKFACE_CONTEXT_AT) {
+          blackfaceContextShown = true;
+          blackfaceContextMarker.classList.add("visible");
+        }
+      } catch (error) {
+        console.error("SRIDEVI VIDEO PLAYBACK ERROR:", error);
+        closeExperience();
+      }
+    }
+
+    playSrideviVideo.addEventListener("click", playSrideviExperience);
+    closeSrideviProfile.addEventListener("click", closeSrideviProfilePanel);
+    srideviProfile.addEventListener("click", event => {
+      if (event.target === srideviProfile) closeSrideviProfilePanel();
     });
 
-  // Mogambo information
-  document.getElementById("mogamboHotspot")
-    .addEventListener("click", () => {
-
-      showInfo(
-        "MOGAMBO",
-        "An iconic villain whose powerful presence gave Indian cinema one of its most unforgettable dialogues: Mogambo Khush Hua!"
-      );
+    // TIMED, NON-INTRUSIVE VISUAL FOOTNOTE FOR HAWA HAWAI
+    video.addEventListener("timeupdate", () => {
+      if (
+        currentExperience === "sridevi" &&
+        videoOpen &&
+        !blackfaceContextShown &&
+        video.currentTime >= BLACKFACE_CONTEXT_AT
+      ) {
+        blackfaceContextShown = true;
+        blackfaceContextMarker.classList.add("visible");
+      }
     });
 
-  function showInfo(title, text) {
-    document.getElementById("infoTitle").innerText = title;
-    document.getElementById("infoText").innerText = text;
-    document.getElementById("info").style.display = "block";
-  }
-
-  function closeInfo() {
-    document.getElementById("info").style.display = "none";
-  }
-
-  // Tracking status
-  document.querySelector("[mindar-image-target]")
-    .addEventListener("targetFound", () => {
-      hint.innerText = "Poster detected! Tap a character.";
-    });
-
-  document.querySelector("[mindar-image-target]")
-    .addEventListener("targetLost", () => {
-      hint.innerText = "Scan the Mr. India poster";
+    blackfaceContextMarker.addEventListener("click", () => {
+      if (currentExperience !== "sridevi" || !videoOpen) return;
+      blackfaceContextOpen = true;
       video.pause();
-      videoOverlay.setAttribute("visible", false);
+      srideviPauseFact.classList.remove("visible");
+      blackfaceContextPanel.classList.add("visible");
     });
-</script>
+
+    closeBlackfaceContext.addEventListener("click", () => {
+      blackfaceContextOpen = false;
+      blackfaceContextPanel.classList.remove("visible");
+      if (currentExperience === "sridevi" && videoOpen && !video.ended) {
+        blackfaceContextMarker.classList.add("visible");
+        video.play().catch(error => console.error("CONTEXT RESUME ERROR:", error));
+      }
+    });
+
+    // SRIDEVI VIDEO PAUSE / RESUME
+    function showRandomSrideviFact() {
+      let factIndex = Math.floor(Math.random() * srideviFacts.length);
+      if (srideviFacts.length > 1 && factIndex === lastSrideviFactIndex) {
+        factIndex = (factIndex + 1 + Math.floor(Math.random() * (srideviFacts.length - 1))) % srideviFacts.length;
+      }
+      lastSrideviFactIndex = factIndex;
+      srideviPauseFactText.textContent = srideviFacts[factIndex];
+      srideviPauseFact.classList.add("visible");
+    }
+
+    pauseSrideviVideo.addEventListener("click", () => {
+      if (currentExperience !== "sridevi" || !videoOpen) return;
+      if (video.paused) {
+        video.play().catch(error => console.error("RESUME ERROR:", error));
+      } else {
+        video.pause();
+      }
+    });
+
+    video.addEventListener("play", () => {
+      if (currentExperience === "sridevi") {
+        srideviPauseFact.classList.remove("visible");
+        pauseSrideviVideo.textContent = "Ⅱ PAUSE";
+        pauseSrideviVideo.classList.remove("paused");
+      }
+    });
+
+    video.addEventListener("pause", () => {
+      if (currentExperience !== "sridevi") {
+        srideviPauseFact.classList.remove("visible");
+        pauseSrideviVideo.classList.remove("paused");
+        return;
+      }
+      if (videoOpen && !video.ended && !blackfaceContextOpen) {
+        pauseSrideviVideo.textContent = "▶ RESUME";
+        pauseSrideviVideo.classList.add("paused");
+        showRandomSrideviFact();
+      }
+    });
+
+    // ANIL INTERACTION
+
+    function openAnilProfile() {
+      if (videoOpen || profileOpen || anilProfileOpen) return;
+      anilProfileOpen = true;
+      currentExperience = "anil-profile";
+      anilProfile.classList.add("active");
+      anilProfile.setAttribute("aria-hidden", "false");
+      message.style.display = "none";
+    }
+
+    function closeAnilProfilePanel() {
+      anilProfileOpen = false;
+      anilProfile.classList.remove("active");
+      anilProfile.setAttribute("aria-hidden", "true");
+      currentExperience = "idle";
+      message.style.display = "block";
+      message.textContent = targetVisible ? "CHOOSE A CHARACTER" : "SCAN THE MR. INDIA POSTER";
+    }
+
+    async function selectAnil() {
+      if (videoOpen || anilProfileOpen) return;
+      console.log("ANIL KAPOOR CLICKED");
+      videoOpen = true;
+      currentExperience = "anil";
+      anilPart = 0;
+      message.textContent = "ENTERING ANIL'S WORLD";
+      message.style.display = "none";
+      posterContent.removeAttribute("animation");
+      screen.classList.add("active");
+      screen.classList.remove("zooming", "playing", "sridevi-only-mode");
+      pauseSrideviVideo.style.display = "none";
+      srideviPauseFact.style.display = "none";
+      srideviPauseFact.classList.remove("visible");
+      pauseSrideviVideo.textContent = "Ⅱ PAUSE";
+      pauseSrideviVideo.classList.remove("paused");
+      anilContinue.classList.remove("visible");
+      video.src = anilVideos[0];
+      video.load();
+      video.currentTime = 0;
+      requestAnimationFrame(() => screen.classList.add("zooming"));
+      try {
+        await video.play();
+        screen.classList.add("playing");
+        console.log("ANIL PART 1 PLAYING");
+      } catch (error) {
+        console.error("ANIL VIDEO PLAYBACK ERROR:", error);
+        closeExperience();
+      }
+    }
+
+    closeAnilProfile.addEventListener("click", closeAnilProfilePanel);
+    anilProfile.addEventListener("click", event => {
+      if (event.target === anilProfile) closeAnilProfilePanel();
+    });
+    playAnilExperience.addEventListener("click", () => {
+      closeAnilProfilePanel();
+      selectAnil();
+    });
+
+    // ANIL CENTRE HOTSPOT
+
+    anilContinue.addEventListener("click", async () => {
+      if (currentExperience !== "anil" || !videoOpen) return;
+
+      console.log("ANIL CONTINUE CLICKED");
+      anilContinue.classList.remove("visible");
+
+      anilPart++;
+
+      if (anilPart < anilVideos.length) {
+        video.pause();
+        video.src = anilVideos[anilPart];
+        video.load();
+        video.currentTime = 0;
+
+        try {
+          await video.play();
+          screen.classList.add("playing");
+          console.log("ANIL PART " + (anilPart + 1) + " PLAYING");
+        } catch (error) {
+          console.error("ANIL NEXT VIDEO ERROR:", error);
+          closeExperience();
+        }
+      }
+    });
+
+    // POSTER CLICK DETECTION
+
+    function installDirectClickDetection() {
+      if (directClickInstalled) return;
+
+      // Wait for A-Frame to finish creating the camera and renderer.
+      const tryInstall = () => {
+        if (!scene.renderer || !scene.camera) {
+          requestAnimationFrame(tryInstall);
+          return;
+        }
+
+        const canvas = scene.renderer.domElement;
+        const raycaster = new THREE.Raycaster();
+        const pointer = new THREE.Vector2();
+
+        // Use explicit meshes for the invisible sphere hotspots.
+        const srideviMesh = sridevi.getObject3D("mesh");
+        const anilMesh = anil.getObject3D("mesh");
+        if (!srideviMesh || !anilMesh) {
+          requestAnimationFrame(tryInstall);
+          return;
+        }
+
+        canvas.style.pointerEvents = "auto";
+        canvas.style.touchAction = "manipulation";
+
+        const onTap = event => {
+          if (videoOpen || profileOpen || anilProfileOpen || switchingCamera ||
+              !targetVisible || currentExperience !== "idle") return;
+
+          // Do not turn UI/button clicks into AR hotspot selections.
+          if (event.target && event.target.closest &&
+              event.target.closest("button, a, input, textarea, select, video")) return;
+
+          // Listen at document level: taps may be intercepted/bubbled by A-Frame
+          // wrappers or overlays and never arrive directly on the renderer canvas.
+          const rect = canvas.getBoundingClientRect();
+          if (rect.width <= 0 || rect.height <= 0 ||
+              event.clientX < rect.left || event.clientX > rect.right ||
+              event.clientY < rect.top || event.clientY > rect.bottom) return;
+
+          pointer.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+          pointer.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
+
+          scene.object3D.updateMatrixWorld(true);
+          scene.camera.updateMatrixWorld(true);
+          srideviMesh.updateMatrixWorld(true);
+          anilMesh.updateMatrixWorld(true);
+          raycaster.setFromCamera(pointer, scene.camera);
+
+          const hitS = raycaster.intersectObject(srideviMesh, true)[0];
+          const hitA = raycaster.intersectObject(anilMesh, true)[0];
+          if (!hitS && !hitA) return;
+
+          if (hitS && (!hitA || hitS.distance <= hitA.distance)) openSridevi();
+          else openAnilProfile();
+        };
+
+        // Document-level pointerup covers touch and mouse even when the canvas
+        // is not the direct event target; raycast still uses the renderer rect.
+        document.addEventListener("pointerup", onTap, false);
+        directClickInstalled = true;
+        console.log("AR HOTSPOT RAYCAST READY", { srideviMesh, anilMesh });
+      };
+
+      tryInstall();
+    }
+
+    scene.addEventListener("loaded", installDirectClickDetection);
+    scene.addEventListener("renderstart", installDirectClickDetection);
+    installDirectClickDetection();
+
+    // VIDEO ENDED HANDLER — FINAL ANIL CLIP GOES DIRECTLY TO MOGAMBO
+
+    video.addEventListener("ended", () => {
+      const endedSource = video.currentSrc || video.src;
+
+      console.log(
+        "VIDEO ENDED:",
+        endedSource,
+        "| experience:",
+        currentExperience,
+        "| Anil part:",
+        anilPart + 1
+      );
+
+      // If part4.mp4 ended, force Mogambo regardless of state.
+      if (endedSource.includes("part4.mp4")) {
+        startMogamboEnding();
+        return;
+      }
+
+      if (currentExperience === "mogambo") return;
+
+      if (currentExperience === "sridevi") {
+        closeExperience();
+        return;
+      }
+
+      if (currentExperience === "anil") {
+        if (anilPart < anilVideos.length - 1) {
+          anilContinue.classList.add("visible");
+        } else {
+          startMogamboEnding();
+        }
+      }
+    });
+
+    // MOGAMBO ENDING
+
+    const DODGE_MS = 5000;
+    let mogamboFinalStarted = false;
+
+    function clearMogamboTimers() {
+      mogamboTimers.forEach(t => { clearTimeout(t); clearInterval(t); });
+      mogamboTimers = [];
+    }
+
+    function placeExitAtRest() {
+      mogamboExit.style.left = "50%";
+      mogamboExit.style.top = "auto";
+      mogamboExit.style.bottom = "8%";
+      mogamboExit.style.transform = "translateX(-50%)";
+    }
+
+    function lockMogamboExit() {
+      mogamboExitUnlocked = false;
+      mogamboExit.disabled = true;
+    }
+
+    function unlockMogamboExit() {
+      mogamboExitUnlocked = true;
+      mogamboExit.disabled = false;
+      placeExitAtRest();            // stops moving, sits at the bottom
+    }
+
+    function dodgeFrom(px, py) {
+      const w = mogamboExit.offsetWidth;
+      const h = mogamboExit.offsetHeight;
+      const m = 16;
+      const maxX = Math.max(m, window.innerWidth - w - m);
+      const maxY = Math.max(m, window.innerHeight - h - m);
+
+      // try several spots, keep the one farthest from the pointer
+      let best = { x: m, y: m }, bestDist = -1;
+      for (let i = 0; i < 14; i++) {
+        const x = m + Math.random() * (maxX - m);
+        const y = m + Math.random() * (maxY - m);
+        const d = Math.hypot(x + w / 2 - px, y + h / 2 - py);
+        if (d > bestDist) { bestDist = d; best = { x, y }; }
+      }
+      mogamboExit.style.left = best.x + "px";
+      mogamboExit.style.top = best.y + "px";
+      mogamboExit.style.bottom = "auto";
+      mogamboExit.style.transform = "none";
+    }
+
+    function handleExitProximity(event) {
+      if (!mogamboEndingActive || mogamboExitUnlocked) return;
+      const r = mogamboExit.getBoundingClientRect();
+      const cx = r.left + r.width / 2;
+      const cy = r.top + r.height / 2;
+      if (Math.hypot(event.clientX - cx, event.clientY - cy) < 130) {
+        dodgeFrom(event.clientX, event.clientY);
+      }
+    }
+    document.addEventListener("pointermove", handleExitProximity);
+    document.addEventListener("pointerdown", handleExitProximity); // touch devices
+
+    function startMogamboEnding() {
+      console.log("STARTING MOGAMBO ENDING");
+
+      video.pause();
+      screen.classList.remove("active", "zooming", "playing", "sridevi-only-mode");
+      pauseSrideviVideo.style.display = "";
+      srideviPauseFact.style.display = "";
+      srideviPauseFact.classList.remove("visible");
+      pauseSrideviVideo.textContent = "Ⅱ PAUSE";
+      pauseSrideviVideo.classList.remove("paused");
+      anilContinue.classList.remove("visible");
+
+      clearMogamboTimers();
+      videoOpen = true;
+      currentExperience = "mogambo";
+      mogamboEndingActive = true;
+      mogamboFinalStarted = false;
+
+      // screen stays pure black: preload the final clip but do NOT show or play it yet
+      mogamboVideo.pause();
+      mogamboVideo.muted = false;
+      mogamboVideo.src = "./mogambofinal.mp4";
+      mogamboVideo.load();
+      mogamboScreen.classList.remove("revealed");
+
+      mogamboExit.textContent = "EXIT";
+      placeExitAtRest();
+      lockMogamboExit();                       // disabled during the dodge
+
+      mogamboScreen.classList.add("active");   // black screen appears
+      mogamboScreen.setAttribute("aria-hidden", "false");
+      message.style.display = "none";
+
+      // after 5 seconds the button stops dodging and becomes clickable
+      mogamboTimers.push(setTimeout(() => {
+        if (!mogamboEndingActive) return;
+        unlockMogamboExit();
+      }, DODGE_MS));
+    }
+
+    // First click on EXIT -> mogambofinal.mp4 (button becomes CLOSE). Next click -> poster.
+    mogamboExit.addEventListener("click", event => {
+      event.preventDefault();
+      event.stopPropagation();
+      if (!mogamboEndingActive || !mogamboExitUnlocked || mogamboExit.disabled) return;
+
+      if (!mogamboFinalStarted) {
+        mogamboFinalStarted = true;
+        mogamboVideo.muted = false;
+        mogamboVideo.currentTime = 0;
+        mogamboScreen.classList.add("revealed");   // black screen ends here
+        mogamboExit.textContent = "CLOSE";
+        const p = mogamboVideo.play();             // inside the click gesture
+        if (p && p.catch) {
+          p.catch(error => {
+            console.error("MOGAMBO FINAL VIDEO PLAYBACK ERROR:", error);
+            mogamboFinalStarted = false;
+            mogamboScreen.classList.remove("revealed");
+            mogamboExit.textContent = "EXIT";
+          });
+        }
+      } else {
+        closeExperience();
+      }
+    });
+
+    // CLOSE EXPERIENCE AND RESTORE POSTER
+
+    function closeExperience() {
+      clearMogamboTimers();
+      profileOpen = false;
+      srideviProfile.classList.remove("active");
+      srideviProfile.setAttribute("aria-hidden", "true");
+
+      mogamboEndingActive = false;
+      mogamboFinalStarted = false;
+      lockMogamboExit();
+      placeExitAtRest();
+      mogamboExit.textContent = "EXIT";
+
+      mogamboScreen.classList.remove("active", "revealed");
+      mogamboScreen.setAttribute("aria-hidden", "true");
+
+      mogamboAudio.pause();
+      mogamboVideo.pause();
+      mogamboVideo.muted = false;
+      mogamboVideo.src = "./mogambofinal.mp4";
+      mogamboVideo.load();
+
+      video.pause();
+      video.currentTime = 0;
+      blackfaceContextOpen = false;
+      blackfaceContextShown = false;
+      blackfaceContextMarker.classList.remove("visible");
+      blackfaceContextPanel.classList.remove("visible");
+
+      anilPart = 0;
+      anilContinue.classList.remove("visible");
+
+      screen.classList.remove("active", "zooming", "playing", "sridevi-only-mode");
+      pauseSrideviVideo.style.display = "";
+      srideviPauseFact.style.display = "";
+      srideviPauseFact.classList.remove("visible");
+      pauseSrideviVideo.textContent = "Ⅱ PAUSE";
+      pauseSrideviVideo.classList.remove("paused");
+
+      video.src = "./sridevivideo.mp4";
+      video.load();
+
+      if (originalPosition && originalScale) {
+        const object = posterContent.object3D;
+        object.position.copy(originalPosition);
+        object.scale.copy(originalScale);
+      }
+
+      videoOpen = false;
+      currentExperience = "idle";
+
+      message.style.display = "block";
+      message.textContent = targetVisible
+        ? "CHOOSE A CHARACTER"
+        : "SCAN THE MR. INDIA POSTER";
+    }
+
+    closeButton.addEventListener("click", closeExperience);
+    exitSrideviExperience.addEventListener("click", closeExperience);
+
+    // POSTER DETECTED
+
+    target.addEventListener("targetFound", () => {
+      console.log("POSTER DETECTED");
+      targetVisible = true;
+
+      if (!videoOpen) {
+        posterContent.removeAttribute("animation");
+
+        posterContent.setAttribute("animation", {
+          property: "scale",
+          from: "1 1 1",
+          to: "1.12 1.12 1",
+          dur: 900,
+          easing: "easeOutCubic"
+        });
+
+        message.textContent = "CHOOSE A CHARACTER";
+      }
+    });
+
+    // POSTER LOST — NEVER RESET DURING VIDEO OR MOGAMBO
+
+    target.addEventListener("targetLost", () => {
+      console.log("POSTER LOST");
+      targetVisible = false;
+
+      if (!videoOpen && currentExperience === "idle" && !mogamboEndingActive) {
+        posterContent.removeAttribute("animation");
+        posterContent.setAttribute("scale", "1 1 1");
+        message.textContent = "SCAN THE MR. INDIA POSTER";
+      }
+    });
+
+    // AR ERROR
+
+    scene.addEventListener("arError", event => {
+      console.error("AR ERROR:", event);
+      message.textContent = "CAMERA ERROR - CHECK PERMISSIONS";
+      switchingCamera = false;
+      cameraSwitch.disabled = false;
+    });
+  </script>
 
 </body>
 </html>
