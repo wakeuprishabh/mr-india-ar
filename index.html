@@ -333,7 +333,10 @@
     }
 
     #mogamboExit.visible { display: block !important; visibility: visible !important; opacity: 1 !important; pointer-events: auto !important; }
-    #mogamboExit.locked { pointer-events: none; }
+    #mogamboExit.locked { pointer-events: auto !important; }
+    #mogamboScreen { pointer-events: auto !important; }
+    #mogamboExit, #mogamboExit * { pointer-events: auto !important; }
+    #mogamboExit:disabled { opacity: 1 !important; cursor: pointer !important; }
     #mogamboExit { z-index: 2147483001; pointer-events: auto; }
     #mogamboScreen.active #mogamboExit.visible { display: block !important; visibility: visible !important; opacity: 1 !important; }
     #mogamboScreen.active #mogamboExit { position: fixed !important; }
@@ -1173,17 +1176,19 @@
       mogamboExitUnlocked = false;
     }
 
+    // Capture the click on the actual button; no AR canvas handler can swallow it.
     mogamboExit.addEventListener("click", event => {
       event.preventDefault();
       event.stopPropagation();
-      if (!mogamboEndingActive) return;
-      if (!mogamboExitUnlocked || performance.now() < mogamboDodgeUntil) {
-        event.preventDefault();
-        event.stopImmediatePropagation();
-        return;
-      }
-      // Explicitly close on the unlocked click; prevent the AR scene from swallowing it.
-      event.stopImmediatePropagation();
+      if (!mogamboEndingActive || !mogamboExitUnlocked || performance.now() < mogamboDodgeUntil) return;
+      closeExperience();
+    }, true);
+
+    // Keep the button explicitly interactive after the dodge phase on desktop and touch.
+    mogamboExit.addEventListener("pointerup", event => {
+      if (!mogamboEndingActive || !mogamboExitUnlocked || performance.now() < mogamboDodgeUntil) return;
+      event.preventDefault();
+      event.stopPropagation();
       closeExperience();
     }, true);
 
