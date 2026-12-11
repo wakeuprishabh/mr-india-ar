@@ -328,34 +328,40 @@
       to { transform: scale(1.075); }
     }
 
-
-    #mogamboFact {
+    #mogamboFactPopup {
       position: fixed;
-      z-index: 2147483002;
+      z-index: 2147483000;
       left: 50%;
-      top: 12%;
-      transform: translateX(-50%);
-      width: min(680px, calc(100% - 36px));
-      padding: 22px 26px;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: min(560px, calc(100% - 36px));
+      padding: 24px 28px;
       border: 1px solid #FFD447;
       border-radius: 16px;
-      background: rgba(8,8,8,.91);
+      background: rgba(8,8,8,.94);
       color: #f5f1e8;
       text-align: center;
-      line-height: 1.65;
-      box-shadow: 0 10px 35px rgba(0,0,0,.45);
+      box-shadow: 0 0 35px rgba(255,212,71,.2);
       display: none;
       pointer-events: none;
     }
-    #mogamboScreen.fact-visible #mogamboFact { display: block; }
-    #mogamboFact .fact-label {
-      color: #FFD447; font-size: 11px; font-weight: 800;
-      letter-spacing: 3px; margin-bottom: 8px;
+    #mogamboFactPopup.visible { display: block; }
+    #mogamboFactPopup .fact-label {
+      color: #FFD447;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 3px;
+      margin-bottom: 12px;
+    }
+    #mogamboFactPopup p {
+      margin: 0;
+      line-height: 1.65;
+      font-size: clamp(14px, 2.5vw, 18px);
     }
 
     #mogamboExit {
       position: fixed;
-      z-index: 2147483003;
+      z-index: 2147483001;
       left: 50%;
       bottom: 8%;
       top: auto;
@@ -600,10 +606,6 @@
 
   <div id="mogamboScreen" aria-hidden="true">
     <video id="mogamboVideo" src="./mogambofinal.mp4" playsinline webkit-playsinline preload="auto"></video>
-    <section id="mogamboFact" role="status" aria-live="polite">
-      <div class="fact-label">ICONIC VILLAIN</div>
-      <p>An iconic villain who ruled the screen with his powerful presence. The legendary Amrish Puri as Mogambo in <em>Mr. India</em> gave Indian cinema one of its most unforgettable dialogues – “Mogambo Khush Hua!”</p>
-    </section>
     <button id="mogamboExit" disabled>EXIT</button>
   </div>
 
@@ -711,7 +713,7 @@
     const message = document.getElementById("message");
     const mogamboScreen = document.getElementById("mogamboScreen");
     const mogamboExit = document.getElementById("mogamboExit");
-    const mogamboVideo = document.getElementById("mogamboVideo");
+    const mogamboVideo = document.getElementById("mogamboVideo");\n    const mogamboFactPopup = document.getElementById("mogamboFactPopup");
     const mogamboAudio = document.getElementById("mogamboAudio");
     const target = document.querySelector("[mindar-image-target]");
 
@@ -1151,7 +1153,6 @@
 
     function unlockMogamboExit() {
       mogamboExitUnlocked = true;
-      mogamboScreen.classList.remove("fact-visible");
       mogamboExit.disabled = false;
       placeExitAtRest();            // stops moving, sits at the bottom
     }
@@ -1218,7 +1219,7 @@
       placeExitAtRest();
       lockMogamboExit();                       // disabled during the dodge
 
-      mogamboScreen.classList.add("active", "fact-visible"); // popup appears while EXIT dodges
+      mogamboScreen.classList.add("active");   // black screen appears
       mogamboScreen.setAttribute("aria-hidden", "false");
       message.style.display = "none";
 
@@ -1269,7 +1270,7 @@
       placeExitAtRest();
       mogamboExit.textContent = "EXIT";
 
-      mogamboScreen.classList.remove("active", "revealed", "fact-visible");
+      mogamboScreen.classList.remove("active", "revealed");
       mogamboScreen.setAttribute("aria-hidden", "true");
 
       mogamboAudio.pause();
