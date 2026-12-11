@@ -86,45 +86,16 @@
     }
 
     .ticket {
-      --notch: 11px;
-      position: relative; display: flex; width: min(440px, 100%); min-height: 118px;
-      border: 0; padding: 0; text-align: left; cursor: pointer;
-      font-family: Georgia, 'Times New Roman', serif;
-      color: #2a1a05; background: linear-gradient(135deg, #ffe38a, #f0b429);
-      border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,.5);
-      touch-action: manipulation;
-      /* cut half-circle notches into the perforation line */
-      -webkit-mask:
-        radial-gradient(circle var(--notch) at 74% 0, #0000 97%, #000) ,
-        radial-gradient(circle var(--notch) at 74% 100%, #0000 97%, #000);
-      -webkit-mask-composite: source-in;
-      mask:
-        radial-gradient(circle var(--notch) at 74% 0, #0000 97%, #000),
-        radial-gradient(circle var(--notch) at 74% 100%, #0000 97%, #000);
-      mask-composite: intersect;
+      display: block; width: min(460px, 100%);
+      padding: 0; border: 0; background: none; cursor: pointer;
+      touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+      filter: drop-shadow(0 10px 18px rgba(0,0,0,.55));
       animation: ticketIn .55s cubic-bezier(.2,.9,.25,1.15) both;
       transition: transform .15s ease, filter .15s ease;
     }
     #ticketStory { animation-delay: .12s; }
-    .ticket:active { transform: scale(.97) rotate(-.6deg); filter: brightness(.92); }
-    .ticket::before {          /* inner border */
-      content: ""; position: absolute; inset: 6px; border: 1.5px solid rgba(42,26,5,.55);
-      border-radius: 6px; pointer-events: none;
-    }
-    .ticket::after {           /* perforation */
-      content: ""; position: absolute; top: 12px; bottom: 12px; left: 74%;
-      border-left: 2px dashed rgba(42,26,5,.55); pointer-events: none;
-    }
-    .ticket-main { flex: 0 0 74%; padding: 16px 18px 14px 22px; display: flex; flex-direction: column; justify-content: center; }
-    .ticket-admit { font-family: Arial, sans-serif; font-size: 10px; font-weight: 800; letter-spacing: 3px; opacity: .8; }
-    .ticket-name { margin: 4px 0 2px; font-size: clamp(22px, 5.6vw, 30px); font-weight: 700; letter-spacing: 1px; line-height: 1.05; }
-    .ticket-sub { font-family: Arial, sans-serif; font-size: 11px; letter-spacing: 1.2px; opacity: .8; }
-    .ticket-stub {
-      flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
-      gap: 6px; font-family: Arial, sans-serif; text-align: center; padding: 8px 4px;
-    }
-    .ticket-icon { font-size: 26px; line-height: 1; }
-    .ticket-no { font-size: 10px; font-weight: 800; letter-spacing: 1.5px; }
+    .ticket img { display: block; width: 100%; height: auto; pointer-events: none; user-select: none; }
+    .ticket:active { transform: scale(.97) rotate(-.6deg); filter: drop-shadow(0 6px 10px rgba(0,0,0,.6)) brightness(.93); }
     @keyframes ticketIn {
       from { opacity: 0; transform: translateY(34px) rotate(-3deg) scale(.9); }
       to   { opacity: 1; transform: none; }
@@ -145,28 +116,12 @@
     <div class="menu-kicker">SEEMA · SRIDEVI</div>
     <h1 class="menu-title">CHOOSE YOUR TICKET</h1>
 
-    <button class="ticket" id="ticketHawaHawai">
-      <span class="ticket-main">
-        <span class="ticket-admit">ADMIT ONE</span>
-        <span class="ticket-name">HAWA HAWAI</span>
-        <span class="ticket-sub">THE ICONIC SONG</span>
-      </span>
-      <span class="ticket-stub">
-        <span class="ticket-icon">🎬</span>
-        <span class="ticket-no">No. 001</span>
-      </span>
+    <button class="ticket" id="ticketHawaHawai" aria-label="Hawa Hawai - the iconic song">
+      <img src="./ticket1.png" alt="Ticket to Hawa Hawai">
     </button>
 
-    <button class="ticket" id="ticketStory">
-      <span class="ticket-main">
-        <span class="ticket-admit">ADMIT ONE</span>
-        <span class="ticket-name">HER STORY</span>
-        <span class="ticket-sub">THE LIFE &amp; THE LEGEND</span>
-      </span>
-      <span class="ticket-stub">
-        <span class="ticket-icon">📖</span>
-        <span class="ticket-no">No. 002</span>
-      </span>
+    <button class="ticket" id="ticketStory" aria-label="Her story - the life and the legend">
+      <img src="./ticket2.png" alt="Ticket to Her Story">
     </button>
   </div>
 
