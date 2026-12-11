@@ -580,7 +580,7 @@
   <!-- MOGAMBO ENDING SCREEN -->
 
   <div id="mogamboScreen" aria-hidden="true">
-    <video id="mogamboVideo" src="./mogambo.mp4" playsinline webkit-playsinline preload="auto"></video>
+    <video id="mogamboVideo" src="./mogambofinal.mp4" playsinline webkit-playsinline preload="auto"></video>
     <button id="mogamboExit" class="locked">EXIT</button>
   </div>
 
@@ -1131,7 +1131,7 @@
       currentExperience = "mogambo";
       mogamboEndingActive = true;
       mogamboExitUnlocked = false;
-      mogamboExit.disabled = false;
+      mogamboExit.disabled = true;
       mogamboExitAudioStarted = false;
       mogamboDodgeUntil = performance.now() + 5000;
       clearMogamboTimers();
@@ -1141,8 +1141,7 @@
       mogamboVideo.pause();
       mogamboVideo.currentTime = 0;
       mogamboScreen.classList.remove("revealed");
-      mogamboExit.classList.add("visible");
-      mogamboExit.classList.remove("locked");
+      mogamboExit.classList.add("visible", "locked");
       mogamboExitUnlocked = false;
       mogamboScreen.classList.add("active");
       mogamboScreen.setAttribute("aria-hidden", "false");
@@ -1154,25 +1153,18 @@
       mogamboExit.style.bottom = "8%";
       mogamboExit.style.transform = "translateX(-50%)";
 
-      // Brief black hold, then play the actual MP4 for nine seconds.
-      mogamboTimers.push(setTimeout(async () => {
+      // Reveal the ending screen; do NOT autoplay the final clip.
+      // The final clip starts only from the user's EXIT click after the 5s dodge.
+      mogamboTimers.push(setTimeout(() => {
         if (!mogamboEndingActive) return;
         mogamboScreen.classList.add("revealed");
-        try {
-          await mogamboVideo.play();
-        } catch (error) {
-          console.error("MOGAMBO VIDEO PLAYBACK ERROR:", error);
-          // Keep the screen and expose EXIT so the experience remains usable.
-          mogamboExit.classList.add("visible");
-          mogamboExit.classList.remove("locked");
-          mogamboExitUnlocked = true;
-        }
       }, 900));
 
       mogamboTimers.push(setTimeout(() => {
         if (!mogamboEndingActive) return;
         mogamboExitUnlocked = true;
         mogamboExit.disabled = false;
+        mogamboExit.classList.remove("locked");
         mogamboExit.style.left = "50%";
         mogamboExit.style.top = "";
         mogamboExit.style.bottom = "8%";
@@ -1215,7 +1207,7 @@
       if (mogamboEndingActive) {
         mogamboExit.classList.add("visible");
         mogamboExit.classList.remove("locked");
-        // Keep EXIT locked until the full nine-second dodge window ends.
+        // Keep EXIT locked until the five-second dodge window ends.
       }
     });
 
@@ -1231,8 +1223,7 @@
         mogamboExitAudioStarted = true;
         mogamboAudio.pause();
         mogamboVideo.pause();
-        mogamboVideo.src = "./mogambofinal.mp4";
-        mogamboVideo.load();
+        mogamboVideo.currentTime = 0;
         mogamboExit.textContent = "CLOSE";
         const playPromise = mogamboVideo.play();
         if (playPromise && typeof playPromise.catch === "function") {
@@ -1251,7 +1242,7 @@
       if (mogamboEndingActive && mogamboExitAudioStarted) closeExperience();
     });
 
-    // Robust top-level button handling: EXIT starts the MP3 from a real user gesture;
+    // EXIT starts the final MP4 from a real user gesture;
     // second click closes. The video is non-interactive so it cannot steal taps.
     // EXIT click is handled above and starts the final Mogambo video.
 
