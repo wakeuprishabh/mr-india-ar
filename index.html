@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -301,39 +302,62 @@
       background: #000;
       opacity: 0;
       transition: opacity 1s ease;
-      pointer-events: auto;
     }
 
     #mogamboScreen.active { display: flex; }
     #mogamboScreen.revealed { opacity: 1; }
 
-    /* EXIT button: styled to match the other buttons (dark pill, gold border, white bold text) */
+    #mogamboVideo {
+      position: absolute; inset: 0; pointer-events: none;
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #000;
+      opacity: 0;
+      transform: scale(1);
+      transition: opacity 0.35s ease;
+    }
+
+    #mogamboScreen.revealed #mogamboVideo {
+      opacity: 1;
+      animation: mogamboReveal 9s ease-out forwards;
+    }
+
+    @keyframes mogamboReveal {
+      from { transform: scale(1); }
+      to { transform: scale(1.075); }
+    }
+
     #mogamboExit {
-      position: fixed;
-      z-index: 2147483647;
+      position: fixed !important;
+      z-index: 2147483647 !important;
+      pointer-events: auto !important;
       bottom: 8%;
       left: 50%;
       transform: translateX(-50%);
       display: none;
-      padding: 12px 20px;
-      border: 1px solid rgba(255,212,71,.85);
-      border-radius: 25px;
+      padding: 14px 34px;
+      border: 2px solid #FFD447;
+      border-radius: 30px;
       background: rgba(0,0,0,.82);
-      color: #fff;
-      font-family: Arial, sans-serif;
-      font-size: 16px;
-      font-weight: 800;
-      letter-spacing: .8px;
+      color: #FFD447;
+      font-size: 18px;
+      font-weight: bold;
+      letter-spacing: 3px;
       cursor: pointer;
-      appearance: none;
-      -webkit-appearance: none;
+      box-shadow: 0 0 22px rgba(255,212,71,.55);
       touch-action: manipulation;
-      pointer-events: auto;
     }
 
-    #mogamboExit.visible { display: block; }
-    #mogamboExit:disabled { opacity: 1; cursor: pointer; }
-
+    #mogamboExit.visible { display: block !important; visibility: visible !important; opacity: 1 !important; pointer-events: auto !important; }
+    #mogamboExit.locked { pointer-events: none; }
+    #mogamboVideo { position: relative; z-index: 1; pointer-events: none; }
+    #mogamboExit { z-index: 2147483001; pointer-events: auto; }
+    #mogamboScreen.active #mogamboExit.visible { display: block !important; visibility: visible !important; opacity: 1 !important; }
+    #mogamboScreen.active #mogamboExit { position: fixed !important; }
+    #mogamboScreen.active #mogamboVideo { pointer-events: none !important; }
+  
     #srideviPauseFact {
       display: none;
       position: absolute;
@@ -556,10 +580,11 @@
   <!-- MOGAMBO ENDING SCREEN -->
 
   <div id="mogamboScreen" aria-hidden="true">
-    <button id="mogamboExit" class="locked">✕ EXIT</button>
+    <video id="mogamboVideo" src="./mogambo.mp4" playsinline webkit-playsinline preload="auto"></video>
+    <button id="mogamboExit" class="locked">EXIT</button>
   </div>
 
-
+  <audio id="mogamboAudio" src="./mogamboaudio.mp3" preload="auto"></audio>
 
   <!-- AR SCENE -->
 
@@ -646,8 +671,8 @@
     const blackfaceContextMarker = document.getElementById("blackfaceContextMarker");
     const blackfaceContextPanel = document.getElementById("blackfaceContextPanel");
     const closeBlackfaceContext = document.getElementById("closeBlackfaceContext");
-    // Visual Footnote marker appears at the start of the video (00:00).
-    const BLACKFACE_CONTEXT_AT = 0;
+    // Visual Footnote marker is moved to the left and appears 3 seconds earlier (at 00:00).
+    const BLACKFACE_CONTEXT_AT = 0; // 3 seconds earlier than the previous 00:03 trigger
     let blackfaceContextOpen = false;
     let blackfaceContextShown = false;
     const srideviFacts = ['The song was composed by Laxmikant–Pyarelal, with lyrics by Javed Akhtar.', 'Javed Akhtar shortened an Urdu expression to “Hawa Hawai,” liking its catchy sound.', 'Kavita Krishnamurthy sang the song; the composers felt her voice suited it perfectly.', 'Javed Akhtar deliberately wrote playful opening sounds such as “Laki Chiki,” adding comic flair.', 'The extravagant costume, energetic choreography, and Sridevi’s charismatic performance made the number iconic.', 'The Mr. India soundtrack sold millions of cassettes, and “Hawa Hawai” became a major highlight.', '“Hawa Hawai” has remained popular for decades, inspiring remixes, tributes, film references, and stage performances.'];
@@ -663,6 +688,8 @@
     const message = document.getElementById("message");
     const mogamboScreen = document.getElementById("mogamboScreen");
     const mogamboExit = document.getElementById("mogamboExit");
+    const mogamboVideo = document.getElementById("mogamboVideo");
+    const mogamboAudio = document.getElementById("mogamboAudio");
     const target = document.querySelector("[mindar-image-target]");
 
     let videoOpen = false;
@@ -1089,7 +1116,7 @@
     }
 
     function startMogamboEnding() {
-      console.log("STARTING EXIT DODGE");
+      console.log("STARTING MOGAMBO ENDING");
 
       video.pause();
       screen.classList.remove("active", "zooming", "playing", "sridevi-only-mode");
@@ -1104,78 +1131,130 @@
       currentExperience = "mogambo";
       mogamboEndingActive = true;
       mogamboExitUnlocked = false;
-      mogamboDodgeUntil = performance.now() + 5000;
+      mogamboExit.disabled = true;
+      mogamboExitAudioStarted = false;
+      mogamboDodgeUntil = performance.now() + 9000;
       clearMogamboTimers();
 
-      mogamboScreen.style.display = "flex";
-      mogamboScreen.style.opacity = "1";
-      mogamboScreen.classList.add("active", "revealed");
+      mogamboAudio.pause();
+      mogamboAudio.currentTime = 0;
+      mogamboVideo.pause();
+      mogamboVideo.currentTime = 0;
+      mogamboScreen.classList.remove("revealed");
+      mogamboExit.classList.add("visible");
+      mogamboExit.classList.remove("locked");
+      mogamboExitUnlocked = false;
+      mogamboScreen.classList.add("active");
       mogamboScreen.setAttribute("aria-hidden", "false");
       message.style.display = "none";
 
-      mogamboExit.textContent = "✕ EXIT";
-      mogamboExit.disabled = false;
-      mogamboExit.classList.add("visible");
-      mogamboExit.classList.remove("locked");
-      mogamboExit.style.position = "fixed";
+      mogamboExit.textContent = "EXIT";
       mogamboExit.style.left = "50%";
-      mogamboExit.style.top = "50%";
-      mogamboExit.style.bottom = "auto";
-      mogamboExit.style.transform = "translate(-50%, -50%)";
+      mogamboExit.style.top = "";
+      mogamboExit.style.bottom = "8%";
+      mogamboExit.style.transform = "translateX(-50%)";
 
-      // Autonomous random hops for the first 5 seconds.
-      const hop = () => {
-        if (!mogamboEndingActive || mogamboExitUnlocked) return;
-        mogamboExit.style.left = (12 + Math.random() * 76) + "vw";
-        mogamboExit.style.top = (15 + Math.random() * 70) + "vh";
-      };
-      hop();
-      mogamboTimers.push(setInterval(hop, 260));
+      // Brief black hold, then play the actual MP4 for nine seconds.
+      mogamboTimers.push(setTimeout(async () => {
+        if (!mogamboEndingActive) return;
+        mogamboScreen.classList.add("revealed");
+        try {
+          await mogamboVideo.play();
+        } catch (error) {
+          console.error("MOGAMBO VIDEO PLAYBACK ERROR:", error);
+          // Keep the screen and expose EXIT so the experience remains usable.
+          mogamboExit.classList.add("visible");
+          mogamboExit.classList.remove("locked");
+          mogamboExitUnlocked = true;
+        }
+      }, 900));
+
       mogamboTimers.push(setTimeout(() => {
         if (!mogamboEndingActive) return;
         mogamboExitUnlocked = true;
-        mogamboDodgeUntil = 0;
-        mogamboExit.classList.remove("locked");
         mogamboExit.disabled = false;
-        clearMogamboTimers();
         mogamboExit.style.left = "50%";
         mogamboExit.style.top = "";
         mogamboExit.style.bottom = "8%";
         mogamboExit.style.transform = "translateX(-50%)";
-      }, 5000));
+      }, 9000));
+
+      // Cursor-proximity dodge lasts 9 seconds from the start of this ending.
+      // Afterward EXIT stays in its resting position and is normally clickable.
     }
 
     function moveMogamboExitAwayFromPointer() {
-      if (!mogamboEndingActive || mogamboExitUnlocked || performance.now() >= mogamboDodgeUntil) return;
-      mogamboExit.style.left = (12 + Math.random() * 76) + "vw";
-      mogamboExit.style.top = (15 + Math.random() * 70) + "vh";
+      if (!mogamboEndingActive || mogamboExitUnlocked || performance.now() > mogamboDodgeUntil) return;
+      const margin = 14;
+      const x = margin + Math.random() * (100 - margin * 2);
+      const y = 18 + Math.random() * 64;
+      mogamboExit.style.left = x + "%";
+      mogamboExit.style.top = y + "%";
       mogamboExit.style.bottom = "auto";
       mogamboExit.style.transform = "translate(-50%, -50%)";
     }
 
     document.addEventListener("pointermove", event => {
-      if (!mogamboEndingActive || mogamboExitUnlocked || performance.now() >= mogamboDodgeUntil) return;
+      if (!mogamboEndingActive || mogamboExitUnlocked || performance.now() > mogamboDodgeUntil) return;
       const rect = mogamboExit.getBoundingClientRect();
-      if (Math.hypot(event.clientX - (rect.left + rect.width / 2),
-                      event.clientY - (rect.top + rect.height / 2)) < 150) {
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      // Trigger before the pointer reaches the button, creating a playful dodge.
+      if (Math.hypot(event.clientX - cx, event.clientY - cy) < 125) {
         moveMogamboExitAwayFromPointer();
       }
     });
 
-    // Capture the click on the actual button; no AR canvas handler can swallow it.
+    function showMogamboExit() {
+      mogamboExit.classList.add("visible");
+      mogamboExit.classList.remove("locked");
+      mogamboExitUnlocked = false;
+    }
+
+    mogamboVideo.addEventListener("ended", () => {
+      if (mogamboEndingActive) {
+        mogamboExit.classList.add("visible");
+        mogamboExit.classList.remove("locked");
+        // Keep EXIT locked until the full nine-second dodge window ends.
+      }
+    });
+
+    // EXIT: user gesture starts the separate audio track (browser autoplay-safe),
+    // then returns to the poster when the track finishes or is clicked again.
+    let mogamboExitAudioStarted = false;
     mogamboExit.addEventListener("click", event => {
       event.preventDefault();
       event.stopPropagation();
-      if (!mogamboEndingActive || !mogamboExitUnlocked || performance.now() < mogamboDodgeUntil) return;
-      closeExperience();
-    }, true);
+    });
 
-    // Keep the button explicitly interactive after the dodge phase on desktop and touch.
+    mogamboAudio.addEventListener("ended", () => {
+      if (mogamboEndingActive && mogamboExitAudioStarted) closeExperience();
+    });
+
+    // Robust top-level button handling: EXIT starts the MP3 from a real user gesture;
+    // second click closes. The video is non-interactive so it cannot steal taps.
     mogamboExit.addEventListener("pointerup", event => {
-      if (!mogamboEndingActive || !mogamboExitUnlocked || performance.now() < mogamboDodgeUntil) return;
-      event.preventDefault();
-      event.stopPropagation();
-      closeExperience();
+      if (!mogamboEndingActive) return;
+      if (!mogamboExitUnlocked || performance.now() < mogamboDodgeUntil) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        return;
+      }
+      if (!mogamboExitAudioStarted) {
+        mogamboExitAudioStarted = true;
+        mogamboVideo.pause();
+        mogamboAudio.pause();
+        mogamboAudio.currentTime = 0;
+        mogamboExit.textContent = "CLOSE";
+        const playPromise = mogamboAudio.play();
+        if (playPromise && playPromise.catch) playPromise.catch(err => {
+          console.error("MP3 playback failed", err);
+          mogamboExitAudioStarted = false;
+          mogamboExit.textContent = "EXIT";
+        });
+      } else {
+        closeExperience();
+      }
     }, true);
 
     // CLOSE EXPERIENCE AND RESTORE POSTER
@@ -1188,15 +1267,18 @@
 
       mogamboEndingActive = false;
       mogamboExitUnlocked = false;
+      mogamboExitAudioStarted = false;
 
-      mogamboScreen.style.display = "";
-      mogamboScreen.style.opacity = "";
       mogamboScreen.classList.remove("active", "revealed");
       mogamboScreen.setAttribute("aria-hidden", "true");
 
       mogamboExit.classList.remove("visible");
       mogamboExit.classList.add("locked");
 
+      mogamboAudio.pause();
+      mogamboAudio.currentTime = 0;
+      mogamboVideo.pause();
+      mogamboVideo.currentTime = 0;
 
       video.pause();
       video.currentTime = 0;
