@@ -85,7 +85,7 @@
     device-orientation-permission-ui="enabled: false">
 
     <a-assets>
-      <img id="poster" src="./poster.jpeg">
+      <img id="poster" src="./poster.jpg">
     </a-assets>
 
     <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
@@ -102,42 +102,27 @@
           position="0 0 0">
         </a-plane>
 
-        <!-- SRIDEVI HITBOX -->
+        <!-- Invisible click areas placed over the poster's own glowing outlines.
+             Poster plane is 1 x 1.5, centre = (0,0). Each ellipse is
+             position (x y z) + scale (half-width half-height depth). -->
 
+        <!-- SRIDEVI (left glow) -->
         <a-sphere
           id="srideviHitbox"
-          radius="0.20"
-          position="-0.28 0.34 0.18"
+          radius="1"
+          position="-0.29 0.29 0.05"
+          scale="0.19 0.32 0.1"
           material="shader: flat; color: white; transparent: true; opacity: 0.001; depthWrite: false">
         </a-sphere>
 
-        <!-- SRIDEVI MARKER -->
-
-        <a-entity
-          id="srideviMarker"
-          geometry="primitive: ring; radiusInner: 0.075; radiusOuter: 0.09"
-          material="color: #FFD447; shader: flat"
-          position="-0.28 0.34 0.15"
-          animation="property: scale; from: 1 1 1; to: 1.18 1.18 1; dir: alternate; dur: 1000; loop: true">
-        </a-entity>
-
-        <!-- ANIL HITBOX -->
-
+        <!-- ANIL (centre face) -->
         <a-sphere
           id="anilHitbox"
-          radius="0.20"
-          position="0.22 0.12 0.18"
+          radius="1"
+          position="0.02 0.31 0.05"
+          scale="0.17 0.29 0.1"
           material="shader: flat; color: white; transparent: true; opacity: 0.001; depthWrite: false">
         </a-sphere>
-
-        <!-- ANIL MARKER -->
-
-        <a-entity
-          id="anilMarker"
-          geometry="primitive: ring; radiusInner: 0.075; radiusOuter: 0.09"
-          material="color: #FFD447; shader: flat"
-          position="0.22 0.12 0.15">
-        </a-entity>
 
       </a-entity>
     </a-entity>
