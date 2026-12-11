@@ -351,7 +351,7 @@
     }
 
     #mogamboExit.visible { display: block !important; visibility: visible !important; opacity: 1 !important; pointer-events: auto !important; }
-    #mogamboExit.locked { pointer-events: none; }
+    #mogamboExit.visible.locked { pointer-events: none !important; }
     #mogamboVideo { position: relative; z-index: 1; pointer-events: none; }
     #mogamboExit { z-index: 2147483001; pointer-events: auto; }
     #mogamboScreen.active #mogamboExit.visible { display: block !important; visibility: visible !important; opacity: 1 !important; }
@@ -1176,26 +1176,26 @@
     }
 
     function moveMogamboExitAwayFromPointer() {
-      if (!mogamboEndingActive || mogamboExitUnlocked || performance.now() > mogamboDodgeUntil) return;
-      const margin = 14;
+      if (!mogamboEndingActive || mogamboExitUnlocked || performance.now() >= mogamboDodgeUntil) return;
+      const margin = 16;
       const x = margin + Math.random() * (100 - margin * 2);
-      const y = 18 + Math.random() * 64;
+      const y = 20 + Math.random() * 58;
       mogamboExit.style.left = x + "%";
       mogamboExit.style.top = y + "%";
       mogamboExit.style.bottom = "auto";
       mogamboExit.style.transform = "translate(-50%, -50%)";
     }
 
+    // Document-level tracking works even while the button is disabled.
     document.addEventListener("pointermove", event => {
-      if (!mogamboEndingActive || mogamboExitUnlocked || performance.now() > mogamboDodgeUntil) return;
+      if (!mogamboEndingActive || mogamboExitUnlocked || performance.now() >= mogamboDodgeUntil) return;
       const rect = mogamboExit.getBoundingClientRect();
-      const cx = rect.left + rect.width / 2;
-      const cy = rect.top + rect.height / 2;
-      // Trigger before the pointer reaches the button, creating a playful dodge.
-      if (Math.hypot(event.clientX - cx, event.clientY - cy) < 125) {
+      const nearestX = Math.max(rect.left, Math.min(event.clientX, rect.right));
+      const nearestY = Math.max(rect.top, Math.min(event.clientY, rect.bottom));
+      if (Math.hypot(event.clientX - nearestX, event.clientY - nearestY) < 110) {
         moveMogamboExitAwayFromPointer();
       }
-    });
+    }, true);
 
     function showMogamboExit() {
       mogamboExit.classList.add("visible");
@@ -1204,37 +1204,37 @@
     }
 
     mogamboVideo.addEventListener("ended", () => {
-      if (mogamboEndingActive) {
-        mogamboExit.classList.add("visible");
-        mogamboExit.classList.remove("locked");
-        // Keep EXIT locked until the five-second dodge window ends.
-      }
+      if (mogamboEndingActive) mogamboExit.textContent = "CLOSE";
     });
 
-    // EXIT: first click plays mogambofinal.mp4; next click returns to poster.
-    // Keep playback directly inside the user click gesture for browser compatibility.
+    // The EXIT click is the only action that starts the final video.
     let mogamboExitAudioStarted = false;
     mogamboExit.addEventListener("click", event => {
       event.preventDefault();
       event.stopPropagation();
       if (!mogamboEndingActive || !mogamboExitUnlocked || performance.now() < mogamboDodgeUntil) return;
 
-      if (!mogamboExitAudioStarted) {
-        mogamboExitAudioStarted = true;
-        mogamboAudio.pause();
-        mogamboVideo.pause();
-        mogamboVideo.currentTime = 0;
-        mogamboExit.textContent = "CLOSE";
-        const playPromise = mogamboVideo.play();
-        if (playPromise && typeof playPromise.catch === "function") {
-          playPromise.catch(error => {
-            console.error("MOGAMBO FINAL VIDEO PLAYBACK ERROR:", error);
-            mogamboExitAudioStarted = false;
-            mogamboExit.textContent = "EXIT";
-          });
-        }
-      } else {
+      if (mogamboExitAudioStarted) {
         closeExperience();
+        return;
+      }
+
+      mogamboExitAudioStarted = true;
+      mogamboAudio.pause();
+      mogamboVideo.pause();
+      try {
+        if (mogamboVideo.readyState > 0) mogamboVideo.currentTime = 0;
+      } catch (error) {
+        console.warn("Could not reset final clip position:", error);
+      }
+      mogamboExit.textContent = "CLOSE";
+      const playPromise = mogamboVideo.play();
+      if (playPromise && typeof playPromise.catch === "function") {
+        playPromise.catch(error => {
+          console.error("MOGAMBO FINAL VIDEO PLAYBACK ERROR:", error);
+          mogamboExitAudioStarted = false;
+          mogamboExit.textContent = "EXIT";
+        });
       }
     });
 
