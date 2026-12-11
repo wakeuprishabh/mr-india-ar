@@ -328,6 +328,31 @@
       to { transform: scale(1.075); }
     }
 
+
+    #mogamboFact {
+      position: fixed;
+      z-index: 2147483002;
+      left: 50%;
+      top: 12%;
+      transform: translateX(-50%);
+      width: min(680px, calc(100% - 36px));
+      padding: 22px 26px;
+      border: 1px solid #FFD447;
+      border-radius: 16px;
+      background: rgba(8,8,8,.91);
+      color: #f5f1e8;
+      text-align: center;
+      line-height: 1.65;
+      box-shadow: 0 10px 35px rgba(0,0,0,.45);
+      display: none;
+      pointer-events: none;
+    }
+    #mogamboScreen.fact-visible #mogamboFact { display: block; }
+    #mogamboFact .fact-label {
+      color: #FFD447; font-size: 11px; font-weight: 800;
+      letter-spacing: 3px; margin-bottom: 8px;
+    }
+
     #mogamboExit {
       position: fixed;
       z-index: 2147483001;
@@ -1239,7 +1264,7 @@
       placeExitAtRest();
       mogamboExit.textContent = "EXIT";
 
-      mogamboScreen.classList.remove("active", "revealed");
+      mogamboScreen.classList.remove("active", "revealed", "fact-visible");
       mogamboScreen.setAttribute("aria-hidden", "true");
 
       mogamboAudio.pause();
