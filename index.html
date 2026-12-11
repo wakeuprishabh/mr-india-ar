@@ -320,13 +320,15 @@
       padding: 14px 34px;
       border: 2px solid #FFD447;
       border-radius: 30px;
-      background: rgba(0,0,0,.82);
-      color: #FFD447;
+      background: #FFD447;
+      color: #111;
       font-size: 18px;
       font-weight: bold;
       letter-spacing: 3px;
       cursor: pointer;
       box-shadow: 0 0 22px rgba(255,212,71,.55);
+      appearance: none;
+      -webkit-appearance: none;
       touch-action: manipulation;
     }
 
@@ -1138,6 +1140,8 @@
         if (!mogamboEndingActive) return;
         mogamboExitUnlocked = true;
         mogamboDodgeUntil = 0;
+        mogamboExit.classList.remove("locked");
+        mogamboExit.disabled = false;
         clearMogamboTimers();
         mogamboExit.style.left = "50%";
         mogamboExit.style.top = "";
@@ -1178,6 +1182,8 @@
         event.stopImmediatePropagation();
         return;
       }
+      // Explicitly close on the unlocked click; prevent the AR scene from swallowing it.
+      event.stopImmediatePropagation();
       closeExperience();
     }, true);
 
