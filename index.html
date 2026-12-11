@@ -1,78 +1,149 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mr. India WebAR</title>
 
-  <title>Mr. India AR</title>
-
+  <!-- A-Frame and MindAR -->
   <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
 
   <style>
-    body {
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
       margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
       overflow: hidden;
+      background: #000;
+      font-family: Arial, sans-serif;
+    }
+
+    a-scene {
+      position: fixed !important;
+      inset: 0 !important;
+      width: 100vw !important;
+      height: 100vh !important;
+    }
+
+    .a-canvas {
+      width: 100% !important;
+      height: 100% !important;
     }
 
     #hint {
       position: fixed;
-      top: 20px;
+      top: 22px;
+      left: 0;
       width: 100%;
+      z-index: 999;
       text-align: center;
       color: white;
-      font-family: Arial, sans-serif;
       font-size: 16px;
-      text-shadow: 0 2px 5px black;
-      z-index: 5;
+      text-shadow: 0 2px 6px black;
       pointer-events: none;
+    }
+
+    #error {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 10%;
+      width: 80%;
+      top: 40%;
+      text-align: center;
+      color: white;
+      background: #171717;
+      border: 1px solid #FFD700;
+      padding: 20px;
     }
   </style>
 </head>
 
 <body>
 
-<div id="hint">Scan the Mr. India poster</div>
+  <div id="hint">Scan the Mr. India poster</div>
+  <div id="error"></div>
 
-<a-scene
-  mindar-image="imageTargetSrc: ./poster.mind; autoStart: true;"
-  embedded
-  color-space="sRGB"
-  renderer="colorManagement: true"
-  vr-mode-ui="enabled: false"
-  device-orientation-permission-ui="enabled: false">
+  <a-scene
+    mindar-image="imageTargetSrc: ./poster.mind; autoStart: true;"
+    embedded
+    renderer="colorManagement: true; alpha: true"
+    vr-mode-ui="enabled: false"
+    device-orientation-permission-ui="enabled: false">
 
-  <a-camera
-    position="0 0 0"
-    look-controls="enabled: false">
-  </a-camera>
+    <a-camera
+      position="0 0 0"
+      look-controls="enabled: false">
+    </a-camera>
 
-  <a-entity mindar-image-target="targetIndex: 0">
+    <!-- Poster tracking target -->
+    <a-entity mindar-image-target="targetIndex: 0">
 
-    <!-- Sridevi yellow marker -->
-    <a-entity
-      geometry="primitive: ring; radiusInner: 0.09; radiusOuter: 0.105"
-      material="color: #FFD700; shader: flat"
-      position="-0.25 0.05 0.02">
+      <!-- Sridevi marker -->
+      <a-ring
+        position="-0.25 0.05 0.03"
+        radius-inner="0.085"
+        radius-outer="0.105"
+        material="color: #FFD700; shader: flat; opacity: 0.95">
+      </a-ring>
+
+      <!-- Anil Kapoor marker -->
+      <a-ring
+        position="0.20 0.05 0.03"
+        radius-inner="0.085"
+        radius-outer="0.105"
+        material="color: #FFD700; shader: flat; opacity: 0.95">
+      </a-ring>
+
+      <!-- Mogambo marker -->
+      <a-ring
+        position="0.48 0.38 0.03"
+        radius-inner="0.085"
+        radius-outer="0.105"
+        material="color: #FFD700; shader: flat; opacity: 0.95">
+      </a-ring>
+
     </a-entity>
+  </a-scene>
 
-    <!-- Anil Kapoor yellow marker -->
-    <a-entity
-      geometry="primitive: ring; radiusInner: 0.09; radiusOuter: 0.105"
-      material="color: #FFD700; shader: flat"
-      position="0.20 0.05 0.02">
-    </a-entity>
+  <script>
+    const scene = document.querySelector("a-scene");
+    const hint = document.getElementById("hint");
+    const errorBox = document.getElementById("error");
 
-    <!-- Mogambo yellow marker -->
-    <a-entity
-      geometry="primitive: ring; radiusInner: 0.09; radiusOuter: 0.105"
-      material="color: #FFD700; shader: flat"
-      position="0.48 0.38 0.02">
-    </a-entity>
+    scene.addEventListener("loaded", () => {
+      console.log("A-Frame scene loaded");
+    });
 
-  </a-entity>
-</a-scene>
+    scene.addEventListener("arReady", () => {
+      hint.textContent = "Scan the Mr. India poster";
+      console.log("MindAR ready");
+    });
+
+    scene.addEventListener("arError", (event) => {
+      errorBox.style.display = "block";
+      errorBox.textContent =
+        "AR failed to start. Check camera permissions and poster.mind.";
+      console.error("MindAR error:", event);
+    });
+
+    const target = document.querySelector("[mindar-image-target]");
+
+    target.addEventListener("targetFound", () => {
+      hint.textContent = "Poster detected";
+    });
+
+    target.addEventListener("targetLost", () => {
+      hint.textContent = "Scan the Mr. India poster";
+    });
+  </script>
 
 </body>
 </html>
