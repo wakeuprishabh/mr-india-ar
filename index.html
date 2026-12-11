@@ -109,6 +109,128 @@
       from { opacity: 0; transform: translateY(34px) rotate(-3deg) scale(.9); }
       to   { opacity: 1; transform: none; }
     }
+
+    /* VIDEO SCREEN (HAWA HAWAI) */
+    #videoScreen {
+      position: fixed; inset: 0; z-index: 100;
+      display: none; overflow: hidden; background: #000;
+    }
+    #videoScreen.active { display: flex; align-items: center; justify-content: center; }
+
+    #experienceVideo {
+      width: 100%; height: 100%; object-fit: contain; background: #000;
+      transform: scale(0.12); opacity: 0;
+    }
+    #videoScreen.zooming #experienceVideo {
+      animation: zoomIntoVideo 1.1s cubic-bezier(.2,.8,.2,1) forwards;
+    }
+    @keyframes zoomIntoVideo {
+      0%   { transform: scale(0.12); opacity: 0; }
+      45%  { opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    #exitSrideviExperience {
+      display: none; position: absolute; bottom: 24px; left: 24px; z-index: 115;
+      background: rgba(0,0,0,.82); color: #fff;
+      border: 1px solid rgba(255,212,71,.85); padding: 12px 20px; border-radius: 25px;
+      font-family: 'Archivo Narrow', 'Helvetica Neue', Arial, sans-serif;
+      font-weight: 600; letter-spacing: 1.5px; cursor: pointer;
+    }
+    #videoScreen.active #exitSrideviExperience { display: block; }
+
+    #pauseSrideviVideo {
+      display: none; position: absolute; bottom: 28px; left: 50%;
+      transform: translateX(-50%); z-index: 110;
+      background: rgba(0,0,0,.8); color: #FFD447; border: 1px solid #FFD447;
+      padding: 12px 20px; border-radius: 25px;
+      font-family: 'Archivo Narrow', 'Helvetica Neue', Arial, sans-serif;
+      font-weight: 600; letter-spacing: 1.5px; cursor: pointer;
+    }
+    #videoScreen.active #pauseSrideviVideo { display: block; }
+    #pauseSrideviVideo.paused { background: #FFD447; color: #111; }
+
+    /* "DID YOU KNOW?" FACT (shown while paused) */
+    #srideviPauseFact {
+      display: none; position: absolute; left: 50%; top: 22%;
+      transform: translateX(-50%); z-index: 130;
+      width: min(560px, calc(100% - 36px)); padding: 20px 24px;
+      background: rgba(8,8,8,.91); border: 1px solid #FFD447; border-radius: 16px;
+      color: #f5f1e8; text-align: center; box-shadow: 0 10px 35px rgba(0,0,0,.35);
+    }
+    #srideviPauseFact.visible { display: block; }
+    #srideviPauseFact .fact-label {
+      color: #FFD447; letter-spacing: 3px; font-size: 12px; font-weight: 600;
+      font-family: 'Archivo Narrow', 'Helvetica Neue', Arial, sans-serif; margin-bottom: 8px;
+    }
+    #srideviPauseFact p {
+      margin: 0; line-height: 1.6; font-size: clamp(15px, 2.6vw, 19px);
+      font-family: 'Baskervville', Baskerville, Georgia, serif;
+    }
+
+    /* VISUAL FOOTNOTE */
+    #blackfaceContextMarker {
+      display: none; position: absolute; top: 22px; left: 18px; z-index: 125;
+      padding: 7px 11px; border: 1px solid rgba(255,212,71,.75); border-radius: 7px;
+      color: #FFD447; background: rgba(0,0,0,.58);
+      font-family: 'Archivo Narrow', 'Helvetica Neue', Arial, sans-serif;
+      font-size: 13px; font-weight: 600; letter-spacing: 1px; cursor: pointer;
+      box-shadow: 0 0 12px rgba(255,212,71,.12); backdrop-filter: blur(4px);
+    }
+    #blackfaceContextMarker.visible { display: block; }
+
+    #blackfaceContextPanel {
+      display: none; position: absolute; inset: 0; z-index: 140;
+      align-items: center; justify-content: center; padding: 22px;
+      background: rgba(0,0,0,.72); backdrop-filter: blur(5px);
+    }
+    #blackfaceContextPanel.visible { display: flex; }
+    .critical-context-card {
+      position: relative; width: min(680px, 100%); max-height: 88vh; overflow: auto;
+      padding: clamp(18px,4vw,30px); border: 1px solid rgba(255,212,71,.72); border-radius: 5px;
+      color: #f5f1e8; background: linear-gradient(145deg,#191919,#070707);
+      box-shadow: 0 22px 70px rgba(0,0,0,.55);
+    }
+    .critical-context-kicker {
+      color: #FFD447; font-size: 11px; font-weight: 600; letter-spacing: 2.8px; text-transform: uppercase;
+      font-family: 'Archivo Narrow', 'Helvetica Neue', Arial, sans-serif;
+    }
+    .critical-context-card h2 {
+      margin: 10px 0 18px; font-family: 'Baskervville', Baskerville, Georgia, serif;
+      font-weight: 400; font-size: clamp(27px,5vw,39px); letter-spacing: -.3px;
+    }
+    .footnote-image-frame {
+      position: relative; width: 100%; aspect-ratio: 16 / 7; margin: 0 0 20px; overflow: hidden;
+      border: 1px dashed rgba(255,212,71,.55);
+      background: repeating-linear-gradient(135deg,#171717,#171717 12px,#202020 12px,#202020 24px);
+      display: grid; place-items: center;
+    }
+    .footnote-image-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .footnote-image-placeholder {
+      position: absolute; inset: 0; display: grid; place-items: center; padding: 12px;
+      color: #b8b2a4; text-align: center; font-size: 11px; letter-spacing: 1.5px;
+      text-transform: uppercase; pointer-events: none;
+    }
+    .visual-footnote-points { list-style: none; counter-reset: footnote; padding: 0; margin: 0 0 20px; }
+    .visual-footnote-points li {
+      counter-increment: footnote; position: relative; padding: 13px 0 13px 42px;
+      border-top: 1px solid rgba(255,255,255,.13); color: #e8e4dc;
+      font-family: 'Baskervville', Baskerville, Georgia, serif; font-size: 16px; line-height: 1.6;
+    }
+    .visual-footnote-points li::before {
+      content: "0" counter(footnote); position: absolute; left: 0; top: 16px;
+      color: #FFD447; font-size: 12px; font-weight: 600; letter-spacing: 1px;
+      font-family: 'Archivo Narrow', 'Helvetica Neue', Arial, sans-serif;
+    }
+    #closeBlackfaceContext {
+      margin-top: 12px; width: 100%; padding: 14px 18px; border: 0; border-radius: 28px;
+      background: #FFD447; color: #111; font-weight: 600; letter-spacing: 2px; cursor: pointer;
+      font-family: 'Archivo Narrow', 'Helvetica Neue', Arial, sans-serif;
+    }
+    @media (max-width: 520px) {
+      #blackfaceContextMarker { top: 14px; left: 12px; padding: 7px 9px; font-size: 12px; }
+      .critical-context-card { padding: 22px; }
+    }
   </style>
 </head>
 
@@ -132,6 +254,42 @@
     <button class="ticket" id="ticketStory" aria-label="Her story - the life and the legend">
       <img src="./ticket2.png" alt="Ticket to Her Story">
     </button>
+  </div>
+
+  <!-- VIDEO SCREEN (HAWA HAWAI) -->
+  <div id="videoScreen">
+    <video id="experienceVideo" src="./sridevivideo.mp4" playsinline webkit-playsinline preload="auto"></video>
+
+    <div id="srideviPauseFact" role="status" aria-live="polite">
+      <div class="fact-label">DID YOU KNOW?</div>
+      <p id="srideviPauseFactText"></p>
+    </div>
+
+    <button id="blackfaceContextMarker" aria-label="Open the visual footnote about representation in Hawa Hawai">
+      ¹ VISUAL FOOTNOTE
+    </button>
+
+    <div id="blackfaceContextPanel" role="dialog" aria-modal="true" aria-labelledby="blackfaceContextTitle">
+      <section class="critical-context-card">
+        <div class="critical-context-kicker">VISUAL FOOTNOTE 01 · CRITICAL VIEWING</div>
+        <h2 id="blackfaceContextTitle">Skin Tone &amp; Spectacle</h2>
+        <div class="footnote-image-frame">
+          <img src="./visual-footnote-image.jpeg" alt="Supporting image for Visual Footnote 01"
+               onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none'">
+          <span class="footnote-image-placeholder">Image slot · add your image as<br>visual-footnote-image.jpeg</span>
+        </div>
+        <ul class="visual-footnote-points">
+          <li>The background dancers appear with darkened skin and Afro wigs.</li>
+          <li>This invokes blackface, a historically racist theatrical practice.</li>
+          <li>Black bodies and features are used as exotic visual decoration rather than represented respectfully.</li>
+          <li>It reinforces racial stereotypes and anti-Black imagery.</li>
+        </ul>
+        <button id="closeBlackfaceContext">RETURN TO THE SCENE</button>
+      </section>
+    </div>
+
+    <button id="pauseSrideviVideo" aria-label="Pause or resume video">Ⅱ PAUSE</button>
+    <button id="exitSrideviExperience" aria-label="Exit video and return to poster">✕ EXIT</button>
   </div>
 
   <!-- AR SCENE -->
@@ -198,6 +356,35 @@
     const target = document.querySelector("[mindar-image-target]");
 
     const srideviMenu = document.getElementById("srideviMenu");
+    const video = document.getElementById("experienceVideo");
+    const screen = document.getElementById("videoScreen");
+    const exitSrideviExperience = document.getElementById("exitSrideviExperience");
+    const pauseSrideviVideo = document.getElementById("pauseSrideviVideo");
+    const srideviPauseFact = document.getElementById("srideviPauseFact");
+    const srideviPauseFactText = document.getElementById("srideviPauseFactText");
+    const blackfaceContextMarker = document.getElementById("blackfaceContextMarker");
+    const blackfaceContextPanel = document.getElementById("blackfaceContextPanel");
+    const closeBlackfaceContext = document.getElementById("closeBlackfaceContext");
+
+    // The footnote button appears this many seconds into the video (0 = straight away).
+    const BLACKFACE_CONTEXT_AT = 0;
+    let blackfaceContextOpen = false;
+    let blackfaceContextShown = false;
+
+    const srideviFacts = [
+      "The song was composed by Laxmikant–Pyarelal, with lyrics by Javed Akhtar.",
+      "Javed Akhtar shortened an Urdu expression to “Hawa Hawai,” liking its catchy sound.",
+      "Kavita Krishnamurthy sang the song; the composers felt her voice suited it perfectly.",
+      "Javed Akhtar deliberately wrote playful opening sounds such as “Laki Chiki,” adding comic flair.",
+      "The extravagant costume, energetic choreography, and Sridevi’s charismatic performance made the number iconic.",
+      "The Mr. India soundtrack sold millions of cassettes, and “Hawa Hawai” became a major highlight.",
+      "“Hawa Hawai” has remained popular for decades, inspiring remixes, tributes, film references, and stage performances."
+    ];
+    let lastSrideviFactIndex = -1;
+
+    let videoOpen = false;
+    let originalPosition = null;
+    let originalScale = null;
     let menuOpen = false;
     let switchingCamera = false;
     let targetVisible = false;
@@ -218,7 +405,7 @@
     // CAMERA SWITCH
 
     cameraSwitch.addEventListener("click", async () => {
-      if (switchingCamera || menuOpen) return;
+      if (switchingCamera || menuOpen || videoOpen) return;
 
       switchingCamera = true;
       cameraSwitch.disabled = true;
@@ -243,7 +430,7 @@
       }
     });
 
-    // MARKER CLICK HANDLERS (placeholders: add your profile / video logic here)
+    // TAP HANDLERS
 
     function openSridevi() {
       if (menuOpen) return;
@@ -262,13 +449,169 @@
     }
 
     // The two tickets (placeholders: add your song / story screens here)
-    function openHawaHawai() { console.log("TICKET 001: HAWA HAWAI"); }
+    function openHawaHawai() { playSrideviExperience(); }
     function openSrideviStory() { console.log("TICKET 002: HER STORY"); }
 
     document.getElementById("ticketHawaHawai").addEventListener("click", openHawaHawai);
     document.getElementById("ticketStory").addEventListener("click", openSrideviStory);
     document.getElementById("closeSrideviMenu").addEventListener("click", closeSrideviMenu);
     srideviMenu.addEventListener("click", e => { if (e.target === srideviMenu) closeSrideviMenu(); });
+
+    // HAWA HAWAI: ZOOM INTO SRIDEVI, THEN PLAY THE VIDEO
+
+    async function playSrideviExperience() {
+      if (videoOpen) return;
+      closeSrideviMenu();
+
+      videoOpen = true;
+      message.textContent = "ENTERING SEEMA'S WORLD";
+
+      const object = posterContent.object3D;
+      originalPosition = object.position.clone();
+      originalScale = object.scale.clone();
+      posterContent.removeAttribute("animation");
+
+      // Zoom the poster in on Sridevi's face
+      const faceX = -0.28;
+      const faceY = 0.34;
+      const zoomScale = 4.5;
+      const duration = 1300;
+      const startPosition = object.position.clone();
+      const startScale = object.scale.clone();
+      const endPosition = new THREE.Vector3(-faceX * zoomScale, -faceY * zoomScale, 0);
+      const endScale = new THREE.Vector3(zoomScale, zoomScale, zoomScale);
+      const startTime = performance.now();
+
+      await new Promise(resolve => {
+        function animateZoom(now) {
+          const progress = Math.min((now - startTime) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 4);
+          object.position.lerpVectors(startPosition, endPosition, eased);
+          object.scale.lerpVectors(startScale, endScale, eased);
+          if (progress < 1) requestAnimationFrame(animateZoom);
+          else resolve();
+        }
+        requestAnimationFrame(animateZoom);
+      });
+
+      video.src = "./sridevivideo.mp4";
+      video.load();
+      video.currentTime = 0;
+      blackfaceContextShown = false;
+      blackfaceContextOpen = false;
+      blackfaceContextMarker.classList.remove("visible");
+      blackfaceContextPanel.classList.remove("visible");
+      screen.classList.add("active");
+      screen.classList.remove("zooming");
+      requestAnimationFrame(() => screen.classList.add("zooming"));
+
+      try {
+        await video.play();
+        message.style.display = "none";
+        if (!blackfaceContextShown && video.currentTime >= BLACKFACE_CONTEXT_AT) {
+          blackfaceContextShown = true;
+          blackfaceContextMarker.classList.add("visible");
+        }
+      } catch (error) {
+        console.error("SRIDEVI VIDEO PLAYBACK ERROR:", error);
+        closeExperience();
+      }
+    }
+
+    // TIMED VISUAL FOOTNOTE BUTTON
+    video.addEventListener("timeupdate", () => {
+      if (videoOpen && !blackfaceContextShown && video.currentTime >= BLACKFACE_CONTEXT_AT) {
+        blackfaceContextShown = true;
+        blackfaceContextMarker.classList.add("visible");
+      }
+    });
+
+    blackfaceContextMarker.addEventListener("click", () => {
+      if (!videoOpen) return;
+      blackfaceContextOpen = true;
+      video.pause();
+      srideviPauseFact.classList.remove("visible");
+      blackfaceContextPanel.classList.add("visible");
+    });
+
+    closeBlackfaceContext.addEventListener("click", () => {
+      blackfaceContextOpen = false;
+      blackfaceContextPanel.classList.remove("visible");
+      if (videoOpen && !video.ended) {
+        blackfaceContextMarker.classList.add("visible");
+        video.play().catch(error => console.error("CONTEXT RESUME ERROR:", error));
+      }
+    });
+
+    // PAUSE / RESUME + RANDOM "DID YOU KNOW?" FACT
+    function showRandomSrideviFact() {
+      let factIndex = Math.floor(Math.random() * srideviFacts.length);
+      if (srideviFacts.length > 1 && factIndex === lastSrideviFactIndex) {
+        factIndex = (factIndex + 1 + Math.floor(Math.random() * (srideviFacts.length - 1))) % srideviFacts.length;
+      }
+      lastSrideviFactIndex = factIndex;
+      srideviPauseFactText.textContent = srideviFacts[factIndex];
+      srideviPauseFact.classList.add("visible");
+    }
+
+    pauseSrideviVideo.addEventListener("click", () => {
+      if (!videoOpen) return;
+      if (video.paused) {
+        video.play().catch(error => console.error("RESUME ERROR:", error));
+      } else {
+        video.pause();
+      }
+    });
+
+    video.addEventListener("play", () => {
+      srideviPauseFact.classList.remove("visible");
+      pauseSrideviVideo.textContent = "Ⅱ PAUSE";
+      pauseSrideviVideo.classList.remove("paused");
+    });
+
+    video.addEventListener("pause", () => {
+      if (videoOpen && !video.ended && !blackfaceContextOpen) {
+        pauseSrideviVideo.textContent = "▶ RESUME";
+        pauseSrideviVideo.classList.add("paused");
+        showRandomSrideviFact();
+      }
+    });
+
+    // VIDEO FINISHED -> BACK TO THE POSTER
+    video.addEventListener("ended", () => {
+      if (videoOpen) closeExperience();
+    });
+
+    // CLOSE VIDEO AND RESTORE THE POSTER
+    function closeExperience() {
+      video.pause();
+      video.currentTime = 0;
+
+      blackfaceContextOpen = false;
+      blackfaceContextShown = false;
+      blackfaceContextMarker.classList.remove("visible");
+      blackfaceContextPanel.classList.remove("visible");
+
+      screen.classList.remove("active", "zooming");
+      srideviPauseFact.classList.remove("visible");
+      pauseSrideviVideo.textContent = "Ⅱ PAUSE";
+      pauseSrideviVideo.classList.remove("paused");
+
+      video.src = "./sridevivideo.mp4";
+      video.load();
+
+      if (originalPosition && originalScale) {
+        const object = posterContent.object3D;
+        object.position.copy(originalPosition);
+        object.scale.copy(originalScale);
+      }
+
+      videoOpen = false;
+      message.style.display = "block";
+      message.textContent = targetVisible ? "CHOOSE A CHARACTER" : "SCAN THE MR. INDIA POSTER";
+    }
+
+    exitSrideviExperience.addEventListener("click", closeExperience);
 
     function openAnilProfile() {
       console.log("ANIL MARKER CLICKED");
@@ -300,7 +643,7 @@
         canvas.style.touchAction = "manipulation";
 
         const onTap = event => {
-          if (menuOpen || switchingCamera || !targetVisible) return;
+          if (menuOpen || videoOpen || switchingCamera || !targetVisible) return;
 
           // Ignore taps on buttons / links
           if (event.target && event.target.closest &&
@@ -346,16 +689,18 @@
       console.log("POSTER DETECTED");
       targetVisible = true;
 
-      posterContent.removeAttribute("animation");
-      posterContent.setAttribute("animation", {
-        property: "scale",
-        from: "1 1 1",
-        to: "1.12 1.12 1",
-        dur: 900,
-        easing: "easeOutCubic"
-      });
+      if (!videoOpen) {
+        posterContent.removeAttribute("animation");
+        posterContent.setAttribute("animation", {
+          property: "scale",
+          from: "1 1 1",
+          to: "1.12 1.12 1",
+          dur: 900,
+          easing: "easeOutCubic"
+        });
 
-      message.textContent = "CHOOSE A CHARACTER";
+        message.textContent = "CHOOSE A CHARACTER";
+      }
     });
 
     // POSTER LOST
@@ -364,9 +709,12 @@
       console.log("POSTER LOST");
       targetVisible = false;
 
-      posterContent.removeAttribute("animation");
-      posterContent.setAttribute("scale", "1 1 1");
-      message.textContent = "SCAN THE MR. INDIA POSTER";
+      // Never reset the poster while the video is playing
+      if (!videoOpen) {
+        posterContent.removeAttribute("animation");
+        posterContent.setAttribute("scale", "1 1 1");
+        message.textContent = "SCAN THE MR. INDIA POSTER";
+      }
     });
 
     // AR ERROR
