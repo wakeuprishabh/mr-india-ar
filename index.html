@@ -5,6 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mr. India AR Experience</title>
 
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baskervville:ital,wght@0,400;0,600;1,400&family=Archivo+Narrow:wght@400;600&display=swap" rel="stylesheet">
+
   <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
 
@@ -31,7 +36,7 @@
     body {
       margin: 0;
       background: #080808;
-      font-family: Arial, sans-serif;
+      font-family: 'Archivo Narrow', 'Helvetica Neue', Arial, sans-serif;
     }
 
     #message {
@@ -42,8 +47,10 @@
       text-align: center;
       color: white;
       z-index: 10;
-      letter-spacing: 2px;
-      font-size: 13px;
+      letter-spacing: 3px;
+      font-size: 14px;
+      font-weight: 600;
+      text-transform: uppercase;
       pointer-events: none;
     }
 
@@ -77,12 +84,14 @@
       color: #f5f1e8;
     }
     #srideviMenu.active { display: flex; }
-    .menu-kicker { color: #FFD447; letter-spacing: 4px; font-size: 11px; font-weight: 800; }
-    .menu-title { margin: 0 0 6px; font-size: clamp(26px, 6vw, 40px); letter-spacing: 3px; }
+    .menu-kicker { font-family: 'Archivo Narrow', 'Helvetica Neue', Arial, sans-serif; color: #FFD447; letter-spacing: 4px; font-size: 12px; font-weight: 600; text-transform: uppercase; }
+    .menu-title { margin: 0 0 6px; font-family: 'Baskervville', Baskerville, Georgia, serif; font-weight: 400; font-size: clamp(30px, 7vw, 46px); letter-spacing: .5px; text-align: center; }
+    .menu-title em { font-style: italic; }
     #closeSrideviMenu {
       position: absolute; top: 16px; right: 16px;
       border: 1px solid #FFD447; border-radius: 24px; padding: 9px 14px;
       color: #FFD447; background: rgba(0,0,0,.75); cursor: pointer;
+      font-family: 'Archivo Narrow', 'Helvetica Neue', Arial, sans-serif; letter-spacing: 1px;
     }
 
     .ticket {
@@ -114,7 +123,7 @@
   <div id="srideviMenu" aria-hidden="true">
     <button id="closeSrideviMenu" aria-label="Close menu">✕</button>
     <div class="menu-kicker">SEEMA · SRIDEVI</div>
-    <h1 class="menu-title">CHOOSE YOUR TICKET</h1>
+    <h1 class="menu-title"><em>choose</em> your ticket</h1>
 
     <button class="ticket" id="ticketHawaHawai" aria-label="Hawa Hawai - the iconic song">
       <img src="./ticket1.png" alt="Ticket to Hawa Hawai">
