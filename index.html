@@ -355,7 +355,7 @@
 
     #mogamboExit {
       position: fixed;
-      z-index: 2147483001;
+      z-index: 2147483003;
       left: 50%;
       bottom: 8%;
       top: auto;
@@ -600,6 +600,10 @@
 
   <div id="mogamboScreen" aria-hidden="true">
     <video id="mogamboVideo" src="./mogambofinal.mp4" playsinline webkit-playsinline preload="auto"></video>
+    <section id="mogamboFact" role="status" aria-live="polite">
+      <div class="fact-label">ICONIC VILLAIN</div>
+      <p>An iconic villain who ruled the screen with his powerful presence. The legendary Amrish Puri as Mogambo in <em>Mr. India</em> gave Indian cinema one of its most unforgettable dialogues – “Mogambo Khush Hua!”</p>
+    </section>
     <button id="mogamboExit" disabled>EXIT</button>
   </div>
 
@@ -1147,6 +1151,7 @@
 
     function unlockMogamboExit() {
       mogamboExitUnlocked = true;
+      mogamboScreen.classList.remove("fact-visible");
       mogamboExit.disabled = false;
       placeExitAtRest();            // stops moving, sits at the bottom
     }
@@ -1213,7 +1218,7 @@
       placeExitAtRest();
       lockMogamboExit();                       // disabled during the dodge
 
-      mogamboScreen.classList.add("active");   // black screen appears
+      mogamboScreen.classList.add("active", "fact-visible"); // popup appears while EXIT dodges
       mogamboScreen.setAttribute("aria-hidden", "false");
       message.style.display = "none";
 
