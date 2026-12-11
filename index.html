@@ -378,6 +378,7 @@
       cursor: pointer;
       box-shadow: 0 0 22px rgba(255,212,71,.55);
       touch-action: manipulation;
+      transition: left 0.35s ease, top 0.35s ease;
     }
     #mogamboScreen.active #mogamboExit { display: block; }
     /* Genuinely untouchable while disabled */
@@ -1169,9 +1170,26 @@
       placeExitAtRest();            // stops moving, sits at the bottom
     }
 
+    function moveExitRandomly() {
+      if (!mogamboEndingActive || mogamboExitUnlocked) return;
+      const w = mogamboExit.offsetWidth || 130;
+      const h = mogamboExit.offsetHeight || 52;
+      const m = 20;
+      const maxX = Math.max(m, window.innerWidth - w - m);
+      const maxY = Math.max(m, window.innerHeight - h - m);
+
+      const x = m + Math.random() * (maxX - m);
+      const y = m + Math.random() * (maxY - m);
+
+      mogamboExit.style.left = x + "px";
+      mogamboExit.style.top = y + "px";
+      mogamboExit.style.bottom = "auto";
+      mogamboExit.style.transform = "none";
+    }
+
     function dodgeFrom(px, py) {
-      const w = mogamboExit.offsetWidth;
-      const h = mogamboExit.offsetHeight;
+      const w = mogamboExit.offsetWidth || 130;
+      const h = mogamboExit.offsetHeight || 52;
       const m = 16;
       const maxX = Math.max(m, window.innerWidth - w - m);
       const maxY = Math.max(m, window.innerHeight - h - m);
@@ -1229,15 +1247,22 @@
 
       mogamboExit.textContent = "EXIT";
       placeExitAtRest();
-      lockMogamboExit();                       // disabled during the dodge
+      lockMogamboExit();                       // disabled during the 5s movement
 
       mogamboScreen.classList.add("active");   // black screen appears
       mogamboScreen.setAttribute("aria-hidden", "false");
       message.style.display = "none";
 
-      // after 5 seconds the button stops dodging and becomes clickable
+      // move the EXIT button randomly around the screen during those 5 seconds
+      requestAnimationFrame(() => moveExitRandomly());
+      mogamboTimers.push(setInterval(() => {
+        moveExitRandomly();
+      }, 450));
+
+      // after 5 seconds the button stops moving and becomes clickable
       mogamboTimers.push(setTimeout(() => {
         if (!mogamboEndingActive) return;
+        clearMogamboTimers();
         unlockMogamboExit();
       }, DODGE_MS));
     }
@@ -1264,6 +1289,13 @@
           });
         }
       } else {
+        closeExperience();
+      }
+    });
+
+    // Return to poster automatically once mogambofinal.mp4 finishes playing
+    mogamboVideo.addEventListener("ended", () => {
+      if (mogamboEndingActive && currentExperience === "mogambo") {
         closeExperience();
       }
     });
