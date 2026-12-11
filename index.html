@@ -580,7 +580,7 @@
   <!-- MOGAMBO ENDING SCREEN -->
 
   <div id="mogamboScreen" aria-hidden="true">
-    <video id="mogamboVideo" src="./mogambofinal.mp4" playsinline webkit-playsinline preload="auto"></video>
+    <video id="mogamboVideo" src="./mogambo.mp4" playsinline webkit-playsinline preload="auto"></video>
     <button id="mogamboExit" class="locked">EXIT</button>
   </div>
 
@@ -1133,7 +1133,7 @@
       mogamboExitUnlocked = false;
       mogamboExit.disabled = false;
       mogamboExitAudioStarted = false;
-      mogamboDodgeUntil = performance.now() + 9000;
+      mogamboDodgeUntil = performance.now() + 5000;
       clearMogamboTimers();
 
       mogamboAudio.pause();
@@ -1177,9 +1177,9 @@
         mogamboExit.style.top = "";
         mogamboExit.style.bottom = "8%";
         mogamboExit.style.transform = "translateX(-50%)";
-      }, 9000));
+      }, 5000));
 
-      // Cursor-proximity dodge lasts 9 seconds from the start of this ending.
+      // Cursor-proximity dodge lasts 5 seconds from the start of this ending.
       // Afterward EXIT stays in its resting position and is normally clickable.
     }
 
@@ -1225,13 +1225,14 @@
     mogamboExit.addEventListener("click", event => {
       event.preventDefault();
       event.stopPropagation();
-      if (!mogamboEndingActive) return;
+      if (!mogamboEndingActive || !mogamboExitUnlocked || performance.now() < mogamboDodgeUntil) return;
 
       if (!mogamboExitAudioStarted) {
         mogamboExitAudioStarted = true;
         mogamboAudio.pause();
         mogamboVideo.pause();
-        try { mogamboVideo.currentTime = 0; } catch (_) {}
+        mogamboVideo.src = "./mogambofinal.mp4";
+        mogamboVideo.load();
         mogamboExit.textContent = "CLOSE";
         const playPromise = mogamboVideo.play();
         if (playPromise && typeof playPromise.catch === "function") {
