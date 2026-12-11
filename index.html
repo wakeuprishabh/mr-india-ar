@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -304,8 +303,8 @@
       transition: opacity 1s ease;
     }
 
-    #mogamboScreen.active { display: flex; }
-    #mogamboScreen.revealed { opacity: 1; }
+    /* black screen appears immediately; only the video fades in */
+    #mogamboScreen.active { display: flex; opacity: 1; }
 
     #mogamboVideo {
       position: absolute; inset: 0; pointer-events: none;
@@ -329,12 +328,43 @@
       to { transform: scale(1.075); }
     }
 
-    #mogamboExit {
-      position: fixed !important;
-      z-index: 2147483647 !important;
-      pointer-events: auto !important;
-      bottom: 8%;
+    #mogamboFactPopup {
+      position: fixed;
+      z-index: 2147483000;
       left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: min(560px, calc(100% - 36px));
+      padding: 24px 28px;
+      border: 1px solid #FFD447;
+      border-radius: 16px;
+      background: rgba(8,8,8,.94);
+      color: #f5f1e8;
+      text-align: center;
+      box-shadow: 0 0 35px rgba(255,212,71,.2);
+      display: none;
+      pointer-events: none;
+    }
+    #mogamboFactPopup.visible { display: block; }
+    #mogamboFactPopup .fact-label {
+      color: #FFD447;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 3px;
+      margin-bottom: 12px;
+    }
+    #mogamboFactPopup p {
+      margin: 0;
+      line-height: 1.65;
+      font-size: clamp(14px, 2.5vw, 18px);
+    }
+
+    #mogamboExit {
+      position: fixed;
+      z-index: 2147483001;
+      left: 50%;
+      bottom: 8%;
+      top: auto;
       transform: translateX(-50%);
       display: none;
       padding: 14px 34px;
@@ -349,15 +379,10 @@
       box-shadow: 0 0 22px rgba(255,212,71,.55);
       touch-action: manipulation;
     }
+    #mogamboScreen.active #mogamboExit { display: block; }
+    /* Genuinely untouchable while disabled */
+    #mogamboExit:disabled { pointer-events: none; cursor: not-allowed; opacity: .75; }
 
-    #mogamboExit.visible { display: block !important; visibility: visible !important; opacity: 1 !important; pointer-events: auto !important; }
-    #mogamboExit.locked { pointer-events: none; }
-    #mogamboVideo { position: relative; z-index: 1; pointer-events: none; }
-    #mogamboExit { z-index: 2147483001; pointer-events: auto; }
-    #mogamboScreen.active #mogamboExit.visible { display: block !important; visibility: visible !important; opacity: 1 !important; }
-    #mogamboScreen.active #mogamboExit { position: fixed !important; }
-    #mogamboScreen.active #mogamboVideo { pointer-events: none !important; }
-  
     #srideviPauseFact {
       display: none;
       position: absolute;
@@ -580,8 +605,8 @@
   <!-- MOGAMBO ENDING SCREEN -->
 
   <div id="mogamboScreen" aria-hidden="true">
-    <video id="mogamboVideo" src="./mogambo.mp4" playsinline webkit-playsinline preload="auto"></video>
-    <button id="mogamboExit" class="locked">EXIT</button>
+    <video id="mogamboVideo" src="./mogambofinal.mp4" playsinline webkit-playsinline preload="auto"></video>
+    <button id="mogamboExit" disabled>EXIT</button>
   </div>
 
   <audio id="mogamboAudio" src="./mogamboaudio.mp3" preload="auto"></audio>
@@ -616,8 +641,8 @@
 
         <a-sphere
           id="srideviHitbox"
-          radius="0.13"
-          position="-0.28 0.34 0.13"
+          radius="0.20"
+          position="-0.28 0.34 0.18"
           material="shader: flat; color: white; transparent: true; opacity: 0.001; depthWrite: false">
         </a-sphere>
 
@@ -635,8 +660,8 @@
 
         <a-sphere
           id="anilHitbox"
-          radius="0.13"
-          position="0.22 0.12 0.13"
+          radius="0.20"
+          position="0.22 0.12 0.18"
           material="shader: flat; color: white; transparent: true; opacity: 0.001; depthWrite: false">
         </a-sphere>
 
@@ -689,6 +714,7 @@
     const mogamboScreen = document.getElementById("mogamboScreen");
     const mogamboExit = document.getElementById("mogamboExit");
     const mogamboVideo = document.getElementById("mogamboVideo");
+    const mogamboFactPopup = document.getElementById("mogamboFactPopup");
     const mogamboAudio = document.getElementById("mogamboAudio");
     const target = document.querySelector("[mindar-image-target]");
 
@@ -712,7 +738,6 @@
     let mogamboTimers = [];
     let mogamboExitUnlocked = false;
     let mogamboEndingActive = false;
-    let mogamboDodgeUntil = 0;
 
     // CAMERA READY
 
@@ -1010,64 +1035,75 @@
     // POSTER CLICK DETECTION
 
     function installDirectClickDetection() {
-      if (directClickInstalled || !scene.renderer || !scene.camera) return;
+      if (directClickInstalled) return;
 
-      const canvas = scene.renderer.domElement;
-      const raycaster = new THREE.Raycaster();
-      const pointer = new THREE.Vector2();
-
-      canvas.style.pointerEvents = "auto";
-      canvas.style.touchAction = "manipulation";
-
-      canvas.addEventListener("pointerdown", event => {
-        if (videoOpen || profileOpen || switchingCamera) return;
-
-        const rect = canvas.getBoundingClientRect();
-
-        if (
-          event.clientX < rect.left ||
-          event.clientX > rect.right ||
-          event.clientY < rect.top ||
-          event.clientY > rect.bottom
-        ) return;
-
-        pointer.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
-        pointer.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
-
-        scene.object3D.updateMatrixWorld(true);
-        scene.camera.updateMatrixWorld(true);
-
-        raycaster.setFromCamera(pointer, scene.camera);
-
-        const srideviHits = raycaster.intersectObject(sridevi.object3D, true);
-        const anilHits = raycaster.intersectObject(anil.object3D, true);
-
-        const srideviDistance = srideviHits.length
-          ? srideviHits[0].distance
-          : Infinity;
-
-        const anilDistance = anilHits.length
-          ? anilHits[0].distance
-          : Infinity;
-
-        if (srideviDistance === Infinity && anilDistance === Infinity) return;
-
-        if (srideviDistance < anilDistance) {
-          openSridevi();
-        } else {
-          openAnilProfile();
+      // Wait for A-Frame to finish creating the camera and renderer.
+      const tryInstall = () => {
+        if (!scene.renderer || !scene.camera) {
+          requestAnimationFrame(tryInstall);
+          return;
         }
-      }, true);
 
-      directClickInstalled = true;
-      console.log("DIRECT THREE.JS CLICK DETECTION READY");
+        const canvas = scene.renderer.domElement;
+        const raycaster = new THREE.Raycaster();
+        const pointer = new THREE.Vector2();
+
+        // Use explicit meshes for the invisible sphere hotspots.
+        const srideviMesh = sridevi.getObject3D("mesh");
+        const anilMesh = anil.getObject3D("mesh");
+        if (!srideviMesh || !anilMesh) {
+          requestAnimationFrame(tryInstall);
+          return;
+        }
+
+        canvas.style.pointerEvents = "auto";
+        canvas.style.touchAction = "manipulation";
+
+        const onTap = event => {
+          if (videoOpen || profileOpen || anilProfileOpen || switchingCamera ||
+              !targetVisible || currentExperience !== "idle") return;
+
+          // Do not turn UI/button clicks into AR hotspot selections.
+          if (event.target && event.target.closest &&
+              event.target.closest("button, a, input, textarea, select, video")) return;
+
+          // Listen at document level: taps may be intercepted/bubbled by A-Frame
+          // wrappers or overlays and never arrive directly on the renderer canvas.
+          const rect = canvas.getBoundingClientRect();
+          if (rect.width <= 0 || rect.height <= 0 ||
+              event.clientX < rect.left || event.clientX > rect.right ||
+              event.clientY < rect.top || event.clientY > rect.bottom) return;
+
+          pointer.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+          pointer.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
+
+          scene.object3D.updateMatrixWorld(true);
+          scene.camera.updateMatrixWorld(true);
+          srideviMesh.updateMatrixWorld(true);
+          anilMesh.updateMatrixWorld(true);
+          raycaster.setFromCamera(pointer, scene.camera);
+
+          const hitS = raycaster.intersectObject(srideviMesh, true)[0];
+          const hitA = raycaster.intersectObject(anilMesh, true)[0];
+          if (!hitS && !hitA) return;
+
+          if (hitS && (!hitA || hitS.distance <= hitA.distance)) openSridevi();
+          else openAnilProfile();
+        };
+
+        // Document-level pointerup covers touch and mouse even when the canvas
+        // is not the direct event target; raycast still uses the renderer rect.
+        document.addEventListener("pointerup", onTap, false);
+        directClickInstalled = true;
+        console.log("AR HOTSPOT RAYCAST READY", { srideviMesh, anilMesh });
+      };
+
+      tryInstall();
     }
 
-    if (scene.hasLoaded) {
-      installDirectClickDetection();
-    } else {
-      scene.addEventListener("loaded", installDirectClickDetection, { once: true });
-    }
+    scene.addEventListener("loaded", installDirectClickDetection);
+    scene.addEventListener("renderstart", installDirectClickDetection);
+    installDirectClickDetection();
 
     // VIDEO ENDED HANDLER — FINAL ANIL CLIP GOES DIRECTLY TO MOGAMBO
 
@@ -1107,13 +1143,64 @@
 
     // MOGAMBO ENDING
 
+    const DODGE_MS = 5000;
+    let mogamboFinalStarted = false;
+
     function clearMogamboTimers() {
-      mogamboTimers.forEach(timer => {
-        clearTimeout(timer);
-        clearInterval(timer);
-      });
+      mogamboTimers.forEach(t => { clearTimeout(t); clearInterval(t); });
       mogamboTimers = [];
     }
+
+    function placeExitAtRest() {
+      mogamboExit.style.left = "50%";
+      mogamboExit.style.top = "auto";
+      mogamboExit.style.bottom = "8%";
+      mogamboExit.style.transform = "translateX(-50%)";
+    }
+
+    function lockMogamboExit() {
+      mogamboExitUnlocked = false;
+      mogamboExit.disabled = true;
+    }
+
+    function unlockMogamboExit() {
+      mogamboExitUnlocked = true;
+      mogamboExit.disabled = false;
+      placeExitAtRest();            // stops moving, sits at the bottom
+    }
+
+    function dodgeFrom(px, py) {
+      const w = mogamboExit.offsetWidth;
+      const h = mogamboExit.offsetHeight;
+      const m = 16;
+      const maxX = Math.max(m, window.innerWidth - w - m);
+      const maxY = Math.max(m, window.innerHeight - h - m);
+
+      // try several spots, keep the one farthest from the pointer
+      let best = { x: m, y: m }, bestDist = -1;
+      for (let i = 0; i < 14; i++) {
+        const x = m + Math.random() * (maxX - m);
+        const y = m + Math.random() * (maxY - m);
+        const d = Math.hypot(x + w / 2 - px, y + h / 2 - py);
+        if (d > bestDist) { bestDist = d; best = { x, y }; }
+      }
+      mogamboExit.style.left = best.x + "px";
+      mogamboExit.style.top = best.y + "px";
+      mogamboExit.style.bottom = "auto";
+      mogamboExit.style.transform = "none";
+    }
+
+    function handleExitProximity(event) {
+      if (!mogamboEndingActive || mogamboExitUnlocked) return;
+      const r = mogamboExit.getBoundingClientRect();
+      const cx = r.left + r.width / 2;
+      const cy = r.top + r.height / 2;
+      if (Math.hypot(event.clientX - cx, event.clientY - cy) < 130) {
+        dodgeFrom(event.clientX, event.clientY);
+      }
+    }
+    document.addEventListener("pointermove", handleExitProximity);
+    document.addEventListener("pointerdown", handleExitProximity); // touch devices
 
     function startMogamboEnding() {
       console.log("STARTING MOGAMBO ENDING");
@@ -1127,135 +1214,59 @@
       pauseSrideviVideo.classList.remove("paused");
       anilContinue.classList.remove("visible");
 
+      clearMogamboTimers();
       videoOpen = true;
       currentExperience = "mogambo";
       mogamboEndingActive = true;
-      mogamboExitUnlocked = false;
-      mogamboExit.disabled = true;
-      mogamboExitAudioStarted = false;
-      mogamboDodgeUntil = performance.now() + 9000;
-      clearMogamboTimers();
+      mogamboFinalStarted = false;
 
-      mogamboAudio.pause();
-      mogamboAudio.currentTime = 0;
+      // screen stays pure black: preload the final clip but do NOT show or play it yet
       mogamboVideo.pause();
-      mogamboVideo.currentTime = 0;
+      mogamboVideo.muted = false;
+      mogamboVideo.src = "./mogambofinal.mp4";
+      mogamboVideo.load();
       mogamboScreen.classList.remove("revealed");
-      mogamboExit.classList.add("visible");
-      mogamboExit.classList.remove("locked");
-      mogamboExitUnlocked = false;
-      mogamboScreen.classList.add("active");
+
+      mogamboExit.textContent = "EXIT";
+      placeExitAtRest();
+      lockMogamboExit();                       // disabled during the dodge
+
+      mogamboScreen.classList.add("active");   // black screen appears
       mogamboScreen.setAttribute("aria-hidden", "false");
       message.style.display = "none";
 
-      mogamboExit.textContent = "EXIT";
-      mogamboExit.style.left = "50%";
-      mogamboExit.style.top = "";
-      mogamboExit.style.bottom = "8%";
-      mogamboExit.style.transform = "translateX(-50%)";
-
-      // Brief black hold, then play the actual MP4 for nine seconds.
-      mogamboTimers.push(setTimeout(async () => {
-        if (!mogamboEndingActive) return;
-        mogamboScreen.classList.add("revealed");
-        try {
-          await mogamboVideo.play();
-        } catch (error) {
-          console.error("MOGAMBO VIDEO PLAYBACK ERROR:", error);
-          // Keep the screen and expose EXIT so the experience remains usable.
-          mogamboExit.classList.add("visible");
-          mogamboExit.classList.remove("locked");
-          mogamboExitUnlocked = true;
-        }
-      }, 900));
-
+      // after 5 seconds the button stops dodging and becomes clickable
       mogamboTimers.push(setTimeout(() => {
         if (!mogamboEndingActive) return;
-        mogamboExitUnlocked = true;
-        mogamboExit.disabled = false;
-        mogamboExit.style.left = "50%";
-        mogamboExit.style.top = "";
-        mogamboExit.style.bottom = "8%";
-        mogamboExit.style.transform = "translateX(-50%)";
-      }, 9000));
-
-      // Cursor-proximity dodge lasts 9 seconds from the start of this ending.
-      // Afterward EXIT stays in its resting position and is normally clickable.
+        unlockMogamboExit();
+      }, DODGE_MS));
     }
 
-    function moveMogamboExitAwayFromPointer() {
-      if (!mogamboEndingActive || mogamboExitUnlocked || performance.now() > mogamboDodgeUntil) return;
-      const margin = 14;
-      const x = margin + Math.random() * (100 - margin * 2);
-      const y = 18 + Math.random() * 64;
-      mogamboExit.style.left = x + "%";
-      mogamboExit.style.top = y + "%";
-      mogamboExit.style.bottom = "auto";
-      mogamboExit.style.transform = "translate(-50%, -50%)";
-    }
-
-    document.addEventListener("pointermove", event => {
-      if (!mogamboEndingActive || mogamboExitUnlocked || performance.now() > mogamboDodgeUntil) return;
-      const rect = mogamboExit.getBoundingClientRect();
-      const cx = rect.left + rect.width / 2;
-      const cy = rect.top + rect.height / 2;
-      // Trigger before the pointer reaches the button, creating a playful dodge.
-      if (Math.hypot(event.clientX - cx, event.clientY - cy) < 125) {
-        moveMogamboExitAwayFromPointer();
-      }
-    });
-
-    function showMogamboExit() {
-      mogamboExit.classList.add("visible");
-      mogamboExit.classList.remove("locked");
-      mogamboExitUnlocked = false;
-    }
-
-    mogamboVideo.addEventListener("ended", () => {
-      if (mogamboEndingActive) {
-        mogamboExit.classList.add("visible");
-        mogamboExit.classList.remove("locked");
-        // Keep EXIT locked until the full nine-second dodge window ends.
-      }
-    });
-
-    // EXIT: user gesture starts the separate audio track (browser autoplay-safe),
-    // then returns to the poster when the track finishes or is clicked again.
-    let mogamboExitAudioStarted = false;
+    // First click on EXIT -> mogambofinal.mp4 (button becomes CLOSE). Next click -> poster.
     mogamboExit.addEventListener("click", event => {
       event.preventDefault();
       event.stopPropagation();
-    });
+      if (!mogamboEndingActive || !mogamboExitUnlocked || mogamboExit.disabled) return;
 
-    mogamboAudio.addEventListener("ended", () => {
-      if (mogamboEndingActive && mogamboExitAudioStarted) closeExperience();
-    });
-
-    // Robust top-level button handling: EXIT starts the MP3 from a real user gesture;
-    // second click closes. The video is non-interactive so it cannot steal taps.
-    mogamboExit.addEventListener("pointerup", event => {
-      if (!mogamboEndingActive) return;
-      if (!mogamboExitUnlocked || performance.now() < mogamboDodgeUntil) {
-        event.preventDefault();
-        event.stopImmediatePropagation();
-        return;
-      }
-      if (!mogamboExitAudioStarted) {
-        mogamboExitAudioStarted = true;
-        mogamboVideo.pause();
-        mogamboAudio.pause();
-        mogamboAudio.currentTime = 0;
+      if (!mogamboFinalStarted) {
+        mogamboFinalStarted = true;
+        mogamboVideo.muted = false;
+        mogamboVideo.currentTime = 0;
+        mogamboScreen.classList.add("revealed");   // black screen ends here
         mogamboExit.textContent = "CLOSE";
-        const playPromise = mogamboAudio.play();
-        if (playPromise && playPromise.catch) playPromise.catch(err => {
-          console.error("MP3 playback failed", err);
-          mogamboExitAudioStarted = false;
-          mogamboExit.textContent = "EXIT";
-        });
+        const p = mogamboVideo.play();             // inside the click gesture
+        if (p && p.catch) {
+          p.catch(error => {
+            console.error("MOGAMBO FINAL VIDEO PLAYBACK ERROR:", error);
+            mogamboFinalStarted = false;
+            mogamboScreen.classList.remove("revealed");
+            mogamboExit.textContent = "EXIT";
+          });
+        }
       } else {
         closeExperience();
       }
-    }, true);
+    });
 
     // CLOSE EXPERIENCE AND RESTORE POSTER
 
@@ -1266,19 +1277,19 @@
       srideviProfile.setAttribute("aria-hidden", "true");
 
       mogamboEndingActive = false;
-      mogamboExitUnlocked = false;
-      mogamboExitAudioStarted = false;
+      mogamboFinalStarted = false;
+      lockMogamboExit();
+      placeExitAtRest();
+      mogamboExit.textContent = "EXIT";
 
       mogamboScreen.classList.remove("active", "revealed");
       mogamboScreen.setAttribute("aria-hidden", "true");
 
-      mogamboExit.classList.remove("visible");
-      mogamboExit.classList.add("locked");
-
       mogamboAudio.pause();
-      mogamboAudio.currentTime = 0;
       mogamboVideo.pause();
-      mogamboVideo.currentTime = 0;
+      mogamboVideo.muted = false;
+      mogamboVideo.src = "./mogambofinal.mp4";
+      mogamboVideo.load();
 
       video.pause();
       video.currentTime = 0;
