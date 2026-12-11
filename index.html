@@ -1131,7 +1131,7 @@
       currentExperience = "mogambo";
       mogamboEndingActive = true;
       mogamboExitUnlocked = false;
-      mogamboExit.disabled = true;
+      mogamboExit.disabled = false;
       mogamboExitAudioStarted = false;
       mogamboDodgeUntil = performance.now() + 9000;
       clearMogamboTimers();
@@ -1219,30 +1219,27 @@
       }
     });
 
-    // EXIT: user gesture starts the separate audio track (browser autoplay-safe),
-    // then returns to the poster when the track finishes or is clicked again.
+    // EXIT: first click plays mogambofinal.mp4; next click returns to poster.
+    // Keep playback directly inside the user click gesture for browser compatibility.
     let mogamboExitAudioStarted = false;
-    mogamboExit.addEventListener("click", async event => {
+    mogamboExit.addEventListener("click", event => {
       event.preventDefault();
       event.stopPropagation();
-      if (!mogamboEndingActive || !mogamboExitUnlocked || performance.now() < mogamboDodgeUntil) return;
+      if (!mogamboEndingActive) return;
 
-      // First EXIT click plays mogambofinal.mp4; a later click closes the experience.
       if (!mogamboExitAudioStarted) {
         mogamboExitAudioStarted = true;
         mogamboAudio.pause();
-        mogamboAudio.currentTime = 0;
         mogamboVideo.pause();
-        mogamboVideo.currentTime = 0;
-        mogamboVideo.src = "./mogambofinal.mp4";
-        mogamboVideo.load();
+        try { mogamboVideo.currentTime = 0; } catch (_) {}
         mogamboExit.textContent = "CLOSE";
-        try {
-          await mogamboVideo.play();
-        } catch (error) {
-          console.error("MOGAMBO FINAL VIDEO PLAYBACK ERROR:", error);
-          mogamboExitAudioStarted = false;
-          mogamboExit.textContent = "EXIT";
+        const playPromise = mogamboVideo.play();
+        if (playPromise && typeof playPromise.catch === "function") {
+          playPromise.catch(error => {
+            console.error("MOGAMBO FINAL VIDEO PLAYBACK ERROR:", error);
+            mogamboExitAudioStarted = false;
+            mogamboExit.textContent = "EXIT";
+          });
         }
       } else {
         closeExperience();
