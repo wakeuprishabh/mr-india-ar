@@ -231,6 +231,78 @@
       #blackfaceContextMarker { top: 14px; left: 12px; padding: 7px 9px; font-size: 12px; }
       .critical-context-card { padding: 22px; }
     }
+
+    /* ANIL CHARACTER PROFILE */
+    #anilProfile {
+      position: fixed; inset: 0; z-index: 95; display: none;
+      align-items: center; justify-content: center; padding: 22px;
+      background: rgba(0,0,0,.84); backdrop-filter: blur(8px); color: #f5f1e8;
+    }
+    #anilProfile.active { display: flex; }
+    .anil-profile-card {
+      position: relative; width: min(850px,100%); max-height: 90vh; overflow: auto;
+      display: grid; grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr);
+      gap: 28px; align-items: center; padding: clamp(20px,4vw,42px);
+      border: 1px solid rgba(255,212,71,.65); border-radius: 22px;
+      background: linear-gradient(145deg,#171717,#080808);
+      box-shadow: 0 0 45px rgba(255,212,71,.12);
+    }
+    #anilPortrait {
+      width: 100%; max-height: 62vh; object-fit: contain; object-position: center bottom;
+      filter: drop-shadow(0 12px 24px rgba(0,0,0,.45));
+    }
+    .anil-kicker {
+      color: #FFD447; letter-spacing: 4px; font-size: 12px; font-weight: 600;
+      font-family: 'Archivo Narrow', 'Helvetica Neue', Arial, sans-serif;
+    }
+    .anil-title {
+      margin: 10px 0 4px; font-family: 'Baskervville', Baskerville, Georgia, serif;
+      font-weight: 400; font-size: clamp(36px, 7vw, 60px); letter-spacing: 1px;
+    }
+    .anil-subtitle {
+      color: #c7c2b6; margin: 0 0 20px; letter-spacing: 1px;
+      font-family: 'Archivo Narrow', 'Helvetica Neue', Arial, sans-serif;
+    }
+    .anil-description {
+      color: #e4e0d8; line-height: 1.7; font-size: 17px; margin: 0;
+      font-family: 'Baskervville', Baskerville, Georgia, serif;
+    }
+    #closeAnilProfile {
+      position: absolute; top: 14px; right: 14px; z-index: 2;
+      border: 1px solid #FFD447; border-radius: 24px; padding: 9px 14px;
+      color: #FFD447; background: rgba(0,0,0,.75); cursor: pointer;
+      font-family: 'Archivo Narrow', 'Helvetica Neue', Arial, sans-serif;
+    }
+    #playAnilExperience {
+      width: 100%; margin-top: 24px; padding: 16px 18px; border: 0; border-radius: 30px;
+      background: #FFD447; color: #111; font-weight: 600; letter-spacing: 2px; cursor: pointer;
+      font-family: 'Archivo Narrow', 'Helvetica Neue', Arial, sans-serif; font-size: 15px;
+    }
+    @media (max-width: 650px) {
+      .anil-profile-card { grid-template-columns: 1fr; gap: 12px; text-align: center; padding: 28px 20px 22px; }
+      #anilPortrait { max-height: 32vh; }
+    }
+
+    /* ANIL MODE: no pause button / footnote on his videos */
+    #videoScreen.active.anil-mode #pauseSrideviVideo,
+    #videoScreen.active.anil-mode #blackfaceContextMarker { display: none; }
+
+    /* ANIL CENTRE "CONTINUE" HOTSPOT */
+    #anilContinue {
+      display: none; position: absolute; z-index: 120; top: 50%; left: 50%;
+      transform: translate(-50%, -50%); width: 76px; height: 76px; border-radius: 50%;
+      border: 2px solid #FFD447; background: rgba(0,0,0,0.35); color: #FFD447;
+      font-size: 32px; cursor: pointer; touch-action: manipulation;
+      box-shadow: 0 0 18px rgba(255,212,71,0.7);
+    }
+    #anilContinue.visible {
+      display: flex; align-items: center; justify-content: center;
+      animation: hotspotPulse 1.2s infinite alternate;
+    }
+    @keyframes hotspotPulse {
+      from { box-shadow: 0 0 10px rgba(255,212,71,0.4); transform: translate(-50%, -50%) scale(1); }
+      to   { box-shadow: 0 0 30px rgba(255,212,71,0.9); transform: translate(-50%, -50%) scale(1.12); }
+    }
   </style>
 </head>
 
@@ -254,6 +326,21 @@
     <button class="ticket" id="ticketStory" aria-label="Her story - the life and the legend">
       <img src="./ticket2.png" alt="Ticket to Her Story">
     </button>
+  </div>
+
+  <!-- ANIL KAPOOR CHARACTER PROFILE -->
+  <div id="anilProfile" aria-hidden="true">
+    <section class="anil-profile-card" role="dialog" aria-modal="true" aria-labelledby="anilProfileTitle">
+      <button id="closeAnilProfile" aria-label="Close Anil profile">✕</button>
+      <img id="anilPortrait" src="./anil-cutout.png" alt="Anil Kapoor as Arun in Mr. India" onerror="this.style.display='none'">
+      <div>
+        <div class="anil-kicker">CHARACTER FILE · 02</div>
+        <h1 class="anil-title" id="anilProfileTitle">ARUN</h1>
+        <p class="anil-subtitle">Anil Kapoor · Mr. India (1987)</p>
+        <p class="anil-description">A warm-hearted, resourceful man who secretly uses an extraordinary invisibility device to protect a group of orphaned children. Arun's courage, humour, and compassion turn an ordinary life into an unforgettable fight against Mogambo.</p>
+        <button id="playAnilExperience">▶ &nbsp; ENTER ARUN'S STORY</button>
+      </div>
+    </section>
   </div>
 
   <!-- VIDEO SCREEN (HAWA HAWAI) -->
@@ -290,6 +377,7 @@
 
     <button id="pauseSrideviVideo" aria-label="Pause or resume video">Ⅱ PAUSE</button>
     <button id="exitSrideviExperience" aria-label="Exit video and return to poster">✕ EXIT</button>
+    <button id="anilContinue" aria-label="Continue scene">✦</button>
   </div>
 
   <!-- AR SCENE -->
@@ -382,6 +470,22 @@
     ];
     let lastSrideviFactIndex = -1;
 
+    const anilProfile = document.getElementById("anilProfile");
+    const closeAnilProfile = document.getElementById("closeAnilProfile");
+    const playAnilExperience = document.getElementById("playAnilExperience");
+    const anilContinue = document.getElementById("anilContinue");
+    let anilProfileOpen = false;
+
+    // Arun's story plays in order. If a file is missing, it is skipped automatically.
+    const anilVideos = [
+      "./part1.mp4",
+      "./part2.mp4",
+      "./part3.mp4",
+      "./part4.mp4"
+    ];
+    let anilPart = 0;
+
+    let currentExperience = "idle";   // "idle" | "sridevi" | "anil"
     let videoOpen = false;
     let originalPosition = null;
     let originalScale = null;
@@ -405,7 +509,7 @@
     // CAMERA SWITCH
 
     cameraSwitch.addEventListener("click", async () => {
-      if (switchingCamera || menuOpen || videoOpen) return;
+      if (switchingCamera || menuOpen || videoOpen || anilProfileOpen) return;
 
       switchingCamera = true;
       cameraSwitch.disabled = true;
@@ -464,6 +568,8 @@
       closeSrideviMenu();
 
       videoOpen = true;
+      currentExperience = "sridevi";
+      screen.classList.remove("anil-mode");
       message.textContent = "ENTERING SEEMA'S WORLD";
 
       const object = posterContent.object3D;
@@ -520,14 +626,14 @@
 
     // TIMED VISUAL FOOTNOTE BUTTON
     video.addEventListener("timeupdate", () => {
-      if (videoOpen && !blackfaceContextShown && video.currentTime >= BLACKFACE_CONTEXT_AT) {
+      if (currentExperience === "sridevi" && videoOpen && !blackfaceContextShown && video.currentTime >= BLACKFACE_CONTEXT_AT) {
         blackfaceContextShown = true;
         blackfaceContextMarker.classList.add("visible");
       }
     });
 
     blackfaceContextMarker.addEventListener("click", () => {
-      if (!videoOpen) return;
+      if (currentExperience !== "sridevi" || !videoOpen) return;
       blackfaceContextOpen = true;
       video.pause();
       srideviPauseFact.classList.remove("visible");
@@ -555,7 +661,7 @@
     }
 
     pauseSrideviVideo.addEventListener("click", () => {
-      if (!videoOpen) return;
+      if (currentExperience !== "sridevi" || !videoOpen) return;
       if (video.paused) {
         video.play().catch(error => console.error("RESUME ERROR:", error));
       } else {
@@ -564,13 +670,14 @@
     });
 
     video.addEventListener("play", () => {
+      if (currentExperience !== "sridevi") return;
       srideviPauseFact.classList.remove("visible");
       pauseSrideviVideo.textContent = "Ⅱ PAUSE";
       pauseSrideviVideo.classList.remove("paused");
     });
 
     video.addEventListener("pause", () => {
-      if (videoOpen && !video.ended && !blackfaceContextOpen) {
+      if (currentExperience === "sridevi" && videoOpen && !video.ended && !blackfaceContextOpen) {
         pauseSrideviVideo.textContent = "▶ RESUME";
         pauseSrideviVideo.classList.add("paused");
         showRandomSrideviFact();
@@ -579,7 +686,15 @@
 
     // VIDEO FINISHED -> BACK TO THE POSTER
     video.addEventListener("ended", () => {
-      if (videoOpen) closeExperience();
+      if (!videoOpen) return;
+
+      if (currentExperience === "anil") {
+        // More parts left? Show the centre hotspot. Last part? Back to the poster.
+        if (anilPart < anilVideos.length - 1) anilContinue.classList.add("visible");
+        else closeExperience();
+        return;
+      }
+      closeExperience();
     });
 
     // CLOSE VIDEO AND RESTORE THE POSTER
@@ -592,7 +707,9 @@
       blackfaceContextMarker.classList.remove("visible");
       blackfaceContextPanel.classList.remove("visible");
 
-      screen.classList.remove("active", "zooming");
+      screen.classList.remove("active", "zooming", "anil-mode");
+      anilContinue.classList.remove("visible");
+      anilPart = 0;
       srideviPauseFact.classList.remove("visible");
       pauseSrideviVideo.textContent = "Ⅱ PAUSE";
       pauseSrideviVideo.classList.remove("paused");
@@ -606,16 +723,86 @@
         object.scale.copy(originalScale);
       }
 
+      originalPosition = null;
+      originalScale = null;
       videoOpen = false;
+      currentExperience = "idle";
       message.style.display = "block";
       message.textContent = targetVisible ? "CHOOSE A CHARACTER" : "SCAN THE MR. INDIA POSTER";
     }
 
     exitSrideviExperience.addEventListener("click", closeExperience);
 
+    // ANIL KAPOOR (ARUN): PROFILE CARD, THEN PARTS 1-4
+
     function openAnilProfile() {
-      console.log("ANIL MARKER CLICKED");
+      if (videoOpen || menuOpen || anilProfileOpen) return;
+      anilProfileOpen = true;
+      anilProfile.classList.add("active");
+      anilProfile.setAttribute("aria-hidden", "false");
+      message.style.display = "none";
     }
+
+    function closeAnilProfilePanel() {
+      anilProfileOpen = false;
+      anilProfile.classList.remove("active");
+      anilProfile.setAttribute("aria-hidden", "true");
+      message.style.display = "block";
+      message.textContent = targetVisible ? "CHOOSE A CHARACTER" : "SCAN THE MR. INDIA POSTER";
+    }
+
+    async function playAnilPart(index) {
+      anilPart = index;
+      anilContinue.classList.remove("visible");
+      video.pause();
+      video.src = anilVideos[index];
+      video.load();
+      video.currentTime = 0;
+
+      try {
+        await video.play();
+        console.log("ANIL PART " + (index + 1) + " PLAYING");
+      } catch (error) {
+        console.error("ANIL VIDEO ERROR (part " + (index + 1) + "):", error);
+        // Missing or broken file: skip to the next part, or finish.
+        if (index < anilVideos.length - 1) playAnilPart(index + 1);
+        else closeExperience();
+      }
+    }
+
+    async function selectAnil() {
+      if (videoOpen) return;
+      videoOpen = true;
+      currentExperience = "anil";
+      message.style.display = "none";
+      posterContent.removeAttribute("animation");
+
+      blackfaceContextMarker.classList.remove("visible");
+      blackfaceContextPanel.classList.remove("visible");
+      srideviPauseFact.classList.remove("visible");
+      anilContinue.classList.remove("visible");
+
+      screen.classList.add("active", "anil-mode");
+      screen.classList.remove("zooming");
+      requestAnimationFrame(() => screen.classList.add("zooming"));
+
+      await playAnilPart(0);
+    }
+
+    anilContinue.addEventListener("click", () => {
+      if (currentExperience !== "anil" || !videoOpen) return;
+      if (anilPart < anilVideos.length - 1) playAnilPart(anilPart + 1);
+      else closeExperience();
+    });
+
+    closeAnilProfile.addEventListener("click", closeAnilProfilePanel);
+    anilProfile.addEventListener("click", event => {
+      if (event.target === anilProfile) closeAnilProfilePanel();
+    });
+    playAnilExperience.addEventListener("click", () => {
+      closeAnilProfilePanel();
+      selectAnil();
+    });
 
     // POSTER CLICK DETECTION (raycast against the invisible hitboxes)
 
@@ -643,7 +830,7 @@
         canvas.style.touchAction = "manipulation";
 
         const onTap = event => {
-          if (menuOpen || videoOpen || switchingCamera || !targetVisible) return;
+          if (menuOpen || videoOpen || anilProfileOpen || switchingCamera || !targetVisible) return;
 
           // Ignore taps on buttons / links
           if (event.target && event.target.closest &&
