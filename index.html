@@ -44,17 +44,18 @@
 
     #message { position: fixed; top: 20px; left: 0; width: 100%; z-index: 10; pointer-events: none; opacity: 0; }
 
-    /* START TEXT: drawn from #message, as a small frosted pill */
+    /* START TEXT: drawn from #message: bold white text with a soft shadow */
     #msgView { position: fixed; z-index: 11; left: 0; right: 0; top: 18px; text-align: center; pointer-events: none; color: #fff; }
     #msgView.off { display: none; }
     #msgView .k { display: block; }
     #msgView .t em { font-style: italic; }
     /* C: small frosted pill */
     #msgView .k { display: none; }
-    #msgView .t { display: inline-block; padding: 9px 16px; border-radius: 22px; background: rgba(10,14,24,.55);
-      -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); font: 500 15px/1.2 -apple-system, "SF Pro Display", "Helvetica Neue", Roboto, Arial, sans-serif; }
+    #msgView .t { display: inline-block; padding: 0 20px; color: #fff;
+      font: 700 23px/1.2 -apple-system, "SF Pro Display", "Helvetica Neue", Roboto, Arial, sans-serif; letter-spacing: -.3px;
+      text-shadow: 0 2px 14px rgba(0,0,0,.8), 0 1px 3px rgba(0,0,0,.6); }
     #msgView .t em { font-style: normal; }
-    #msgView.big .t { font-size: 17px; font-weight: 600; padding: 11px 20px; }
+    #msgView.big .t { font-size: 30px; font-weight: 800; }
 
     #cameraSwitch {
       position: fixed;
@@ -750,10 +751,10 @@
     @keyframes cgShake { 20% { transform: translate(-7px, 3px); } 40% { transform: translate(6px, -4px); } 60% { transform: translate(-4px, 2px); } 80% { transform: translate(3px, 1px); } }
 
     /* DIRECTOR BUTTON (bottom-left, mirrors the camera switch) */
-    #directorBtn { position: fixed; bottom: 28px; left: 22px; z-index: 20; height: 55px; padding: 0 18px; display: none;
+    #directorBtn { position: fixed; bottom: 32px; left: 22px; z-index: 20; height: 44px; padding: 0 15px; display: none;
       align-items: center; gap: 8px; border-radius: 30px; border: 1px solid rgba(255,255,255,.75); background: rgba(10,16,30,.6); color: #fff;
-      font: 600 12px/1 -apple-system, "SF Pro Display", "Helvetica Neue", Roboto, Arial, sans-serif; letter-spacing: 1.5px; cursor: pointer; touch-action: manipulation; }
-    #directorBtn svg { width: 16px; height: 16px; fill: #3b82f6; }
+      font: 600 11px/1 -apple-system, "SF Pro Display", "Helvetica Neue", Roboto, Arial, sans-serif; letter-spacing: 1.3px; cursor: pointer; touch-action: manipulation; }
+    #directorBtn svg { width: 14px; height: 14px; fill: #3b82f6; }
 
     /* MEET THE DIRECTOR + BEHIND THE SCENES REEL: tech-UI collage on crumpled paper */
     .dc-page { position: fixed; inset: 0; z-index: 145; display: none; overflow: hidden; background: #e7ecf3 center / cover;
@@ -1311,7 +1312,6 @@
 
     scene.addEventListener("arReady", () => {
       cameraSwitch.style.display = "flex";
-      document.getElementById("directorBtn").style.display = "flex";
       cameraSwitch.disabled = false;
       switchingCamera = false;
 
@@ -3103,6 +3103,7 @@
     // POSTER DETECTED
 
     target.addEventListener("targetFound", () => {
+      document.getElementById("directorBtn").style.display = "flex";   // appears once the poster is found, then stays
       console.log("POSTER DETECTED");
       targetVisible = true;
 
