@@ -810,6 +810,14 @@
     .mb-slot { position: relative; height: 12px; margin: 26px 4% 0; background: #000; border-radius: 6px; box-shadow: inset 0 2px 4px rgba(255,255,255,.12); z-index: 3; }
     .mb-stripwrap { position: relative; overflow: hidden; margin: -6px 9% 0; padding: 0 0 16px; perspective: 1400px; }
     .mb-stripwrap.done { overflow: visible; }
+    /* little round Mogambo clip that pops up when the sticker lands */
+    #mbKhushVid { position: absolute; z-index: 7; right: -8%; top: 30%; width: 34%; aspect-ratio: 1; border-radius: 50%; overflow: hidden;
+      border: 5px solid #f4e9cf; box-shadow: 0 8px 22px rgba(0,0,0,.55); background: #0d1430; opacity: 0; transform: scale(0) rotate(-12deg); pointer-events: none; }
+    #mbKhushVid video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    #mbKhushVid.pop { animation: mbVidIn .5s cubic-bezier(.2,1.6,.4,1) forwards; }
+    #mbKhushVid.bye { animation: mbVidOut .4s ease-in forwards; }
+    @keyframes mbVidIn { to { opacity: 1; transform: scale(1) rotate(6deg); } }
+    @keyframes mbVidOut { from { opacity: 1; transform: scale(1) rotate(6deg); } to { opacity: 0; transform: scale(.2) rotate(20deg); } }
     .mb-print { transform: translateY(-102%); }
     .mb-print.go { animation: mbPrint 2.4s steps(24) forwards; }
     @keyframes mbPrint { to { transform: none; } }
@@ -1481,6 +1489,7 @@
     <section class="mb-screen" id="mbResult">
       <div class="mb-slot"></div>
       <div class="mb-stripwrap" id="mbWrap">
+        <div id="mbKhushVid"><video id="mbKhushClip" src="./mogambo-khush-hua.mp4" playsinline webkit-playsinline preload="auto"></video></div>
         <div class="mb-print" id="mbPrint">
           <div class="mb-flip" id="mbFlip" aria-label="Tap to flip the strip">
             <div class="mb-face mb-front">
@@ -3295,21 +3304,37 @@
       // print → pause → sticker slaps on with the audio
       mbTimers.forEach(clearTimeout); mbTimers = [];
       const wrap = document.getElementById("mbWrap"), print = document.getElementById("mbPrint");
-      wrap.classList.remove("done"); print.classList.remove("go"); mbKhush.classList.remove("slap");
+      wrap.classList.remove("done"); print.classList.remove("go"); mbKhush.classList.remove("slap"); mbStopKhush();
       mbFlip.classList.remove("flipped"); mbResult.classList.remove("ready");
       mbShow("mbResult");
       requestAnimationFrame(() => requestAnimationFrame(() => print.classList.add("go")));
       mbTimers.push(setTimeout(() => {
         wrap.classList.add("done");
         mbKhush.classList.add("slap");
-        try { mbAudio.currentTime = 0; mbAudio.play().catch(() => {}); } catch (e) {}
+        mbPlayKhush();
         if (navigator.vibrate) navigator.vibrate([20, 40, 20]);
       }, 3000));
       mbTimers.push(setTimeout(() => mbResult.classList.add("ready"), 3700));
     }
 
+    // the clip: Mogambo says it in a little round bubble; the mp3 is only a backup if the clip can't play
+    const mbKhushVid = document.getElementById("mbKhushVid"), mbKhushClip = document.getElementById("mbKhushClip");
+    let mbClipOk = true;
+    mbKhushClip.addEventListener("error", () => { mbClipOk = false; });
+    mbKhushClip.addEventListener("ended", () => { mbKhushVid.classList.remove("pop"); mbKhushVid.classList.add("bye"); });
+    function mbPlayKhush() {
+      if (mbClipOk) {
+        mbKhushVid.classList.remove("bye"); mbKhushVid.classList.add("pop");
+        mbKhushClip.currentTime = 0; mbKhushClip.muted = false;
+        mbKhushClip.play().catch(() => { mbKhushClip.muted = true; mbKhushClip.play().catch(() => {}); try { mbAudio.currentTime = 0; mbAudio.play().catch(() => {}); } catch (e) {} });
+      } else { try { mbAudio.currentTime = 0; mbAudio.play().catch(() => {}); } catch (e) {} }
+    }
+    function mbStopKhush() { mbKhushClip.pause(); mbKhushVid.classList.remove("pop", "bye"); }
+
     document.getElementById("mbPrintBtn").addEventListener("click", () => {
-      // unlock the audio inside this tap so the phone lets it play when the sticker lands
+      // unlock the sound inside this tap so the phone lets it play when the sticker lands
+      mbKhushClip.muted = true;
+      mbKhushClip.play().then(() => { mbKhushClip.pause(); mbKhushClip.currentTime = 0; mbKhushClip.muted = false; }).catch(() => { mbKhushClip.muted = false; });
       mbAudio.muted = true;
       mbAudio.play().then(() => { mbAudio.pause(); mbAudio.currentTime = 0; mbAudio.muted = false; }).catch(() => { mbAudio.muted = false; });
       mbFinish();
@@ -3354,12 +3379,12 @@
       await mbBeginShots();
       document.getElementById("mbStart").disabled = false;
     });
-    document.getElementById("mbRetake").addEventListener("click", () => { mbTimers.forEach(clearTimeout); mbAudio.pause(); mbBeginShots(); });
+    document.getElementById("mbRetake").addEventListener("click", () => { mbTimers.forEach(clearTimeout); mbAudio.pause(); mbStopKhush(); mbBeginShots(); });
 
     async function closeMogamboBooth() {
       if (!boothOpen) return;
       mbTimers.forEach(clearTimeout); mbTimers = [];
-      mbAudio.pause();
+      mbAudio.pause(); mbStopKhush();
       mbStopCamera();
       mbBusy = false;
       mogamboBooth.classList.remove("active");
