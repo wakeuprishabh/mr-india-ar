@@ -303,184 +303,114 @@
       from { box-shadow: 0 0 10px rgba(255,212,71,0.4); transform: translate(-50%, -50%) scale(1); }
       to   { box-shadow: 0 0 30px rgba(255,212,71,0.9); transform: translate(-50%, -50%) scale(1.12); }
     }
-  
-
-    @keyframes magPageIn{from{opacity:.45;transform:translateX(22px) rotateY(-4deg)}to{opacity:1;transform:translateX(0) rotateY(0)}}
-    /* Y2K SRIDEVI EDITORIAL MAGAZINE */
-    #srideviMagazine{position:fixed;inset:0;z-index:98;display:none;background:#050505;color:#fff;overflow:hidden;font-family:'Archivo Narrow',Arial,sans-serif}
-    #srideviMagazine.active{display:flex;align-items:center;justify-content:center}
-    .mag-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,#321024 0%,#10070e 48%,#030303 100%)}
-    .mag-top{position:absolute;top:14px;left:20px;right:20px;display:flex;justify-content:space-between;align-items:center;z-index:5;font-size:11px;letter-spacing:2px;color:#ff8bc9}
-    #closeMagazine{border:1px solid #ff70bd;background:#080808;color:#ff9bd1;padding:8px 13px;letter-spacing:1px;cursor:pointer}
-    .mag-book{position:relative;width:min(1000px,94vw);height:min(690px,82vh);perspective:2200px;z-index:2}
-    .mag-sheet{position:absolute;inset:0;transform-origin:left center;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.2,.72,.15,1);background:#0a080b;box-shadow:0 25px 80px #000b;border:1px solid #ff70bd;overflow:hidden}
-    .mag-sheet.flipped{transform:rotateY(-180deg)}
-    .mag-sheet:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#0008,transparent 8%,transparent 92%,#0007)}
-    .mag-page{position:absolute;inset:0;display:none;overflow:hidden;background:#0a080b}
-    .mag-page.active{display:block}
-    .mag-page.flip-out{display:block!important;z-index:4;transform-origin:left center;backface-visibility:hidden;animation:magTurnForward .72s cubic-bezier(.55,.05,.3,1) forwards}
-    @keyframes magTurnForward{0%{transform:rotateY(0);filter:brightness(1)}45%{filter:brightness(.55)}100%{transform:rotateY(-180deg);filter:brightness(.3)}}
-    @keyframes magTurnBack{0%{transform:rotateY(-180deg);filter:brightness(.3)}55%{filter:brightness(.6)}100%{transform:rotateY(0);filter:brightness(1)}}
-    .mag-page:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.16;background-image:radial-gradient(#ff8bc9 0.7px,transparent .7px);background-size:5px 5px;mix-blend-mode:screen}
-    .mag-page .eyebrow{position:absolute;top:22px;left:25px;font-size:11px;letter-spacing:3px;color:#ff83c5;text-transform:uppercase;z-index:2}
-    .mag-page .page-no{position:absolute;right:25px;bottom:18px;font-size:11px;letter-spacing:2px;color:#ff83c5;z-index:2}
-    .mag-page h2{font-family:Impact,'Arial Black',sans-serif;text-transform:uppercase;line-height:.84;letter-spacing:-2px;margin:0;color:#fff;font-size:clamp(48px,8vw,104px);text-shadow:4px 4px 0 #f04aa5;position:relative;z-index:2}
-    .mag-page p{font-size:clamp(12px,1.5vw,16px);line-height:1.35;max-width:260px;color:#f5dce9;position:relative;z-index:2}
-    .mag-page img{display:block;object-fit:contain;object-position:center;background:#160b12;filter:none;cursor:zoom-in;transition:filter .25s,transform .25s}
-    .mag-page img:hover{filter:none;transform:scale(1.025)}
-    .mag-page .mag-photo{position:absolute;border:2px solid #ff83c5;box-shadow:7px 7px 0 #e83c98;overflow:hidden}
-    .mag-page .mag-photo img{width:100%;height:100%}
-    .mag-page .mag-caption{position:absolute;background:#ff83c5;color:#090509;padding:5px 8px;font-size:11px;font-weight:bold;letter-spacing:1px;z-index:3}
-    .mag-page .mag-action{border:0;background:#ff83c5;color:#090509;padding:10px 14px;font-weight:bold;letter-spacing:1px;cursor:pointer;position:relative;z-index:4;text-transform:uppercase}
-    .mag-page .mag-action:hover{background:#fff;transform:translateY(-2px)}
-    .mag-cover{background:linear-gradient(135deg,#080608 0 50%,#250b1b 50%)}
-    .mag-cover h2{position:absolute;left:6%;top:20%;font-size:clamp(66px,12vw,150px);max-width:70%;z-index:2}
-    .mag-cover .cover-photo{position:absolute;right:5%;top:10%;width:43%;height:82%;border:3px solid #ff83c5;transform:rotate(3deg);box-shadow:12px 12px 0 #f04aa5}
-    .mag-cover .cover-photo img{width:100%;height:100%;object-position:top}
-    .cover-stamp{position:absolute;left:7%;bottom:13%;font-size:clamp(14px,2vw,22px);font-weight:bold;color:#ff83c5;letter-spacing:2px;z-index:3}
-    .spread-one .big-photo{left:5%;top:14%;width:47%;height:72%;transform:rotate(-3deg)}
-    .spread-one h2{position:absolute;right:5%;top:20%;width:43%;font-size:clamp(48px,8vw,94px)}
-    .spread-one p{position:absolute;right:7%;top:58%}
-    .spread-one .small-photo{right:7%;bottom:8%;width:22%;height:25%;transform:rotate(5deg)}
-    .spread-two h2{left:5%;top:16%;width:48%;font-size:clamp(55px,9vw,110px)}
-    .spread-two .big-photo{right:6%;top:12%;width:42%;height:70%;transform:rotate(2deg)}
-    .spread-two .small-photo{left:30%;bottom:7%;width:22%;height:25%;transform:rotate(-5deg)}
-    .spread-three .big-photo{left:6%;top:12%;width:40%;height:76%;transform:rotate(-2deg)}
-    .spread-three h2{position:absolute;right:5%;top:16%;width:48%;font-size:clamp(55px,9vw,112px)}
-    .film-buttons{position:absolute;right:6%;bottom:13%;display:flex;gap:8px;flex-wrap:wrap;max-width:48%;z-index:4}
-    .film-buttons button{background:#ff83c5;border:0;padding:10px 12px;font-weight:bold;cursor:pointer}
-    .spread-four h2{position:absolute;left:5%;top:15%;width:42%;font-size:clamp(52px,8vw,100px)}
-    .spread-four .big-photo{right:6%;top:12%;width:44%;height:72%;transform:rotate(3deg)}
-    .spread-four .small-photo{left:7%;bottom:8%;width:23%;height:25%;transform:rotate(-5deg)}
-    .spread-five .big-photo{left:7%;top:12%;width:42%;height:73%;transform:rotate(-2deg)}
-    .spread-five h2{position:absolute;right:5%;top:23%;width:43%;font-size:clamp(48px,8vw,96px)}
-    .spread-five p{position:absolute;right:7%;top:60%}
-    .spread-five .mag-action{position:absolute;right:7%;bottom:12%}
-
-    .mag-page .story-copy{font-family:Arial,sans-serif;font-size:clamp(13px,1.35vw,16px);line-height:1.48;letter-spacing:.1px;color:#fff;max-width:330px;text-shadow:0 1px 5px #000;z-index:3}
-    .spread-one .story-copy{right:7%;top:47%;width:36%;max-width:330px}
-    .spread-two .rise-copy{position:absolute;left:5%;top:49%;width:40%;max-width:350px}
-    .spread-three .icon-copy{position:absolute;right:6%;top:55%;width:40%;max-width:350px}
-    .spread-four .comeback-copy{position:absolute;left:5%;top:58%;width:38%;max-width:340px}
-    .spread-five .legacy-copy{right:7%;top:57%;width:37%;max-width:340px}
-    @media(max-width:650px){.mag-page .story-copy{font-size:11px;line-height:1.35}.spread-one .story-copy{top:54%;right:5%;width:43%}.spread-two .rise-copy{top:49%;left:5%;width:43%}.spread-three .icon-copy{top:49%;right:4%;width:44%}.spread-four .comeback-copy{top:56%;left:5%;width:43%}.spread-five .legacy-copy{top:55%;right:5%;width:43%}}
-    .mag-controls{position:absolute;left:50%;bottom:2.5%;transform:translateX(-50%);display:flex;align-items:center;gap:14px;z-index:6}
-    .mag-controls button{border:1px solid #ff83c5;background:#090609;color:#ff9bd1;padding:11px 16px;cursor:pointer;letter-spacing:1px}
-    .mag-controls button:disabled{opacity:.25;cursor:default}
-    #magPageCount{color:#fff;font-size:12px;letter-spacing:2px;min-width:55px;text-align:center}
-    .mag-hint{position:absolute;bottom:3%;right:3%;color:#ff9bd1;font-size:10px;letter-spacing:1px;z-index:5}
-    #magMediaModal{position:fixed;inset:0;z-index:150;background:#000e;display:none;align-items:center;justify-content:center;padding:22px}
-    #magMediaModal.active{display:flex}
-    .mag-modal-inner{position:relative;width:min(850px,95vw);background:#090609;border:2px solid #ff83c5;padding:12px;box-shadow:0 0 50px #f04aa555}
-    .mag-modal-inner img,.mag-modal-inner video{display:block;width:100%;max-height:75vh;object-fit:contain;background:#000}
-    #closeMagModal{position:absolute;right:8px;top:8px;z-index:3;background:#ff83c5;color:#000;border:0;padding:9px 12px;font-weight:bold;cursor:pointer}
-    #magModalCaption{color:#ff9bd1;letter-spacing:1px;font-size:12px;padding:9px 2px 0}
-    .mag-inline-video{position:absolute;z-index:5;right:5%;bottom:7%;width:42%;height:27%;background:#000;border:3px solid #ff83c5;box-shadow:8px 8px 0 #e83c98;overflow:hidden}
-    .mag-inline-video video{width:100%;height:100%;display:block;object-fit:cover;background:#000}
-    .mag-inline-video .inline-play{position:absolute;inset:0;margin:auto;width:76px;height:76px;border:3px solid #fff;border-radius:50%;background:#ff35a6;color:#080008;font-size:30px;font-weight:900;cursor:pointer;box-shadow:0 0 0 8px #ff35a655;display:grid;place-items:center}
-    .mag-inline-video.playing .inline-play{width:48px;height:48px;font-size:19px;opacity:.88}
-    .mag-inline-video .inline-label{position:absolute;left:10px;top:8px;background:#ff83c5;color:#080008;padding:5px 8px;font-size:11px;font-weight:900;letter-spacing:1px;pointer-events:none}
-    .mag-inline-video .inline-progress{position:absolute;left:0;right:0;bottom:0;height:5px;background:#ffffff55}
-    .mag-inline-video .inline-progress span{display:block;width:0;height:100%;background:#ff35a6}
-    .spread-three .mag-inline-video{right:5%;bottom:20%;width:47%;height:29%}
-    .film-buttons{right:5%;bottom:7%;max-width:50%;}
-    .film-buttons button{font-size:12px;padding:12px 14px}
-    .quiz-launch{position:absolute;left:6%;bottom:8%;z-index:6;background:#ff35a6;color:#080008;border:0;padding:16px 22px;font-family:Impact,'Arial Black',sans-serif;font-size:clamp(20px,3vw,32px);letter-spacing:1px;box-shadow:6px 6px 0 #fff;cursor:pointer;transform:rotate(-3deg)}
-    .quiz-launch:hover{transform:rotate(0) scale(1.06)}
-    #magQuiz{position:absolute;inset:0;z-index:8;background:#050505f5;display:none;align-items:center;justify-content:center;padding:25px}
-    .mag-quiz-card{width:min(760px,94%);min-height:68%;display:flex;flex-direction:column;justify-content:center;text-align:left;border:5px solid #ff35a6;padding:clamp(24px,5vw,60px);background:radial-gradient(circle at 85% 15%,#541039,#10070e 55%);box-shadow:14px 14px 0 #fff}
-    .mag-quiz-card h3{font-size:clamp(46px,8vw,94px);line-height:.85;margin:0 0 22px;color:#ff83c5;text-shadow:5px 5px #fff}
-    .mag-quiz-card p{font-size:clamp(22px,3vw,34px);max-width:none;margin:0 0 22px;color:#fff}
-    .mag-quiz-card button{display:inline-block;width:100%;margin:7px 0;padding:clamp(14px,2vw,20px);font-size:clamp(17px,2.4vw,25px);text-align:left;background:#ff83c5;color:#090509;border:0;font-weight:900;cursor:pointer}
-    .mag-quiz-card button:hover{background:#fff;transform:translateX(8px)}
-    #magQuizResult{min-height:32px;color:#fff;font-size:20px;font-weight:bold;padding:8px 0}
-    @media(max-width:650px){.mag-inline-video{right:4%;bottom:5%;width:49%;height:24%}.mag-inline-video .inline-play{width:55px;height:55px}.spread-three .mag-inline-video{bottom:23%;width:50%;height:23%}.quiz-launch{left:5%;bottom:5%;font-size:21px;padding:12px 15px}.film-buttons{bottom:5%;right:4%;max-width:48%}}
-    #magQuiz{position:absolute;inset:0;z-index:8;background:#080608f5;display:none;align-items:center;justify-content:center;padding:clamp(10px,2vw,24px)}
-    #magQuiz.active{display:flex}
-    .mag-quiz-card{width:min(980px,98%);min-height:min(610px,88%);display:grid;grid-template-columns:44% 56%;overflow:hidden;border:4px solid #ff35a6;background:#10070e;box-shadow:12px 12px 0 #fff;text-align:left}
-    .quiz-visual{position:relative;min-height:390px;background:#25101e;overflow:hidden}
-    .quiz-visual img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;object-position:center;filter:none}
-    .quiz-visual:after{content:'SRI DEVI ARCHIVE';position:absolute;left:14px;bottom:14px;background:#ff35a6;color:#080008;padding:8px 11px;font:900 13px Impact,'Arial Black',sans-serif;letter-spacing:2px;transform:rotate(-4deg)}
-    .quiz-content{padding:clamp(18px,3vw,38px);display:flex;flex-direction:column;justify-content:center;min-width:0}
-    .quiz-progress{color:#ff83c5;font:900 13px Arial,sans-serif;letter-spacing:2px;margin-bottom:12px}
-    .mag-quiz-card h3{font-family:Impact,'Arial Black',sans-serif;font-size:clamp(36px,5vw,64px);line-height:.9;margin:0 0 18px;color:#ff83c5;text-shadow:3px 3px #fff}
-    .mag-quiz-card p{font:900 clamp(20px,2.4vw,30px)/1.15 Arial,sans-serif;margin:0 0 18px;color:#fff}
-    .mag-quiz-card button{display:block;width:100%;margin:6px 0;padding:13px 15px;background:#ff83c5;color:#090509;border:0;font-weight:900;font-size:clamp(14px,1.5vw,18px);text-align:left;cursor:pointer;transition:.15s}
-    .mag-quiz-card button:hover{background:#fff;transform:translateX(5px)}
-    .mag-quiz-card button:disabled{opacity:.65;cursor:default;transform:none}
-    #magQuizResult{min-height:28px;color:#fff;font-size:16px;font-weight:900;padding:8px 0}
-    #quizNext{display:none;background:#fff!important;color:#090509!important;text-align:center!important}
-    #closeMagQuiz{margin-top:10px!important;background:transparent!important;border:1px solid #ff83c5!important;color:#ff83c5!important;text-align:center!important}
-    @media(max-width:650px){.mag-quiz-card{grid-template-columns:1fr;grid-template-rows:36% 64%;min-height:0;height:95%;width:100%}.quiz-visual{min-height:0}.quiz-visual:after{font-size:10px}.quiz-content{padding:13px 16px;overflow:auto}.mag-quiz-card h3{font-size:34px;margin-bottom:8px}.mag-quiz-card p{font-size:18px;margin-bottom:8px}.mag-quiz-card button{padding:9px 12px;margin:4px 0;font-size:13px}#magQuizResult{font-size:13px;min-height:20px;padding:3px 0}}
-    @media(max-width:650px){.mag-book{height:76vh;width:94vw}.mag-page .eyebrow{top:14px;left:14px;font-size:9px}.mag-page .page-no{right:14px;bottom:12px}.mag-cover h2{left:5%;top:22%;font-size:clamp(58px,16vw,100px)}.mag-cover .cover-photo{right:4%;top:15%;width:48%;height:70%}.cover-stamp{left:6%;bottom:14%;font-size:12px}.spread-one .big-photo,.spread-two .big-photo,.spread-three .big-photo,.spread-four .big-photo,.spread-five .big-photo{top:17%;height:55%;width:48%}.spread-one h2,.spread-two h2,.spread-three h2,.spread-four h2,.spread-five h2{font-size:clamp(38px,10vw,64px);top:22%}.spread-one p,.spread-five p{top:58%;right:5%;max-width:43%;font-size:11px}.spread-one .small-photo,.spread-two .small-photo,.spread-four .small-photo{bottom:8%;width:25%;height:20%}.film-buttons{bottom:9%;right:4%;max-width:48%;gap:5px}.film-buttons button{padding:8px;font-size:10px}.mag-controls{bottom:1%;gap:7px}.mag-controls button{padding:9px 10px;font-size:10px}.mag-hint{display:none}}
 
 
-    /* SCRAPBOOK / PAPER-CUTOUT REDESIGN */
-    #srideviMagazine{background:#eee5d9;color:#171216}
-    .mag-bg{background-color:#eee5d9;background-image:radial-gradient(#bbaea2 0.65px,transparent .65px),linear-gradient(90deg,#f4eee6,#f0e5df 58%,#e9c6d6);background-size:7px 7px,100% 100%}
-    .mag-top{color:#171216;text-shadow:none;font-weight:900}
-    #closeMagazine{background:#171216;color:#ff8bc9;border:2px solid #171216;font-weight:900}
-    .mag-book{filter:drop-shadow(0 18px 30px #24121b55)}
-    .mag-sheet{background:#f2e9df;border:0;box-shadow:0 18px 45px #24121b55}
-    .mag-page{background:#f2e9df;color:#171216}
-    .mag-page:before{opacity:.25;background-image:radial-gradient(#8e7e72 .55px,transparent .55px);background-size:6px 6px;mix-blend-mode:multiply}
-    .mag-page .eyebrow{color:#171216;background:#ff8bc9;padding:7px 12px;left:22px;top:18px;font-weight:900;letter-spacing:2px;transform:rotate(-2deg)}
-    .mag-page .page-no{color:#171216;background:#ff8bc9;padding:5px 9px;font-weight:900}
-    .mag-page h2{color:#171216;text-shadow:3px 3px 0 #ff8bc9;letter-spacing:-2px}
-    .mag-page p,.mag-page .story-copy{color:#211820;text-shadow:none;font-family:Georgia,serif;font-weight:600;line-height:1.55;background:#f7f0e8e8;padding:12px 14px;box-shadow:4px 5px 0 #d8c7b9}
-    .mag-page .mag-photo{border:0!important;background:transparent!important;box-shadow:none!important;overflow:visible!important}
-    .mag-page .mag-photo img{width:100%;height:100%;object-fit:contain;object-position:center bottom;background:transparent;filter:drop-shadow(0 0 0 #fff) drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(8px 10px 5px #24121b55);}
-    .mag-page .mag-caption{background:#fff5e9;color:#171216;padding:9px 12px;box-shadow:3px 4px 0 #d8c7b9;transform:rotate(-3deg);font-size:12px}
-    .mag-cover{background:linear-gradient(110deg,#f3e9de 0 48%,#e9a9c6 48% 100%)}
-    .mag-cover h2{left:5%;top:24%;max-width:47%;font-size:clamp(48px,9vw,112px);z-index:4}
-    .mag-cover .cover-photo{right:16%;top:9%;width:48%;height:85%;border:0;box-shadow:none;background:transparent;transform:rotate(2deg)}
-    .mag-cover .cover-photo img{object-fit:contain;object-position:center bottom;filter:drop-shadow(0 0 0 white) drop-shadow(3px 0 0 white) drop-shadow(-3px 0 0 white) drop-shadow(0 3px 0 white) drop-shadow(0 -3px 0 white) drop-shadow(10px 12px 5px #24121b55)}
-    .cover-stamp{color:#171216;background:#fff5e9;padding:9px 12px;box-shadow:4px 5px 0 #d8c7b9;transform:rotate(-2deg)}
-    /* Every spread has its own paper colour and composition, with the portrait as the centrepiece. */
-    .spread-one{background:linear-gradient(125deg,#f4eee6 0 57%,#e9a9c6 57%)}
-    .spread-two{background:linear-gradient(35deg,#f1e6d9 0 60%,#f7c6dc 60%)}
-    .spread-three{background:linear-gradient(145deg,#f5eee5 0 52%,#e6a0bf 52%)}
-    .spread-four{background:linear-gradient(25deg,#f4e9df 0 58%,#eab5cb 58%)}
-    .spread-five{background:linear-gradient(160deg,#f5eee6 0 54%,#e6a3c0 54%)}
-    .spread-one .big-photo,.spread-two .big-photo,.spread-three .big-photo,.spread-four .big-photo,.spread-five .big-photo{left:30%!important;right:auto!important;top:12%!important;width:42%!important;height:78%!important;transform:rotate(-2deg)!important;z-index:2}
-    .spread-one .small-photo,.spread-two .small-photo,.spread-four .small-photo{left:5%!important;right:auto!important;bottom:8%!important;width:23%!important;height:30%!important;z-index:3;transform:rotate(-5deg)!important}
-    .spread-one h2{left:5%;right:auto;top:19%;width:35%;font-size:clamp(38px,6vw,76px)}
-    .spread-one .story-copy{right:4%;top:35%;width:25%;max-width:240px;font-size:clamp(11px,1.2vw,15px)}
-    .spread-two h2{left:5%;top:20%;width:30%;font-size:clamp(36px,6vw,75px)}
-    .spread-two .rise-copy{left:5%;top:49%;width:28%;max-width:250px;font-size:clamp(11px,1.2vw,15px)}
-    .spread-three h2{right:4%;top:16%;width:28%;font-size:clamp(35px,5.5vw,70px)}
-    .spread-three .icon-copy{right:4%;top:47%;width:27%;max-width:250px;font-size:clamp(11px,1.2vw,15px)}
-    .spread-four h2{left:4%;top:14%;width:27%;font-size:clamp(34px,5.3vw,68px)}
-    .spread-four .comeback-copy{left:4%;top:48%;width:27%;max-width:250px;font-size:clamp(11px,1.2vw,15px)}
-    .spread-five h2{right:4%;top:22%;width:29%;font-size:clamp(38px,6vw,75px)}
-    .spread-five .legacy-copy{right:4%;top:52%;width:27%;max-width:250px;font-size:clamp(11px,1.2vw,15px)}
-    .spread-five .mag-action{right:5%;bottom:12%;background:#171216;color:#ff8bc9}
-    .mag-inline-video{border:0;outline:3px solid #fff;box-shadow:7px 8px 0 #171216;cursor:zoom-in}
-    .mag-inline-video video{cursor:zoom-in}
-    .mag-controls button{background:#171216;color:#ff8bc9;border:0;font-weight:900;box-shadow:3px 4px 0 #ff8bc9}
-    #magPageCount{color:#171216;font-weight:900;background:#fff5e9;padding:8px}
-    .mag-hint{color:#171216;background:#fff5e9;padding:6px 9px}
-    #magMediaModal{z-index:180;background:#090509ed;padding:3vw}
-    .mag-modal-inner{width:min(1200px,96vw);padding:12px;background:#f2e9df;border:3px solid #ff83c5;box-shadow:0 0 0 8px #fff5e9}
-    .mag-modal-inner video{width:100%;height:min(82vh,850px);max-height:82vh;object-fit:contain;background:#080608}
-    #closeMagModal{top:-16px;right:-16px;border:3px solid #fff;border-radius:50%;width:44px;height:44px;font-size:19px}
-    @media(max-width:650px){
-      .mag-book{width:94vw;height:76vh}
-      .mag-page .eyebrow{font-size:9px;top:12px;left:10px;padding:5px 7px}
-      .spread-one .big-photo,.spread-two .big-photo,.spread-three .big-photo,.spread-four .big-photo,.spread-five .big-photo{left:24%!important;top:24%!important;width:53%!important;height:54%!important}
-      .spread-one h2,.spread-two h2,.spread-three h2,.spread-four h2,.spread-five h2{top:14%;font-size:clamp(27px,7vw,44px);width:35%}
-      .spread-one .story-copy,.spread-two .rise-copy,.spread-three .icon-copy,.spread-four .comeback-copy,.spread-five .legacy-copy{top:auto;bottom:9%;left:5%;right:auto;width:90%;max-width:none;font-size:11px;line-height:1.35;padding:8px 10px}
-      .spread-one .small-photo,.spread-two .small-photo,.spread-four .small-photo{left:auto!important;right:4%!important;bottom:34%!important;width:23%!important;height:23%!important}
-      .mag-inline-video{width:39%;height:18%;right:4%;bottom:5%;}
-      .spread-three .mag-inline-video{right:4%;bottom:5%;width:39%;height:18%}
-      .film-buttons{right:4%;bottom:25%;max-width:42%;gap:4px}
-      .film-buttons button{font-size:9px;padding:6px}
-      .quiz-launch{left:4%;bottom:5%;font-size:15px;padding:10px}
-      .mag-controls{bottom:1%;gap:7px}
-      .mag-controls button{padding:8px 10px;font-size:10px}
-      .mag-cover .cover-photo{right:4%;top:17%;width:60%;height:68%}
-      .mag-cover h2{left:4%;top:20%;font-size:clamp(38px,10vw,70px);max-width:50%}
-      .cover-stamp{left:5%;bottom:9%;font-size:11px}
+    /* SRIDEVI HER STORY - Y2K DIGITAL SCRAPBOOK */
+    #srideviStory {
+      position: fixed; inset: 0; z-index: 150; display: none; overflow-y: auto;
+      padding: 22px; color: #3b2034;
+      background: radial-gradient(circle at 15% 10%, #fff7fc 0, transparent 30%),
+                  radial-gradient(circle at 90% 85%, #f4a9d0 0, transparent 32%),
+                  linear-gradient(135deg, #f8d9eb, #f4b9d9 48%, #fff0f8);
+      font-family: 'Archivo Narrow', Arial, sans-serif;
+    }
+    #srideviStory.active { display: block; }
+    .story-shell { width: min(980px, 100%); margin: 0 auto; }
+    .story-topbar { display:flex; justify-content:space-between; align-items:center; gap:12px; color:#74415f; font-size:11px; letter-spacing:2px; font-weight:600; }
+    .story-close, .story-small-button {
+      border:1px solid #a85b88; border-radius:24px; padding:9px 14px; color:#713d5e;
+      background:rgba(255,255,255,.72); cursor:pointer; font:600 12px 'Archivo Narrow',Arial,sans-serif;
+      letter-spacing:1px;
+    }
+    .story-hero { position:relative; margin:18px 0 20px; padding:clamp(18px,4vw,34px); overflow:hidden;
+      border:1px solid rgba(255,255,255,.9); border-radius:22px; text-align:center;
+      background:linear-gradient(145deg,rgba(255,255,255,.82),rgba(255,232,246,.65));
+      box-shadow:0 14px 40px rgba(139,62,111,.16); }
+    .story-sticker { color:#a34e80; letter-spacing:4px; font-size:11px; font-weight:600; }
+    .story-hero h1 { margin:8px 0 5px; color:#49243d; font:400 clamp(42px,9vw,76px) 'Baskervville',Georgia,serif; letter-spacing:-2px; }
+    .story-hero p { margin:0; color:#80516e; font-size:14px; letter-spacing:1px; }
+    .story-hero-image { width:100%; max-height:260px; object-fit:cover; margin-top:18px; border-radius:14px; border:5px solid white; box-shadow:0 8px 22px #9c5c8033; }
+    .story-chapters { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:9px; margin:0 0 16px; }
+    .story-chapter-button { min-height:82px; padding:12px 7px; border:1px solid #d99abc; border-radius:14px;
+      background:rgba(255,255,255,.72); color:#754361; cursor:pointer; font:600 12px 'Archivo Narrow',Arial,sans-serif;
+      box-shadow:0 5px 12px #a34e8015; transition:transform .15s,background .15s; }
+    .story-chapter-button span { display:block; margin-bottom:5px; color:#bd6b9a; font-size:20px; }
+    .story-chapter-button.active { color:#fff; background:linear-gradient(135deg,#b85f94,#824c86); border-color:#fff; transform:translateY(-3px); }
+    .story-chapter-button.active span { color:#fff; }
+    .story-content { padding:clamp(17px,4vw,28px); border:1px solid #fff; border-radius:20px; background:rgba(255,255,255,.78); box-shadow:0 12px 30px #914c751c; }
+    .story-content-kicker { color:#b35e91; font-size:11px; font-weight:600; letter-spacing:3px; }
+    .story-content h2 { margin:7px 0 5px; color:#48243c; font:400 clamp(29px,6vw,43px) 'Baskervville',Georgia,serif; }
+    .story-content > p { margin:0 0 18px; color:#80516e; font-size:15px; }
+    .story-gallery { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+    .story-photo { position:relative; min-width:0; padding:7px 7px 24px; border:0; border-radius:5px; background:#fff;
+      box-shadow:0 5px 15px #65334c22; cursor:pointer; transform:rotate(-1deg); }
+    .story-photo:nth-child(2) { transform:rotate(1.5deg); }
+    .story-photo:nth-child(3) { transform:rotate(-.5deg); }
+    .story-photo img { display:block; width:100%; aspect-ratio:4/5; object-fit:cover; background:#f2d7e7; }
+    .story-photo span { position:absolute; left:5px; right:5px; bottom:6px; color:#754361; font-size:11px; text-align:center; }
+    .story-video-row { display:flex; flex-wrap:wrap; gap:9px; margin-top:18px; }
+    .story-video-button, .story-next-button { padding:12px 17px; border:0; border-radius:25px; color:#fff; background:linear-gradient(135deg,#b85f94,#824c86); cursor:pointer; font:600 12px 'Archivo Narrow',Arial,sans-serif; letter-spacing:1px; }
+    .story-video-button { background:#fff; color:#874b70; border:1px solid #d99abc; }
+    .story-bottom { display:flex; justify-content:space-between; align-items:center; gap:10px; margin:16px 0 8px; }
+    .story-progress { color:#87516f; font-size:11px; letter-spacing:1px; }
+    #storyMediaModal { position:fixed; inset:0; z-index:170; display:none; align-items:center; justify-content:center; padding:20px; background:rgba(35,13,29,.9); }
+    #storyMediaModal.active { display:flex; }
+    .story-media-card { position:relative; width:min(850px,100%); padding:14px; border-radius:16px; background:#fff0f8; }
+    #storyMediaImage, #storyMediaVideo { display:none; width:100%; max-height:78vh; object-fit:contain; background:#120b10; border-radius:9px; }
+    #storyMediaImage.visible, #storyMediaVideo.visible { display:block; }
+    #closeStoryMedia { display:block; margin:0 0 10px auto; }
+    #storyQuiz { display:none; margin-top:16px; padding:20px; border:1px dashed #c879a6; border-radius:16px; background:#fff7fc; }
+    #storyQuiz.active { display:block; }
+    #storyQuiz h3 { margin:0 0 12px; color:#572b47; font:400 25px 'Baskervville',Georgia,serif; }
+    .story-quiz-option { display:block; width:100%; margin:8px 0; padding:11px; border:1px solid #dfa9c7; border-radius:10px; color:#70415e; background:#fff; text-align:left; cursor:pointer; }
+    #storyQuizResult { min-height:20px; margin-top:10px; color:#9a4d7c; font-weight:600; }
+    @media(max-width:600px) {
+      #srideviStory { padding:14px; }
+      .story-chapters { grid-template-columns:repeat(3,minmax(0,1fr)); }
+      .story-gallery { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .story-gallery .story-photo:last-child { display:none; }
+      .story-hero-image { max-height:190px; }
+    }
+
+
+    /* HER STORY VISUAL FIXES: larger cut-out photos, clean type, immersive video */
+    #srideviStory { padding: clamp(12px,2.5vw,30px); overflow-x:hidden; }
+    .story-shell { width:min(1180px,100%); }
+    .story-hero { border:0; border-radius:0; box-shadow:none; background:transparent; padding:clamp(12px,3vw,28px) 0; overflow:visible; }
+    .story-hero-image { display:block; width:min(620px,90%); max-height:460px; height:auto; object-fit:contain; margin:18px auto 0; border:0; border-radius:0; box-shadow:none; filter:drop-shadow(0 18px 18px rgba(90,35,75,.22)); }
+    .story-content { padding:clamp(16px,3vw,34px); border:0; border-radius:0; background:rgba(255,255,255,.44); box-shadow:none; overflow:visible; }
+    .story-content-kicker { line-height:1.5; }
+    .story-content h2 { line-height:1.12; overflow-wrap:anywhere; }
+    .story-content > p { line-height:1.55; max-width:70ch; overflow-wrap:anywhere; }
+    .story-gallery { grid-template-columns:repeat(3,minmax(0,1fr)); align-items:start; gap:clamp(14px,3vw,34px); padding:10px 4px 18px; }
+    .story-photo { display:flex; flex-direction:column; align-items:center; padding:0 0 10px; background:transparent; box-shadow:none; border:0; border-radius:0; overflow:visible; filter:drop-shadow(0 12px 12px rgba(80,30,60,.18)); }
+    .story-photo:nth-child(2) { transform:rotate(1.2deg) translateY(16px); }
+    .story-photo:nth-child(3) { transform:rotate(-1.1deg) translateY(4px); }
+    .story-photo img { width:100%; height:clamp(250px,34vw,440px); aspect-ratio:auto; object-fit:contain; background:transparent; clip-path:polygon(1% 2%,98% 0,100% 97%,3% 100%); }
+    .story-photo span { position:static; display:block; width:100%; padding:9px 4px 0; color:#63354f; font-size:13px; line-height:1.35; text-align:center; }
+    .story-video-row { margin:24px 0 8px; }
+    .story-video-button { font-size:14px; padding:14px 20px; }
+    .story-bottom { flex-wrap:wrap; padding-top:14px; }
+    #storyQuiz { position:relative; padding:clamp(18px,3vw,30px); border:0; border-radius:0; background:linear-gradient(135deg,#ffe8f4,#f7c9e2); overflow:hidden; }
+    #storyQuiz h3 { font-size:clamp(27px,4vw,40px); line-height:1.1; }
+    #storyQuizVisual { display:block; width:min(340px,80%); max-height:330px; object-fit:contain; margin:10px auto 18px; filter:drop-shadow(0 12px 12px rgba(80,30,60,.2)); }
+    #storyQuizQuestion { font-size:clamp(16px,2vw,20px); line-height:1.5; color:#572b47; }
+    .story-quiz-option { width:100%; min-height:48px; padding:13px 16px; font-size:16px; line-height:1.35; white-space:normal; }
+    .story-media-card { width:min(1200px,96vw); max-height:96vh; padding:12px; border-radius:8px; background:#fff0f8; }
+    #storyMediaImage { width:100%; max-height:88vh; object-fit:contain; border-radius:3px; }
+    #storyMediaVideo { width:100%; height:auto; max-height:88vh; object-fit:contain; border-radius:3px; }
+    #storyMediaModal { padding:2vw; }
+    @media(max-width:700px) {
+      .story-gallery { grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
+      .story-gallery .story-photo:last-child { display:flex; }
+      .story-photo img { height:clamp(220px,62vw,340px); }
+      .story-hero-image { max-height:340px; }
+      .story-chapters { grid-template-columns:repeat(3,minmax(0,1fr)); }
+    }
+    @media(max-width:420px) {
+      .story-gallery { grid-template-columns:1fr 1fr; }
+      .story-content { padding:14px 10px; }
+      .story-topbar { font-size:10px; letter-spacing:1px; }
     }
 
   </style>
@@ -503,64 +433,62 @@
       <img src="./ticket1.png" alt="Ticket to Hawa Hawai">
     </button>
 
-    <button class="ticket" id="ticketStory" aria-label="Her story - the life and the legend">
+    <button class="ticket" id="ticketStory" aria-label="Her story - the life and the legend" onclick="document.getElementById('srideviMenu').classList.remove('active'); document.getElementById('srideviMenu').setAttribute('aria-hidden','true'); document.getElementById('srideviStory').style.display='block'; document.getElementById('srideviStory').classList.add('active'); document.getElementById('srideviStory').setAttribute('aria-hidden','false'); document.getElementById('message').style.display='none';">
       <img src="./ticket2.png" alt="Ticket to Her Story">
     </button>
   </div>
 
 
 
-  <!-- INTERACTIVE SRIDEVI Y2K MAGAZINE -->
-  <section id="srideviMagazine" aria-hidden="true">
-    <div class="mag-bg"></div>
-    <div class="mag-top"><span>THE SRIDEVI ISSUE · 1987—2017</span><button id="closeMagazine">✕ CLOSE</button></div>
-    <div class="mag-book" id="magBook">
-      <article class="mag-page mag-cover active" data-page="0">
-        <div class="eyebrow">SPECIAL EDITION · THE SCREEN LEGEND</div>
-        <div class="cover-photo"><img src="https://youandi.imagibyte.sortdcdn.net/wp-content/uploads/2018/03/Chandni-sridevi.jpg?quality=80&type=webp" alt="Sridevi cover portrait" onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg,#171017,#f04aa5)'"></div>
-        <h2>THE<br>SRIDEVI<br>ISSUE</h2><div class="cover-stamp">A STAR. A STYLE. A LEGACY.</div><div class="page-no">COVER</div>
-      </article>
-      <article class="mag-page spread-one" data-page="1">
-        <div class="eyebrow">01 / THE BEGINNING</div>
-        <div class="mag-photo big-photo"><img src="https://2.bp.blogspot.com/-e4eVXqJphBw/WsdJxWvT6fI/AAAAAAAA7M0/l0dhoV_NK4YexPH44udwN5ZwXu_02xyuwCLcBGAs/s1600/tumblr_p6mi4oLxIR1uqguqmo1_1280.jpg" alt="Young Sridevi" data-caption="A young performer, already finding her place on screen." onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg,#171017,#f04aa5)'"></div>
-        <h2>THE<br>FIRST<br>FRAME.</h2><p class="story-copy">Sridevi began acting as a child artist in 1967, at just four years old. She worked across Tamil, Telugu, Malayalam and Kannada cinema before becoming a leading star. Her screen journey started long before Bollywood knew her name.</p>
-        <div class="mag-photo small-photo"><img src="https://static.abplive.com/wp-content/uploads/2018/12/08085153/5c0b8629a416fsrii.jpg?impolicy=abp_cdn&imwidth=380" alt="Sridevi early career" data-caption="From child artist to leading performer." onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg,#171017,#f04aa5)'"></div>
-        <span class="mag-caption" style="left:5%;bottom:8%">ARCHIVE / 01</span>
-        <div class="mag-inline-video" data-inline-player><video preload="metadata" playsinline src="./sridevi-story-clip1.mp4"></video><span class="inline-label">EARLY YEARS · VIDEO</span><button class="inline-play" aria-label="Play video">▶</button><div class="inline-progress"><span></span></div></div><div class="page-no">01</div>
-      </article>
-      <article class="mag-page spread-two" data-page="2">
-        <div class="eyebrow">02 / THE RISE</div>
-        <h2>TOO<br>BIG TO<br>IGNORE.</h2><p class="story-copy rise-copy">By the late 1970s and early 1980s, Sridevi had become a major star in South Indian cinema. Her expressive performances and range made her stand out — from intense drama to comedy, dance and romance.</p>
-        <div class="mag-photo big-photo"><img src="https://2.bp.blogspot.com/-jUlHW4rrbdk/Wripwkd28AI/AAAAAAAA7EM/XV536tcTW1EJojIzeJeIoNQWJ3OEtwmtgCLcBGAs/s1600/tumblr_p608rn2KnM1uqguqmo1_1280.jpg" alt="Sridevi in her rising years" data-caption="A screen presence that could not be ignored." onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg,#171017,#f04aa5)'"></div>
-        <div class="mag-photo small-photo"><img src="https://cf-img-a-in.tosshub.com/sites/visualstory/wp/2025/08/Hawa-HawaiITG-1755071309878.png?size=%2A%3A900" alt="Sridevi dance performance" data-caption="The expressions. The movement. The star power." onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg,#171017,#f04aa5)'"></div>
-        <div class="mag-inline-video" data-inline-player style="left:6%;right:auto"><video preload="metadata" playsinline src="./sridevi-story-clip2.mp4"></video><span class="inline-label">THE RISE · VIDEO</span><button class="inline-play" aria-label="Play video">▶</button><div class="inline-progress"><span></span></div></div><div class="page-no">02</div>
-      </article>
-      <article class="mag-page spread-three" data-page="3">
-        <div class="eyebrow">03 / THE ICON</div>
-        <div class="mag-photo big-photo"><img src="https://cdn.wionews.com/sites/default/files/2018/09/12/42156-sridevi%25252520hawa%25252520hawai-20180225060929.jpg" alt="Sridevi in Mr India" data-caption="Hawa Hawai — one of her most unforgettable screen moments." onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg,#171017,#f04aa5)'"></div>
-        <h2>SHE<br>WAS THE<br>MOMENT.</h2><p class="story-copy icon-copy">With Mr. India (1987), Chandni (1989) and Nagina (1986), she became one of Hindi cinema’s defining stars. Hawa Hawai turned into an unforgettable pop-culture moment.</p>
-        <div class="mag-inline-video" data-inline-player><video preload="metadata" playsinline src="./sridevi-hawa-hawai-clip.mp4"></video><span class="inline-label">HAWA HAWAI · PLAY</span><button class="inline-play" aria-label="Play video">▶</button><div class="inline-progress"><span></span></div></div><div class="film-buttons"><button data-film-src="./sridevi-hawa-hawai-clip.mp4">HAWA HAWAI</button><button data-film-src="./sridevi-chandni-clip.mp4">CHANDNI</button><button data-film-src="./sridevi-nagina-clip.mp4">NAGINA</button></div><button class="quiz-launch" id="openMagQuiz">✦ TAKE THE MOVIE QUIZ</button>
-        <div class="page-no">03</div>
-      </article>
-      <article class="mag-page spread-four" data-page="4">
-        <div class="eyebrow">04 / THE COMEBACK</div>
-        <h2>NEW<br>CHAPTER.<br>SAME<br>MAGIC.</h2><p class="story-copy comeback-copy">After a break from films, she returned with English Vinglish (2012), winning hearts as Shashi. In Mom (2017), she delivered another powerful performance and received the National Film Award for Best Actress.</p>
-        <div class="mag-photo big-photo"><img src="https://thefederal.com/h-upload/2024/03/29/437469-englishvinglish1.jpg" alt="Sridevi in English Vinglish" data-caption="English Vinglish — a return that moved a new generation." onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg,#171017,#f04aa5)'"></div>
-        <div class="mag-photo small-photo"><img src="https://images.indianexpress.com/2017/07/sridevi-mom-759.jpg" alt="Sridevi in Mom" data-caption="Mom — a powerful later performance." onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg,#171017,#f04aa5)'"></div>
-        <div class="mag-inline-video" data-inline-player style="left:5%;right:auto"><video preload="metadata" playsinline src="./sridevi-comeback-clip.mp4"></video><span class="inline-label">THE COMEBACK · VIDEO</span><button class="inline-play" aria-label="Play video">▶</button><div class="inline-progress"><span></span></div></div><div class="page-no">04</div>
-      </article>
-      <article class="mag-page spread-five" data-page="5">
-        <div class="eyebrow">05 / THE LEGACY</div>
-        <div class="mag-photo big-photo"><img src="https://fridaymoviezblog.wordpress.com/wp-content/uploads/2014/09/sridevi.jpg?w=812" alt="Sridevi portrait" data-caption="Forever remembered. Forever on screen." onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg,#171017,#f04aa5)'"></div>
-        <h2>THE<br>END?<br>NEVER.</h2><p class="story-copy legacy-copy">Across five languages and a career spanning five decades, Sridevi shaped Indian cinema with unforgettable characters. Her work continues to find new audiences — and her performances remain alive on screen.</p>
-        <button class="mag-action" id="magFinale">✦ LEAVE A TRIBUTE</button><div class="page-no">05</div>
-      </article>
-      <div id="magQuiz"><div class="mag-quiz-card"><div class="quiz-visual"><img id="quizImage" src="https://cdn.wionews.com/sites/default/files/2018/09/12/42156-sridevi%25252520hawa%25252520hawai-20180225060929.jpg" alt="Sridevi film still"></div><div class="quiz-content"><div class="quiz-progress" id="quizProgress">QUESTION 01 / 05</div><h3>THE SRIDEVI<br>CHALLENGE</h3><p id="quizQuestion">Which film gave us Hawa Hawai?</p><div id="quizAnswers"><button data-quiz-answer="1">CHANDNI</button><button data-quiz-answer="0">MR. INDIA</button><button data-quiz-answer="0">NAGINA</button></div><div id="magQuizResult" aria-live="polite"></div><button id="quizNext">NEXT QUESTION →</button><button id="closeMagQuiz">BACK TO THE MAGAZINE</button></div></div></div>
+  <!-- SRIDEVI HER STORY: Y2K DIGITAL SCRAPBOOK -->
+  <div id="srideviStory" aria-hidden="true">
+    <main class="story-shell">
+      <div class="story-topbar">
+        <span>SRIDEVI ARCHIVES · 001</span>
+        <button class="story-close" id="closeSrideviStory">✕ CLOSE</button>
+      </div>
+      <header class="story-hero">
+        <div class="story-sticker">✦ THE LIFE &amp; LEGACY OF AN ICON ✦</div>
+        <h1>HER STORY.</h1>
+        <p>Five chapters. Countless memories. One unforgettable star.</p>
+        <img class="story-hero-image" src="./sridevi-story-cover.jpg" alt="Sridevi portrait" onerror="this.style.display='none'">
+      </header>
+      <nav class="story-chapters" id="storyChapters" aria-label="Sridevi story chapters">
+        <button class="story-chapter-button active" data-chapter="0"><span>🎀</span>01 · Beginning</button>
+        <button class="story-chapter-button" data-chapter="1"><span>📸</span>02 · The Rise</button>
+        <button class="story-chapter-button" data-chapter="2"><span>⭐</span>03 · The Icon</button>
+        <button class="story-chapter-button" data-chapter="3"><span>💿</span>04 · Comeback</button>
+        <button class="story-chapter-button" data-chapter="4"><span>💗</span>05 · Legacy</button>
+      </nav>
+      <section class="story-content" aria-live="polite">
+        <div class="story-content-kicker" id="storyChapterDate">1963 — 1975</div>
+        <h2 id="storyChapterTitle">The Beginning</h2>
+        <p id="storyChapterCaption">Every star has a beginning.</p>
+        <div class="story-gallery" id="storyGallery"></div>
+        <div class="story-video-row" id="storyVideoRow"></div>
+        <div id="storyQuiz">
+          <h3>How well do you know Sridevi?</h3>
+          <img id="storyQuizVisual" src="./sridevi-legacy-1.jpg" alt="Sridevi in a colourful film portrait" onerror="this.src='./sridevi-story-cover.jpg'">
+          <p id="storyQuizQuestion">Which film featured Sridevi as an English student who rediscovers her confidence?</p>
+          <button class="story-quiz-option" data-answer="wrong">Mr. India</button>
+          <button class="story-quiz-option" data-answer="correct">English Vinglish</button>
+          <button class="story-quiz-option" data-answer="wrong">Chandni</button>
+          <div id="storyQuizResult"></div>
+        </div>
+        <div class="story-bottom">
+          <span class="story-progress" id="storyProgress">CHAPTER 01 / 05</span>
+          <button class="story-next-button" id="storyNextButton">NEXT CHAPTER →</button>
+        </div>
+      </section>
+    </main>
+  </div>
+  <div id="storyMediaModal" aria-hidden="true">
+    <div class="story-media-card" role="dialog" aria-modal="true" aria-label="Sridevi photo or video">
+      <button class="story-small-button" id="closeStoryMedia">✕ CLOSE</button>
+      <img id="storyMediaImage" alt="Sridevi archive photograph">
+      <video id="storyMediaVideo" controls playsinline></video>
     </div>
-    <div class="mag-controls"><button id="magPrev">← BACK</button><span id="magPageCount">COVER</span><button id="magNext">NEXT →</button></div>
-    <div class="mag-hint">DRAG PAGE EDGE OR USE NEXT →</div>
-  </section>
-  <div id="magMediaModal"><div class="mag-modal-inner"><button id="closeMagModal">✕</button><img id="magModalImage" alt="Expanded Sridevi photograph" style="display:none"><video id="magModalVideo" controls playsinline style="display:none"></video><div id="magModalCaption"></div></div></div>
+  </div>
 
   <!-- ANIL KAPOOR CHARACTER PROFILE -->
   <div id="anilProfile" aria-hidden="true">
@@ -788,151 +716,167 @@
 
     // THE TWO TICKETS
     function openHawaHawai() { playSrideviExperience(); }
-    const magazine = document.getElementById("srideviMagazine");
-    const magPages = [...document.querySelectorAll(".mag-page")];
-    const magPrev = document.getElementById("magPrev");
-    const magNext = document.getElementById("magNext");
-    const magPageCount = document.getElementById("magPageCount");
-    const magMediaModal = document.getElementById("magMediaModal");
-    const magModalImage = document.getElementById("magModalImage");
-    const magModalVideo = document.getElementById("magModalVideo");
-    const magModalCaption = document.getElementById("magModalCaption");
-    let magPage = 0;
-    let dragStartX = null;
-    const magLabels = ["COVER","01 / 05","02 / 05","03 / 05","04 / 05","05 / 05"];
-    let magTurning = false;
-    function renderMagPage(next) {
-      const destination = Math.max(0, Math.min(magPages.length - 1, next));
-      if (destination === magPage || magTurning) return;
-      const oldPage = magPages[magPage];
-      const forward = destination > magPage;
-      magTurning = true;
-      oldPage.classList.add("flip-out");
-      oldPage.style.animationName = forward ? "magTurnForward" : "magTurnBack";
-      setTimeout(() => {
-        oldPage.classList.remove("active", "flip-out");
-        oldPage.style.animationName = "";
-        magPage = destination;
-        magPages.forEach((page, i) => page.classList.toggle("active", i === magPage));
-        magPageCount.textContent = magLabels[magPage];
-        magPrev.disabled = magPage === 0;
-        magNext.disabled = magPage === magPages.length - 1;
-        magTurning = false;
-      }, 720);
+
+    const srideviStory = document.getElementById("srideviStory");
+    const storyMediaModal = document.getElementById("storyMediaModal");
+    const storyMediaImage = document.getElementById("storyMediaImage");
+    const storyMediaVideo = document.getElementById("storyMediaVideo");
+    let activeStoryChapter = 0;
+
+    const srideviStoryChapters = [
+      {
+        date: "1963 — 1975", title: "The Beginning", caption: "Every star has a beginning.",
+        photos: [
+          ["./sridevi-childhood-1.jpg", "Little Sridevi"],
+          ["./sridevi-childhood-2.jpg", "Her first steps on screen"],
+          ["./sridevi-early-film.jpg", "A young performer"]
+        ], videos: [["./sridevi-early-years.mp4", "▶ WATCH HER EARLY YEARS"]]
+      },
+      {
+        date: "1976 — 1982", title: "The Rise", caption: "From child artist to leading lady.",
+        photos: [
+          ["./sridevi-rise-1.jpg", "A rising star"],
+          ["./sridevi-rise-2.jpg", "South Indian cinema"],
+          ["./sridevi-rise-3.jpg", "The leading lady"]
+        ], videos: [["./sridevi-rise.mp4", "▶ WATCH THE RISE"]]
+      },
+      {
+        date: "1983 — 1990s", title: "The Icon", caption: "She didn't just enter the screen. She owned it.",
+        photos: [
+          ["./sridevi-mr-india.jpg", "Mr. India · 1987"],
+          ["./sridevi-chandni.jpg", "Chandni · 1989"],
+          ["./sridevi-nagina.jpg", "Nagina · 1986"]
+        ], videos: [
+          ["./sridevi-hawa-hawai-clip.mp4", "▶ HAWA HAWAI"],
+          ["./sridevi-chandni-clip.mp4", "▶ CHANDNI"]
+        ]
+      },
+      {
+        date: "2012 — 2017", title: "The Comeback", caption: "A new chapter. The same unforgettable talent.",
+        photos: [
+          ["./sridevi-english-vinglish.jpg", "English Vinglish · 2012"],
+          ["./sridevi-mom.jpg", "Mom · 2017"],
+          ["./sridevi-award.jpg", "Recognising her contribution"]
+        ], videos: [["./sridevi-comeback.mp4", "▶ WATCH HER COMEBACK"]]
+      },
+      {
+        date: "FOREVER", title: "Her Legacy", caption: "50 years. Countless characters. One unforgettable icon.",
+        photos: [
+          ["./sridevi-legacy-1.jpg", "The performer"],
+          ["./sridevi-legacy-2.jpg", "The icon"],
+          ["./sridevi-legacy-3.jpg", "Forever remembered"]
+        ], videos: [["./sridevi-tribute.mp4", "▶ WATCH THE TRIBUTE"]]
+      }
+    ];
+
+    function renderSrideviStoryChapter(index) {
+      activeStoryChapter = index;
+      const chapter = srideviStoryChapters[index];
+      document.getElementById("storyChapterDate").textContent = chapter.date;
+      document.getElementById("storyChapterTitle").textContent = chapter.title;
+      document.getElementById("storyChapterCaption").textContent = chapter.caption;
+      document.getElementById("storyProgress").textContent = `CHAPTER 0${index + 1} / 05`;
+      document.getElementById("storyNextButton").textContent = index === 4 ? "BACK TO BEGINNING ↺" : "NEXT CHAPTER →";
+      document.querySelectorAll(".story-chapter-button").forEach(button => {
+        button.classList.toggle("active", Number(button.dataset.chapter) === index);
+      });
+
+      const gallery = document.getElementById("storyGallery");
+      gallery.innerHTML = "";
+      chapter.photos.forEach(([src, caption]) => {
+        const button = document.createElement("button");
+        button.className = "story-photo";
+        button.type = "button";
+        const img = document.createElement("img");
+        img.src = src;
+        img.alt = caption;
+        img.onerror = () => { button.style.display = "none"; };
+        const label = document.createElement("span");
+        label.textContent = caption;
+        button.append(img, label);
+        button.addEventListener("click", () => openStoryImage(src));
+        gallery.appendChild(button);
+      });
+
+      const videoRow = document.getElementById("storyVideoRow");
+      videoRow.innerHTML = "";
+      chapter.videos.forEach(([src, label]) => {
+        const button = document.createElement("button");
+        button.className = "story-video-button";
+        button.type = "button";
+        button.textContent = label;
+        button.addEventListener("click", () => openStoryVideo(src));
+        videoRow.appendChild(button);
+      });
+
+      document.getElementById("storyQuiz").classList.toggle("active", index === 4);
     }
+
     function openSrideviStory() {
-      closeSrideviMenu();
-      magazine.classList.add("active");
-      magazine.setAttribute("aria-hidden", "false");
+      menuOpen = false;
+      srideviMenu.classList.remove("active");
+      srideviMenu.setAttribute("aria-hidden", "true");
+      srideviStory.style.display = "block";
+      srideviStory.style.zIndex = "9999";
+      srideviStory.classList.add("active");
+      srideviStory.setAttribute("aria-hidden", "false");
       message.style.display = "none";
-      if (magPage !== 0) { magPage = 0; magPages.forEach((page, i) => page.classList.toggle("active", i === 0)); }
-      magPageCount.textContent = magLabels[0]; magPrev.disabled = true; magNext.disabled = false;
+      renderSrideviStoryChapter(0);
     }
-    function closeMagazine() {
-      magazine.classList.remove("active");
-      magazine.setAttribute("aria-hidden", "true");
-      closeMagMedia();
-      document.getElementById("magQuiz").classList.remove("active");
+
+    function closeSrideviStory() {
+      srideviStory.classList.remove("active");
+      srideviStory.setAttribute("aria-hidden", "true");
+      closeStoryMedia();
       message.style.display = "block";
       message.textContent = targetVisible ? "CHOOSE A CHARACTER" : "SCAN THE MR. INDIA POSTER";
     }
-    magPrev.addEventListener("click", () => renderMagPage(magPage - 1));
-    magNext.addEventListener("click", () => renderMagPage(magPage + 1));
-    document.getElementById("closeMagazine").addEventListener("click", closeMagazine);
-    magazine.addEventListener("pointerdown", e => { dragStartX = e.clientX; });
-    magazine.addEventListener("pointerup", e => {
-      if (dragStartX === null) return;
-      const dx = e.clientX - dragStartX;
-      if (Math.abs(dx) > 65) renderMagPage(magPage + (dx < 0 ? 1 : -1));
-      dragStartX = null;
-    });
-    function closeMagMedia() {
-      magMediaModal.classList.remove("active");
-      magModalVideo.pause(); magModalVideo.removeAttribute("src"); magModalVideo.load();
-      magModalVideo.style.display = "none"; magModalImage.style.display = "none";
-    }
-    function openMagVideo(src) {
-      magModalImage.style.display = "none"; magModalVideo.style.display = "block";
-      magModalVideo.src = src; magModalCaption.textContent = "SRIDEVI · FILM ARCHIVE";
-      magMediaModal.classList.add("active");
-      magModalVideo.play().catch(() => { magModalCaption.textContent = "Add the video file to your project folder to play this clip."; });
-    }
-    document.getElementById("closeMagModal").addEventListener("click", closeMagMedia);
-    magMediaModal.addEventListener("click", e => { if (e.target === magMediaModal) closeMagMedia(); });
-    magazine.querySelectorAll("[data-video]").forEach(button => button.addEventListener("click", () => openMagVideo(button.dataset.video)));
-    magazine.querySelectorAll("[data-inline-player]").forEach(player => {
-      const clip = player.querySelector("video");
-      const playButton = player.querySelector(".inline-play");
-      const progress = player.querySelector(".inline-progress span");
-      playButton.addEventListener("click", async (event) => {
-        event.stopPropagation();
-        if (clip.paused) {
-          try { await clip.play(); } catch (error) { playButton.textContent = "!"; }
-        } else { clip.pause(); }
-      });
-      clip.addEventListener("click", () => {
-        const source = clip.currentSrc || clip.src;
-        clip.pause();
-        openMagVideo(source);
-      });
-      clip.addEventListener("play", () => { player.classList.add("playing"); playButton.textContent = "Ⅱ"; });
-      clip.addEventListener("pause", () => { player.classList.remove("playing"); playButton.textContent = "▶"; });
-      clip.addEventListener("ended", () => { player.classList.remove("playing"); playButton.textContent = "↻"; });
-      clip.addEventListener("timeupdate", () => { progress.style.width = clip.duration ? (clip.currentTime / clip.duration * 100) + "%" : "0%"; });
-      playButton.addEventListener("click", () => { if (clip.ended) { clip.currentTime = 0; clip.play().catch(() => {}); } });
-    });
-    document.querySelectorAll("[data-film-src]").forEach(button => button.addEventListener("click", () => {
-      const player = document.querySelector(".spread-three [data-inline-player]");
-      const clip = player.querySelector("video");
-      clip.pause(); clip.src = button.dataset.filmSrc; clip.load();
-      player.querySelector(".inline-label").textContent = button.textContent + " · PLAY";
-      player.querySelector(".inline-play").textContent = "▶";
-      player.classList.remove("playing");
-    }));
-    document.getElementById("openMagQuiz").addEventListener("click", () => document.getElementById("magQuiz").classList.add("active"));
 
-    magazine.querySelectorAll(".mag-page img").forEach(img => img.addEventListener("click", () => {
-      magModalVideo.pause(); magModalVideo.style.display = "none"; magModalImage.src = img.src;
-      magModalImage.style.display = "block"; magModalCaption.textContent = img.dataset.caption || img.alt;
-      magMediaModal.classList.add("active");
-    }));
-    document.getElementById("magFinale").addEventListener("click", () => {
-      const note = prompt("Leave a short tribute to Sridevi:");
-      if (note && note.trim()) { document.getElementById("magFinale").textContent = "✦ YOUR NOTE: " + note.trim().slice(0, 48); }
-    });
-    const quizQuestions = [
-      {q:"Which film gave us the unforgettable Hawa Hawai performance?",a:["CHANDNI","MR. INDIA","NAGINA"],correct:1,img:"https://cdn.wionews.com/sites/default/files/2018/09/12/42156-sridevi%25252520hawa%25252520hawai-20180225060929.jpg"},
-      {q:"In which film did Sridevi play Shashi, who joins English classes?",a:["MOM","ENGLISH VINGLISH","LAMHE"],correct:1,img:"https://thefederal.com/h-upload/2024/03/29/437469-englishvinglish1.jpg"},
-      {q:"Which 1989 film is remembered for its white outfits and title song?",a:["CHANDNI","SADMA","CHAALBAAZ"],correct:0,img:"https://youandi.imagibyte.sortdcdn.net/wp-content/uploads/2018/03/Chandni-sridevi.jpg?quality=80&type=webp"},
-      {q:"Which film featured Sridevi as a shape-shifting serpent woman?",a:["MR. INDIA","NAGINA","MOM"],correct:1,img:"https://2.bp.blogspot.com/-jUlHW4rrbdk/Wripwkd28AI/AAAAAAAA7EM/XV536tcTW1EJojIzeJeIoNQWJ3OEtwmtgCLcBGAs/s1600/tumblr_p608rn2KnM1uqguqmo1_1280.jpg"},
-      {q:"What was Sridevi's comeback film in 2012?",a:["ENGLISH VINGLISH","JUDAAI","MOM"],correct:0,img:"https://thefederal.com/h-upload/2024/03/29/437469-englishvinglish1.jpg"}
-    ];
-    let quizIndex = 0, quizScore = 0, quizLocked = false;
-    const quizRoot = document.getElementById("magQuiz");
-    function renderQuizQuestion(){
-      const q = quizQuestions[quizIndex]; quizLocked = false;
-      document.getElementById("quizProgress").textContent = `QUESTION ${String(quizIndex+1).padStart(2,"0")} / ${quizQuestions.length} · SCORE ${quizScore}`;
-      document.getElementById("quizQuestion").textContent = q.q;
-      const image = document.getElementById("quizImage"); image.src = q.img; image.alt = "Sridevi in a film still";
-      document.getElementById("magQuizResult").textContent = "";
-      document.getElementById("quizNext").style.display = "none";
-      document.getElementById("quizAnswers").innerHTML = q.a.map((answer,i)=>`<button data-quiz-answer="${i}">${answer}</button>`).join("");
-      document.querySelectorAll("[data-quiz-answer]").forEach(button => button.addEventListener("click",()=>{
-        if(quizLocked) return; quizLocked = true;
-        const correct = Number(button.dataset.quizAnswer) === q.correct;
-        if(correct) quizScore++;
-        document.getElementById("magQuizResult").textContent = correct ? "✦ THAT'S RIGHT!" : `NOT QUITE! IT WAS ${q.a[q.correct]}.`;
-        document.querySelectorAll("[data-quiz-answer]").forEach(b=>{b.disabled=true;if(Number(b.dataset.quizAnswer)===q.correct)b.style.background="#fff";});
-        const next = document.getElementById("quizNext"); next.textContent = quizIndex === quizQuestions.length-1 ? "SEE MY SCORE ✦" : "NEXT QUESTION →"; next.style.display="block";
-      }));
+    function openStoryImage(src) {
+      storyMediaVideo.pause();
+      storyMediaVideo.classList.remove("visible");
+      storyMediaVideo.removeAttribute("src");
+      storyMediaImage.src = src;
+      storyMediaImage.classList.add("visible");
+      storyMediaModal.classList.add("active");
+      storyMediaModal.setAttribute("aria-hidden", "false");
     }
-    document.getElementById("openMagQuiz").addEventListener("click",()=>{quizIndex=0;quizScore=0;quizRoot.classList.add("active");renderQuizQuestion();});
-    document.getElementById("quizNext").addEventListener("click",()=>{
-      if(quizIndex < quizQuestions.length-1){quizIndex++;renderQuizQuestion();}
-      else {document.getElementById("quizProgress").textContent=`FINAL SCORE · ${quizScore} / ${quizQuestions.length}`;document.getElementById("quizQuestion").textContent=quizScore===5?"A TRUE SRIDEVI SUPERFAN!":"YOU KNOW YOUR SRIDEVI — GO AGAIN?";document.getElementById("quizAnswers").innerHTML="";document.getElementById("magQuizResult").textContent="THANKS FOR PLAYING ✦";document.getElementById("quizNext").textContent="PLAY AGAIN ↻";document.getElementById("quizNext").onclick=()=>{quizIndex=0;quizScore=0;renderQuizQuestion();};}
+
+    function openStoryVideo(src) {
+      storyMediaImage.classList.remove("visible");
+      storyMediaVideo.src = src;
+      storyMediaVideo.classList.add("visible");
+      storyMediaModal.classList.add("active");
+      storyMediaModal.setAttribute("aria-hidden", "false");
+      storyMediaVideo.play().catch(error => console.error("STORY VIDEO PLAYBACK ERROR:", error));
+    }
+
+    function closeStoryMedia() {
+      storyMediaVideo.pause();
+      storyMediaVideo.removeAttribute("src");
+      storyMediaVideo.load();
+      storyMediaImage.classList.remove("visible");
+      storyMediaVideo.classList.remove("visible");
+      storyMediaModal.classList.remove("active");
+      storyMediaModal.setAttribute("aria-hidden", "true");
+    }
+
+    document.querySelectorAll(".story-chapter-button").forEach(button => {
+      button.addEventListener("click", () => renderSrideviStoryChapter(Number(button.dataset.chapter)));
     });
-    document.getElementById("closeMagQuiz").addEventListener("click",()=>quizRoot.classList.remove("active"));
-    document.getElementById("magNext").addEventListener("dblclick", () => document.getElementById("magQuiz").classList.add("active"));
+    document.getElementById("storyNextButton").addEventListener("click", () => {
+      renderSrideviStoryChapter((activeStoryChapter + 1) % srideviStoryChapters.length);
+    });
+    document.getElementById("closeSrideviStory").addEventListener("click", closeSrideviStory);
+    document.getElementById("closeStoryMedia").addEventListener("click", closeStoryMedia);
+    storyMediaModal.addEventListener("click", event => { if (event.target === storyMediaModal) closeStoryMedia(); });
+    document.querySelectorAll(".story-quiz-option").forEach(button => {
+      button.addEventListener("click", () => {
+        document.getElementById("storyQuizResult").textContent = button.dataset.answer === "correct"
+          ? "Correct! ✦ You know your Sridevi films."
+          : "Not quite! Try again 💗";
+      });
+    });
 
     document.getElementById("ticketHawaHawai").addEventListener("click", openHawaHawai);
     document.getElementById("ticketStory").addEventListener("click", openSrideviStory);
@@ -1292,6 +1236,5 @@
     });
   </script>
 
-  <!-- Editorial image sources: ABP Live, WION, India Today, The Federal, Indian Express, Friday Moviez, You & I, and Sridevi fan archive. Check reuse permissions before public/commercial publication. -->
 </body>
 </html>
