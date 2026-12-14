@@ -414,7 +414,76 @@
     @media(max-width:650px){.mag-quiz-card{grid-template-columns:1fr;grid-template-rows:36% 64%;min-height:0;height:95%;width:100%}.quiz-visual{min-height:0}.quiz-visual:after{font-size:10px}.quiz-content{padding:13px 16px;overflow:auto}.mag-quiz-card h3{font-size:34px;margin-bottom:8px}.mag-quiz-card p{font-size:18px;margin-bottom:8px}.mag-quiz-card button{padding:9px 12px;margin:4px 0;font-size:13px}#magQuizResult{font-size:13px;min-height:20px;padding:3px 0}}
     @media(max-width:650px){.mag-book{height:76vh;width:94vw}.mag-page .eyebrow{top:14px;left:14px;font-size:9px}.mag-page .page-no{right:14px;bottom:12px}.mag-cover h2{left:5%;top:22%;font-size:clamp(58px,16vw,100px)}.mag-cover .cover-photo{right:4%;top:15%;width:48%;height:70%}.cover-stamp{left:6%;bottom:14%;font-size:12px}.spread-one .big-photo,.spread-two .big-photo,.spread-three .big-photo,.spread-four .big-photo,.spread-five .big-photo{top:17%;height:55%;width:48%}.spread-one h2,.spread-two h2,.spread-three h2,.spread-four h2,.spread-five h2{font-size:clamp(38px,10vw,64px);top:22%}.spread-one p,.spread-five p{top:58%;right:5%;max-width:43%;font-size:11px}.spread-one .small-photo,.spread-two .small-photo,.spread-four .small-photo{bottom:8%;width:25%;height:20%}.film-buttons{bottom:9%;right:4%;max-width:48%;gap:5px}.film-buttons button{padding:8px;font-size:10px}.mag-controls{bottom:1%;gap:7px}.mag-controls button{padding:9px 10px;font-size:10px}.mag-hint{display:none}}
 
-</style>
+
+    /* SCRAPBOOK / PAPER-CUTOUT REDESIGN */
+    #srideviMagazine{background:#eee5d9;color:#171216}
+    .mag-bg{background-color:#eee5d9;background-image:radial-gradient(#bbaea2 0.65px,transparent .65px),linear-gradient(90deg,#f4eee6,#f0e5df 58%,#e9c6d6);background-size:7px 7px,100% 100%}
+    .mag-top{color:#171216;text-shadow:none;font-weight:900}
+    #closeMagazine{background:#171216;color:#ff8bc9;border:2px solid #171216;font-weight:900}
+    .mag-book{filter:drop-shadow(0 18px 30px #24121b55)}
+    .mag-sheet{background:#f2e9df;border:0;box-shadow:0 18px 45px #24121b55}
+    .mag-page{background:#f2e9df;color:#171216}
+    .mag-page:before{opacity:.25;background-image:radial-gradient(#8e7e72 .55px,transparent .55px);background-size:6px 6px;mix-blend-mode:multiply}
+    .mag-page .eyebrow{color:#171216;background:#ff8bc9;padding:7px 12px;left:22px;top:18px;font-weight:900;letter-spacing:2px;transform:rotate(-2deg)}
+    .mag-page .page-no{color:#171216;background:#ff8bc9;padding:5px 9px;font-weight:900}
+    .mag-page h2{color:#171216;text-shadow:3px 3px 0 #ff8bc9;letter-spacing:-2px}
+    .mag-page p,.mag-page .story-copy{color:#211820;text-shadow:none;font-family:Georgia,serif;font-weight:600;line-height:1.55;background:#f7f0e8e8;padding:12px 14px;box-shadow:4px 5px 0 #d8c7b9}
+    .mag-page .mag-photo{border:0!important;background:transparent!important;box-shadow:none!important;overflow:visible!important}
+    .mag-page .mag-photo img{width:100%;height:100%;object-fit:contain;object-position:center bottom;background:transparent;filter:drop-shadow(0 0 0 #fff) drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(8px 10px 5px #24121b55);}
+    .mag-page .mag-caption{background:#fff5e9;color:#171216;padding:9px 12px;box-shadow:3px 4px 0 #d8c7b9;transform:rotate(-3deg);font-size:12px}
+    .mag-cover{background:linear-gradient(110deg,#f3e9de 0 48%,#e9a9c6 48% 100%)}
+    .mag-cover h2{left:5%;top:24%;max-width:47%;font-size:clamp(48px,9vw,112px);z-index:4}
+    .mag-cover .cover-photo{right:16%;top:9%;width:48%;height:85%;border:0;box-shadow:none;background:transparent;transform:rotate(2deg)}
+    .mag-cover .cover-photo img{object-fit:contain;object-position:center bottom;filter:drop-shadow(0 0 0 white) drop-shadow(3px 0 0 white) drop-shadow(-3px 0 0 white) drop-shadow(0 3px 0 white) drop-shadow(0 -3px 0 white) drop-shadow(10px 12px 5px #24121b55)}
+    .cover-stamp{color:#171216;background:#fff5e9;padding:9px 12px;box-shadow:4px 5px 0 #d8c7b9;transform:rotate(-2deg)}
+    /* Every spread has its own paper colour and composition, with the portrait as the centrepiece. */
+    .spread-one{background:linear-gradient(125deg,#f4eee6 0 57%,#e9a9c6 57%)}
+    .spread-two{background:linear-gradient(35deg,#f1e6d9 0 60%,#f7c6dc 60%)}
+    .spread-three{background:linear-gradient(145deg,#f5eee5 0 52%,#e6a0bf 52%)}
+    .spread-four{background:linear-gradient(25deg,#f4e9df 0 58%,#eab5cb 58%)}
+    .spread-five{background:linear-gradient(160deg,#f5eee6 0 54%,#e6a3c0 54%)}
+    .spread-one .big-photo,.spread-two .big-photo,.spread-three .big-photo,.spread-four .big-photo,.spread-five .big-photo{left:30%!important;right:auto!important;top:12%!important;width:42%!important;height:78%!important;transform:rotate(-2deg)!important;z-index:2}
+    .spread-one .small-photo,.spread-two .small-photo,.spread-four .small-photo{left:5%!important;right:auto!important;bottom:8%!important;width:23%!important;height:30%!important;z-index:3;transform:rotate(-5deg)!important}
+    .spread-one h2{left:5%;right:auto;top:19%;width:35%;font-size:clamp(38px,6vw,76px)}
+    .spread-one .story-copy{right:4%;top:35%;width:25%;max-width:240px;font-size:clamp(11px,1.2vw,15px)}
+    .spread-two h2{left:5%;top:20%;width:30%;font-size:clamp(36px,6vw,75px)}
+    .spread-two .rise-copy{left:5%;top:49%;width:28%;max-width:250px;font-size:clamp(11px,1.2vw,15px)}
+    .spread-three h2{right:4%;top:16%;width:28%;font-size:clamp(35px,5.5vw,70px)}
+    .spread-three .icon-copy{right:4%;top:47%;width:27%;max-width:250px;font-size:clamp(11px,1.2vw,15px)}
+    .spread-four h2{left:4%;top:14%;width:27%;font-size:clamp(34px,5.3vw,68px)}
+    .spread-four .comeback-copy{left:4%;top:48%;width:27%;max-width:250px;font-size:clamp(11px,1.2vw,15px)}
+    .spread-five h2{right:4%;top:22%;width:29%;font-size:clamp(38px,6vw,75px)}
+    .spread-five .legacy-copy{right:4%;top:52%;width:27%;max-width:250px;font-size:clamp(11px,1.2vw,15px)}
+    .spread-five .mag-action{right:5%;bottom:12%;background:#171216;color:#ff8bc9}
+    .mag-inline-video{border:0;outline:3px solid #fff;box-shadow:7px 8px 0 #171216;cursor:zoom-in}
+    .mag-inline-video video{cursor:zoom-in}
+    .mag-controls button{background:#171216;color:#ff8bc9;border:0;font-weight:900;box-shadow:3px 4px 0 #ff8bc9}
+    #magPageCount{color:#171216;font-weight:900;background:#fff5e9;padding:8px}
+    .mag-hint{color:#171216;background:#fff5e9;padding:6px 9px}
+    #magMediaModal{z-index:180;background:#090509ed;padding:3vw}
+    .mag-modal-inner{width:min(1200px,96vw);padding:12px;background:#f2e9df;border:3px solid #ff83c5;box-shadow:0 0 0 8px #fff5e9}
+    .mag-modal-inner video{width:100%;height:min(82vh,850px);max-height:82vh;object-fit:contain;background:#080608}
+    #closeMagModal{top:-16px;right:-16px;border:3px solid #fff;border-radius:50%;width:44px;height:44px;font-size:19px}
+    @media(max-width:650px){
+      .mag-book{width:94vw;height:76vh}
+      .mag-page .eyebrow{font-size:9px;top:12px;left:10px;padding:5px 7px}
+      .spread-one .big-photo,.spread-two .big-photo,.spread-three .big-photo,.spread-four .big-photo,.spread-five .big-photo{left:24%!important;top:24%!important;width:53%!important;height:54%!important}
+      .spread-one h2,.spread-two h2,.spread-three h2,.spread-four h2,.spread-five h2{top:14%;font-size:clamp(27px,7vw,44px);width:35%}
+      .spread-one .story-copy,.spread-two .rise-copy,.spread-three .icon-copy,.spread-four .comeback-copy,.spread-five .legacy-copy{top:auto;bottom:9%;left:5%;right:auto;width:90%;max-width:none;font-size:11px;line-height:1.35;padding:8px 10px}
+      .spread-one .small-photo,.spread-two .small-photo,.spread-four .small-photo{left:auto!important;right:4%!important;bottom:34%!important;width:23%!important;height:23%!important}
+      .mag-inline-video{width:39%;height:18%;right:4%;bottom:5%;}
+      .spread-three .mag-inline-video{right:4%;bottom:5%;width:39%;height:18%}
+      .film-buttons{right:4%;bottom:25%;max-width:42%;gap:4px}
+      .film-buttons button{font-size:9px;padding:6px}
+      .quiz-launch{left:4%;bottom:5%;font-size:15px;padding:10px}
+      .mag-controls{bottom:1%;gap:7px}
+      .mag-controls button{padding:8px 10px;font-size:10px}
+      .mag-cover .cover-photo{right:4%;top:17%;width:60%;height:68%}
+      .mag-cover h2{left:4%;top:20%;font-size:clamp(38px,10vw,70px);max-width:50%}
+      .cover-stamp{left:5%;bottom:9%;font-size:11px}
+    }
+
+  </style>
 </head>
 
 <body>
@@ -795,10 +864,16 @@
       const clip = player.querySelector("video");
       const playButton = player.querySelector(".inline-play");
       const progress = player.querySelector(".inline-progress span");
-      playButton.addEventListener("click", async () => {
+      playButton.addEventListener("click", async (event) => {
+        event.stopPropagation();
         if (clip.paused) {
           try { await clip.play(); } catch (error) { playButton.textContent = "!"; }
         } else { clip.pause(); }
+      });
+      clip.addEventListener("click", () => {
+        const source = clip.currentSrc || clip.src;
+        clip.pause();
+        openMagVideo(source);
       });
       clip.addEventListener("play", () => { player.classList.add("playing"); playButton.textContent = "Ⅱ"; });
       clip.addEventListener("pause", () => { player.classList.remove("playing"); playButton.textContent = "▶"; });
