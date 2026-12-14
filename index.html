@@ -749,6 +749,73 @@
     .cg-iris.on { display: block; }
     .cg-shake { animation: cgShake .4s linear; }
     @keyframes cgShake { 20% { transform: translate(-7px, 3px); } 40% { transform: translate(6px, -4px); } 60% { transform: translate(-4px, 2px); } 80% { transform: translate(3px, 1px); } }
+
+    /* DIRECTOR BUTTON (bottom-left, mirrors the camera switch) */
+    #directorBtn { position: fixed; bottom: 28px; left: 22px; z-index: 20; height: 55px; padding: 0 18px; display: none;
+      align-items: center; gap: 8px; border-radius: 30px; border: 1px solid #FFD447; background: rgba(0,0,0,.8); color: #FFD447;
+      font: 600 13px/1 'Archivo Narrow', Arial, sans-serif; letter-spacing: 2px; cursor: pointer; touch-action: manipulation; }
+    #directorBtn svg { width: 18px; height: 18px; fill: currentColor; }
+
+    /* THE MOUNTAIN: Shekhar Kapur's climb, paper-cut style */
+    #kapurMountain { position: fixed; inset: 0; z-index: 145; display: none; background: #070b22; overflow: hidden;
+      touch-action: none; -webkit-user-select: none; user-select: none; }
+    #kapurMountain.active { display: block; }
+    #kmCanvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    .km-top { position: absolute; z-index: 3; left: 18px; right: 18px; top: 16px; display: flex; justify-content: space-between; align-items: center;
+      color: #f3e8d2; font: 600 11px/1.2 'Archivo Narrow', Arial, sans-serif; letter-spacing: 3px; pointer-events: none; }
+    #kmClose { pointer-events: auto; border: 1px solid rgba(243,232,210,.7); background: rgba(7,11,34,.55); color: #f3e8d2;
+      padding: 8px 13px; font: 600 12px/1 'Archivo Narrow', Arial, sans-serif; letter-spacing: 1.5px; cursor: pointer; }
+    .km-hint { position: absolute; z-index: 3; left: 0; right: 0; top: 42%; text-align: center; color: #f3e8d2; pointer-events: none;
+      font: italic 400 22px/1.3 'Baskervville', Georgia, serif; text-shadow: 0 2px 10px rgba(0,0,0,.6); transition: opacity .8s; }
+    .km-hint b { display: block; font: 600 12px/1 'Archivo Narrow', Arial, sans-serif; letter-spacing: 3px; margin-top: 10px; animation: kmBob 1.4s ease-in-out infinite; }
+    @keyframes kmBob { 50% { transform: translateY(-6px); } }
+    .km-hint.gone { opacity: 0; }
+
+    /* cut-paper card for each camp */
+    .km-card { position: absolute; z-index: 3; left: 50%; bottom: 26px; width: min(420px, calc(100% - 36px)); padding: 16px 20px 17px;
+      transform: translateX(-50%) rotate(-.6deg); background: #f3e8d2; color: #141a38; pointer-events: none;
+      box-shadow: 0 10px 24px rgba(0,0,0,.45), 0 2px 0 rgba(0,0,0,.08); clip-path: polygon(0 6%, 4% 0, 33% 3%, 61% 0, 96% 2%, 100% 9%, 99% 55%, 100% 94%, 93% 100%, 58% 97%, 26% 100%, 2% 97%, 0 60%); }
+    .km-card.swap { animation: kmCardIn .45s cubic-bezier(.2,.9,.3,1.2) both; }
+    @keyframes kmCardIn { from { opacity: 0; transform: translateX(-50%) translateY(16px) rotate(-2deg); } to { opacity: 1; transform: translateX(-50%) rotate(-.6deg); } }
+    .km-year { font: 600 12px/1 'Archivo Narrow', Arial, sans-serif; letter-spacing: 3px; color: #b5452c; }
+    .km-head { margin: 6px 0 4px; font: 400 clamp(26px, 7.5vw, 32px)/1.05 'Baskervville', Georgia, serif; }
+    .km-line { margin: 0; font: italic 400 17px/1.35 'Baskervville', Georgia, serif; color: #2b3158; }
+
+    /* summit */
+    .km-summit { position: absolute; z-index: 4; left: 50%; bottom: 22px; width: min(440px, calc(100% - 36px)); transform: translateX(-50%);
+      padding: 24px 20px 22px; display: none; flex-direction: column; align-items: center; text-align: center; background: #f3e8d2;
+      box-shadow: 0 12px 28px rgba(0,0,0,.4); clip-path: polygon(0 4%, 5% 0, 38% 2%, 70% 0, 97% 3%, 100% 10%, 99% 60%, 100% 96%, 92% 100%, 55% 98%, 22% 100%, 1% 97%, 0 55%); }
+    .km-summit.on { display: flex; animation: kmFade 1.2s ease both; }
+    @keyframes kmFade { from { opacity: 0; transform: translateX(-50%) translateY(14px); } to { opacity: 1; transform: translateX(-50%); } }
+    .km-quote { max-width: 380px; margin: 0 0 6px; color: #141a38; font: italic 400 clamp(22px, 6.4vw, 28px)/1.3 'Baskervville', Georgia, serif; }
+    .km-by { margin: 0 0 20px; color: #4a2a1e; font: 600 12px/1 'Archivo Narrow', Arial, sans-serif; letter-spacing: 3px; }
+    .km-btns { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+    .km-btns button { padding: 13px 18px; border: 1px solid #141a38; background: #f3e8d2; color: #141a38; cursor: pointer;
+      font: 600 13px/1 'Archivo Narrow', Arial, sans-serif; letter-spacing: 2px; box-shadow: 0 6px 16px rgba(0,0,0,.25); }
+    .km-btns button.dark { background: #141a38; color: #f3e8d2; }
+
+    /* the director's photo, pinned beside the climb the whole time */
+    .km-polaroid { position: absolute; z-index: 3; left: 14px; top: 46px; width: min(31vw, 132px); margin: 0; padding: 7px 7px 0;
+      background: #f3e8d2; transform: rotate(-4deg); box-shadow: 0 10px 22px rgba(0,0,0,.45); pointer-events: none; }
+    .km-polaroid:before { content: ""; position: absolute; left: 50%; top: -9px; width: 52px; height: 16px; transform: translateX(-50%) rotate(3deg);
+      background: rgba(243,232,210,.55); box-shadow: 0 1px 3px rgba(0,0,0,.15); }
+    .km-polaroid img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 20%; }
+    .km-polaroid figcaption { padding: 6px 0 8px; text-align: center; color: #141a38; font: italic 400 15px/1 'Baskervville', Georgia, serif; }
+    .km-bts { position: absolute; z-index: 3; right: 14px; top: 56px; border: 0; cursor: pointer; padding: 11px 14px; background: #f3e8d2; color: #141a38;
+      font: 600 12px/1 'Archivo Narrow', Arial, sans-serif; letter-spacing: 1.5px; box-shadow: 0 8px 18px rgba(0,0,0,.4); transform: rotate(1.5deg); }
+
+    /* behind the scenes player: the video in a strip of film */
+    #btsPlayer { position: fixed; inset: 0; z-index: 170; display: none; align-items: center; justify-content: center; padding: 16px; background: rgba(0,0,0,.94); }
+    #btsPlayer.active { display: flex; }
+    #btsClose { position: absolute; top: 16px; right: 16px; z-index: 2; border: 1px solid #f3e8d2; background: #000; color: #f3e8d2; padding: 8px 13px;
+      font: 600 12px/1 'Archivo Narrow', Arial, sans-serif; letter-spacing: 1.5px; cursor: pointer; }
+    .bts-frame { width: min(900px, 100%); background: #0c0c0c; padding: 0 12px; }
+    .bts-holes { height: 22px; background: repeating-linear-gradient(90deg, transparent 0 10px, #e9e1cf 10px 22px, transparent 22px 34px);
+      -webkit-mask: linear-gradient(transparent 6px, #000 6px, #000 16px, transparent 16px); mask: linear-gradient(transparent 6px, #000 6px, #000 16px, transparent 16px); opacity: .85; }
+    #btsVideo { display: block; width: 100%; max-height: 70vh; background: #000; }
+    .bts-cap { margin: 12px 0 14px; text-align: center; color: #f3e8d2; font: 600 12px/1 'Archivo Narrow', Arial, sans-serif; letter-spacing: 3px; }
+    .bts-missing { display: none; margin: 0 0 16px; text-align: center; color: #c9c0ad; font: italic 400 17px/1.3 'Baskervville', Georgia, serif; }
+    .bts-missing.on { display: block; }
 </style>
 </head>
 
@@ -757,6 +824,7 @@
   <div id="message">SCAN THE MR. INDIA POSTER</div>
 
   <button id="cameraSwitch" aria-label="Switch camera">⇄</button>
+  <button id="directorBtn" aria-label="About the director, Shekhar Kapur"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h16v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-9zm-.4-1.8L18.9 4a1 1 0 0 1 1.2.7l.5 1.7L5.3 10.6 3.6 8.2z"/></svg>THE DIRECTOR</button>
 
 
   <!-- SRIDEVI TICKET MENU -->
@@ -998,6 +1066,33 @@
     <div class="cg-end" id="cgEnd"><button id="cgAgain">PLAY AGAIN</button><button id="cgBack">BACK TO THE POSTER</button></div>
   </div>
 
+  <!-- THE DIRECTOR: SHEKHAR KAPUR'S MOUNTAIN -->
+  <div id="kapurMountain" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Shekhar Kapur: the climb">
+    <canvas id="kmCanvas"></canvas>
+    <div class="km-top"><span></span><button id="kmClose">✕ CLOSE</button></div>
+    <figure class="km-polaroid"><img src="./kapur.jpg" alt="Shekhar Kapur"><figcaption>Shekhar Kapur</figcaption></figure>
+    <button class="km-bts" id="kmBts">▶ BEHIND THE SCENES</button>
+    <div class="km-hint" id="kmHint">Every film is a mountain.<b>SWIPE UP TO CLIMB ↑</b></div>
+    <div class="km-card" id="kmCard"><div class="km-year" id="kmYear"></div><div class="km-head" id="kmHead"></div><p class="km-line" id="kmLine"></p></div>
+    <div class="km-summit" id="kmSummit">
+      <p class="km-quote">"When you come down the mountain, you get ready to climb again."</p>
+      <p class="km-by">— SHEKHAR KAPUR</p>
+      <div class="km-btns"><button id="kmAgain">↺ CLIMB AGAIN</button><button id="kmBts2">▶ BEHIND THE SCENES</button><button class="dark" id="kmBack">BACK TO THE POSTER</button></div>
+    </div>
+  </div>
+
+  <!-- BEHIND THE SCENES PLAYER -->
+  <div id="btsPlayer" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Behind the scenes of Mr. India">
+    <button id="btsClose">✕ CLOSE</button>
+    <div class="bts-frame">
+      <div class="bts-holes"></div>
+      <video id="btsVideo" controls playsinline webkit-playsinline preload="none"></video>
+      <div class="bts-holes"></div>
+      <p class="bts-cap">BEHIND THE SCENES · MR. INDIA (1987)</p>
+      <p class="bts-missing" id="btsMissing">The behind-the-scenes video is coming soon.</p>
+    </div>
+  </div>
+
   <!-- AR SCENE -->
 
   <a-scene
@@ -1117,6 +1212,7 @@
 
     scene.addEventListener("arReady", () => {
       cameraSwitch.style.display = "flex";
+      document.getElementById("directorBtn").style.display = "flex";
       cameraSwitch.disabled = false;
       switchingCamera = false;
 
@@ -1128,7 +1224,7 @@
     // CAMERA SWITCH
 
     cameraSwitch.addEventListener("click", async () => {
-      if (switchingCamera || menuOpen || videoOpen || anilProfileOpen || boothOpen || cgOpen) return;
+      if (switchingCamera || menuOpen || videoOpen || anilProfileOpen || boothOpen || cgOpen || kmOpen) return;
 
       switchingCamera = true;
       cameraSwitch.disabled = true;
@@ -2655,6 +2751,306 @@
       cgMusic.resumeAll(); cgMusic.sting("click"); cgNewRound();
     });
 
+    // THE DIRECTOR: Shekhar Kapur's mountain
+    // Opened from the small "THE DIRECTOR" button. Swipe up to climb; each ledge is a camp from his life,
+    // the sky turns from night to sunrise, and his line waits at the summit.
+    const kapurMountain = document.getElementById("kapurMountain");
+    const kmCanvas = document.getElementById("kmCanvas");
+    const kmCtx = kmCanvas.getContext("2d");
+    const kmCard = document.getElementById("kmCard");
+    const kmHint = document.getElementById("kmHint");
+    const kmSummit = document.getElementById("kmSummit");
+    const KM_CAMPS = [
+      { year: "1945", flag: "1945", head: "Born in Lahore", line: "Into a film family: Dev Anand was his uncle." },
+      { year: "AGE 22", flag: "22", head: "Chartered accountant", line: "In England, to please his parents. A detour." },
+      { year: "1983", flag: "1983", head: "Masoom", line: "His first film as a director." },
+      { year: "1987", flag: "1987", head: "Mr. India", line: "The invisible hero you just met on the poster." },
+      { year: "1994", flag: "1994", head: "Bandit Queen", line: "National Award for Best Feature Film in Hindi." },
+      { year: "1998", flag: "1998", head: "Elizabeth", line: "Nominated for seven Oscars." }
+    ];
+    const KM_N = KM_CAMPS.length;               // camps 0..5, summit is vertex 6
+    let kmOpen = false, kmRaf = 0, kmW = 0, kmH = 0, kmDpr = 1, kmWorld = 0, kmPeak = 0;
+    let km = null, kmGeo = null, kmLast = 0;
+
+    function kmSeeded(seed) { return () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }; }
+    const kmMix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
+    const kmHex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+    const kmRgb = (c, a = 1) => "rgba(" + c[0] + "," + c[1] + "," + c[2] + "," + a + ")";
+    const KM_COL = {
+      skyTop: [kmHex("#070b22"), kmHex("#3a4a8c")], skyBot: [kmHex("#1d2654"), kmHex("#f2a15c")],
+      far: [kmHex("#232d63"), kmHex("#8b6a96")], mid: [kmHex("#19214d"), kmHex("#5a4775")],
+      main: [kmHex("#11173a"), kmHex("#3b2f58")], ledge: [kmHex("#28316a"), kmHex("#6b5285")]
+    };
+
+    function kmBuild() {
+      kmDpr = Math.min(window.devicePixelRatio || 1, 2);
+      kmW = kapurMountain.clientWidth; kmH = kapurMountain.clientHeight;
+      kmCanvas.width = kmW * kmDpr; kmCanvas.height = kmH * kmDpr;
+      kmWorld = kmH * 4; kmPeak = kmH * 0.3;
+      const rnd = kmSeeded(1987), base = kmWorld - kmH * 0.42;
+      const halfW = y => kmW * 0.04 + Math.pow(Math.min(1, Math.max(0, (y - kmPeak) / (base - kmPeak))), 0.6) * kmW * 0.36;
+      // main mountain outline with jagged sides
+      const left = [], right = [];
+      for (let y = kmPeak + 20; y <= kmWorld + 40; y += kmH * 0.09) {
+        const j = (rnd() - .5) * kmW * 0.06;
+        left.push([kmW / 2 - halfW(y) + j, y]);
+        right.push([kmW / 2 + halfW(y) + (rnd() - .5) * kmW * 0.06, y]);
+      }
+      const main = [[kmW / 2 - 6, kmPeak + 6], [kmW / 2 + 2, kmPeak - 4], [kmW / 2 + 12, kmPeak + 10]].concat(right, left.slice().reverse());
+      // the sunlit right face: from the peak down a jagged centre ridge
+      const ridge = [];
+      for (let y = kmPeak; y <= kmWorld + 40; y += kmH * 0.07) ridge.push([kmW / 2 + 2 + (rnd() - .5) * kmW * 0.04, y]);
+      const lit = [[kmW / 2 + 2, kmPeak - 4], [kmW / 2 + 12, kmPeak + 10]].concat(right, ridge.slice().reverse());
+      // snow cap
+      const capY = kmPeak + kmH * 0.11, cap = [[kmW / 2 + 2, kmPeak - 4]];
+      for (let k = 0; k <= 8; k++) { const t = k / 8, xx = kmW / 2 - halfW(capY) * .95 + t * halfW(capY) * 1.95; cap.push([xx, capY - (k % 2 ? kmH * 0.035 : 0) - Math.sin(t * Math.PI) * kmH * 0.02]); }
+      // zig-zag path: camps on alternating sides, summit at the top
+      const verts = [];
+      for (let i = 0; i <= KM_N; i++) {
+        const y = base - i * (base - (kmPeak + 10)) / KM_N;
+        const side = i === 0 ? 0 : i === KM_N ? 0 : (i % 2 ? -1 : 1);
+        verts.push([kmW / 2 + side * halfW(y) * 0.48, y]);
+      }
+      verts[0] = [kmW / 2 - halfW(base) * 0.1, base];
+      verts[KM_N] = [kmW / 2 + 2, kmPeak + 2];
+      // background ranges (parallax) and mist
+      const ridges = (k, count, seed) => {
+        const r = kmSeeded(seed), layerH = kmH + (kmWorld - kmH) * k, out = [];
+        for (let n = 0; n < count; n++) {
+          const y0 = layerH * (0.08 + n / count * 0.92), pts = [[-20, layerH + 60]];
+          let x = -20;
+          while (x < kmW + 40) { pts.push([x, y0 - r() * kmH * 0.16]); x += 30 + r() * 70; pts.push([x, y0 + r() * kmH * 0.05]); x += 30 + r() * 60; }
+          pts.push([kmW + 40, layerH + 60]); out.push(pts);
+        }
+        return out;
+      };
+      const stars = []; const sr = kmSeeded(42);
+      for (let i = 0; i < 70; i++) stars.push([sr() * kmW, sr() * kmH * 0.75, sr() * 1.4 + .4, sr() * 6.28]);
+      const mists = []; const mr = kmSeeded(7);
+      for (let i = 0; i < 9; i++) mists.push([mr() * kmW, kmH * 0.5 + mr() * (kmWorld - kmH * 0.5), kmW * (0.5 + mr() * .6)]);
+      kmGeo = { main, lit, cap, verts, far: ridges(0.3, 5, 11), mid: ridges(0.6, 6, 23), stars, mists };
+    }
+
+    function kmPoly(pts, dy, fill, shadow) {
+      const x = kmCtx; x.beginPath();
+      pts.forEach(([a, b], i) => i ? x.lineTo(a, b - dy) : x.moveTo(a, b - dy));
+      x.closePath();
+      if (shadow) { x.shadowColor = "rgba(0,0,0,.4)"; x.shadowBlur = 14; x.shadowOffsetY = -3; }
+      x.fillStyle = fill; x.fill();
+      x.shadowColor = "transparent"; x.shadowBlur = 0; x.shadowOffsetY = 0;
+    }
+
+    function kmPathPoint(p) {
+      const v = kmGeo.verts, s = Math.min(KM_N - 1, Math.floor(p * KM_N)), f = p * KM_N - s;
+      return [v[s][0] + (v[s + 1][0] - v[s][0]) * f, v[s][1] + (v[s + 1][1] - v[s][1]) * f, Math.sign(v[s + 1][0] - v[s][0]) || 1];
+    }
+
+    function kmDrawFlag(x0, y0, t, label, big) {
+      const x = kmCtx, rise = Math.min(1, t / 0.45), h = (big ? 58 : 44) * rise;
+      if (rise <= 0) return;
+      x.strokeStyle = "#f3e8d2"; x.lineWidth = 2; x.beginPath(); x.moveTo(x0, y0); x.lineTo(x0, y0 - h); x.stroke();
+      const w = big ? 44 : 36, fh = big ? 26 : 21, wave = Math.sin(performance.now() / 260 + x0) * 3;
+      x.beginPath(); x.moveTo(x0, y0 - h); x.quadraticCurveTo(x0 + w * .5, y0 - h + wave, x0 + w, y0 - h + fh * .5 + wave * .5);
+      x.quadraticCurveTo(x0 + w * .5, y0 - h + fh + wave, x0, y0 - h + fh); x.closePath();
+      x.fillStyle = big ? "#c8442c" : "#f3e8d2"; x.fill();
+      if (label) { x.fillStyle = big ? "#f3e8d2" : "#b5452c"; x.font = "700 " + (big ? 11 : 10) + "px 'Archivo Narrow', Arial, sans-serif"; x.textAlign = "left"; x.fillText(label, x0 + 3, y0 - h + fh * .62 + wave * .3); }
+    }
+
+    const kmFace = new Image(); kmFace.src = "./kapur-face.png";
+    function kmDrawClimber(cx, cy, dir, walking, now) {
+      const x = kmCtx, t = now / 120, sw = walking ? Math.sin(t) * 0.55 : 0;
+      const waving = km.wave != null && now - km.wave < 1500;
+      const hop = km.atSummit && km.summitAt != null && now - km.summitAt < 2400 ? -Math.abs(Math.sin((now - km.summitAt) / 170)) * 9 : 0;
+      x.save(); x.translate(cx, cy + hop); x.scale(dir * 1.6, 1.6);
+      x.fillStyle = "rgba(0,0,0,.25)"; x.beginPath(); x.ellipse(0, 0.5, 7, 1.6, 0, 0, 6.283); x.fill();
+      x.lineCap = "round";
+      x.strokeStyle = "#2b2c3a"; x.lineWidth = 3;                                                      // trousers
+      x.beginPath(); x.moveTo(-1.5, -12); x.lineTo(-1.5 + Math.sin(sw) * 6, 0); x.moveTo(1.5, -12); x.lineTo(1.5 - Math.sin(sw) * 6, 0); x.stroke();
+      x.fillStyle = "#e3a62b";                                                                         // yellow jacket
+      x.beginPath(); x.moveTo(-5.5, -25); x.lineTo(5.5, -25); x.lineTo(6, -11.5); x.lineTo(-6, -11.5); x.closePath(); x.fill();
+      x.fillStyle = "#6e8c38"; x.fillRect(-1.4, -25, 2.8, 13.5);                                       // green shirt
+      x.strokeStyle = "#e3a62b"; x.lineWidth = 2.6;
+      x.beginPath(); x.moveTo(4.5, -23); x.lineTo(9, -16 + sw * 3); x.stroke();                        // arm with walking stick
+      x.strokeStyle = "#c9b48a"; x.lineWidth = 1.5; x.beginPath(); x.moveTo(9, -16 + sw * 3); x.lineTo(10.5, 0); x.stroke();
+      x.strokeStyle = "#e3a62b"; x.lineWidth = 2.6; x.beginPath(); x.moveTo(-4.5, -23);              // other arm: waves at camps
+      if (waving || hop) { const a = Math.sin(now / 90) * 0.5; x.lineTo(-9 - a * 2, -33 + a); } else x.lineTo(-7, -14 - sw * 3);
+      x.stroke();
+      const bob = walking ? Math.sin(t * 2) * 0.9 : 0, hs = 19;                                       // bobblehead
+      if (kmFace.complete && kmFace.naturalWidth) {
+        x.save(); x.scale(dir, 1); x.drawImage(kmFace, -hs / 2, -25 - hs + 3 + bob, hs, hs); x.restore();
+      } else { x.fillStyle = "#f3e8d2"; x.beginPath(); x.arc(0, -31 + bob, 6, 0, 6.283); x.fill(); }
+      x.restore();
+    }
+
+    function kmFrame(now) {
+      const dt = kmLast ? Math.min(0.05, (now - kmLast) / 1000) : 0; kmLast = now;
+      if (!km.drag) { km.p += km.v * dt; km.v *= Math.pow(0.04, dt); if (Math.abs(km.v) < 0.002) km.v = 0; }
+      km.p = Math.max(0, Math.min(1, km.p));
+      const p = km.p, dawn = Math.max(0, Math.min(1, (p - 0.45) / 0.55)), d2 = dawn * dawn * (3 - 2 * dawn);
+      const [cx, cy, dir] = kmPathPoint(p);
+      const target = Math.max(0, Math.min(kmWorld - kmH, cy - kmH * 0.52));
+      km.cam += (target - km.cam) * Math.min(1, dt * 6);
+      const cam = km.cam, x = kmCtx;
+      x.setTransform(kmDpr, 0, 0, kmDpr, 0, 0);
+
+      // sky
+      const sky = x.createLinearGradient(0, 0, 0, kmH);
+      sky.addColorStop(0, kmRgb(kmMix(KM_COL.skyTop[0], KM_COL.skyTop[1], d2)));
+      sky.addColorStop(1, kmRgb(kmMix(KM_COL.skyBot[0], KM_COL.skyBot[1], d2)));
+      x.fillStyle = sky; x.fillRect(0, 0, kmW, kmH);
+      kmGeo.stars.forEach(([sx, sy, r, ph]) => { x.fillStyle = "rgba(243,232,210," + ((1 - d2) * (0.55 + Math.sin(now / 700 + ph) * 0.35)) + ")"; x.beginPath(); x.arc(sx, sy, r, 0, 6.283); x.fill(); });
+      // the sun comes up near the top
+      if (p > 0.7) {
+        const r = (p - 0.7) / 0.3, sx = kmW * 0.7, sy = (kmPeak - cam) + kmH * 0.32 - r * kmH * 0.36, rad = kmW * 0.12;
+        const g = x.createRadialGradient(sx, sy, 0, sx, sy, rad * 3.2);
+        g.addColorStop(0, "rgba(255,214,140," + (0.7 * r) + ")"); g.addColorStop(1, "rgba(255,190,110,0)");
+        x.fillStyle = g; x.beginPath(); x.arc(sx, sy, rad * 3.2, 0, 6.283); x.fill();
+        x.fillStyle = "rgba(255,218,150," + Math.min(1, r * 1.4) + ")"; x.beginPath(); x.arc(sx, sy, rad, 0, 6.283); x.fill();
+      }
+      // paper-cut ranges behind, moving slower than the main mountain
+      const farC = kmRgb(kmMix(KM_COL.far[0], KM_COL.far[1], d2)), midC = kmRgb(kmMix(KM_COL.mid[0], KM_COL.mid[1], d2));
+      kmGeo.far.forEach(r => kmPoly(r, cam * 0.3, farC, true));
+      kmGeo.mid.forEach(r => kmPoly(r, cam * 0.6, midC, true));
+      // mist
+      kmGeo.mists.forEach(([mx, my, mw]) => {
+        const y = my - cam * 0.8; if (y < -100 || y > kmH + 100) return;
+        const g = x.createRadialGradient(mx, y, 0, mx, y, mw);
+        g.addColorStop(0, "rgba(230,225,245," + (0.12 + d2 * 0.08) + ")"); g.addColorStop(1, "rgba(230,225,245,0)");
+        x.save(); x.translate(mx, y); x.scale(1, 0.22); x.translate(-mx, -y); x.fillStyle = g; x.beginPath(); x.arc(mx, y, mw, 0, 6.283); x.fill(); x.restore();
+      });
+      // the mountain
+      const mainC = kmMix(KM_COL.main[0], KM_COL.main[1], d2);
+      kmPoly(kmGeo.main, cam, kmRgb(mainC), true);
+      kmPoly(kmGeo.lit, cam, kmRgb(kmMix(mainC, kmMix(KM_COL.ledge[0], kmHex("#9a7aa0"), d2), 0.3)), false);
+      kmPoly(kmGeo.cap, cam, "rgba(243,232,210," + (0.75 + d2 * 0.25) + ")", false);
+      // path
+      x.save(); x.setLineDash([2, 7]); x.lineCap = "round"; x.lineWidth = 2.2; x.strokeStyle = "rgba(243,232,210,.45)";
+      x.beginPath(); kmGeo.verts.forEach(([a, b], i) => i ? x.lineTo(a, b - cam) : x.moveTo(a, b - cam)); x.stroke(); x.restore();
+      // ledges + flags
+      const ledgeC = kmRgb(kmMix(KM_COL.ledge[0], KM_COL.ledge[1], d2));
+      kmGeo.verts.forEach(([vx, vy], i) => {
+        const y = vy - cam; if (y < -80 || y > kmH + 40) return;
+        if (i > 0 && i < KM_N) { x.fillStyle = ledgeC; x.beginPath(); x.ellipse(vx, y + 3, 38, 8, 0, 0, 6.283); x.fill(); }
+        if (km.planted[i] != null) kmDrawFlag(vx + (i === KM_N ? -2 : 8), y, (now - km.planted[i]) / 1000, i < KM_N ? KM_CAMPS[i].flag : "", i === KM_N);
+      });
+      // climber
+      kmDrawClimber(cx, cy - cam, dir, Math.abs(km.v) > 0.01 || km.drag && km.moved, now);
+      // paper grain
+      if (typeof cgGrainTile !== "undefined" && cgGrainTile) {
+        x.globalAlpha = 0.06; const ox = (now / 40) % 220;
+        for (let gx = -ox; gx < kmW; gx += 220) for (let gy = 0; gy < kmH; gy += 220) x.drawImage(cgGrainTile, gx, gy);
+        x.globalAlpha = 1;
+      }
+      kmUpdateCamp(now);
+      kmRaf = requestAnimationFrame(kmFrame);
+    }
+
+    function kmUpdateCamp(now) {
+      const p = km.p;
+      if (p > 0.025) kmHint.classList.add("gone");
+      // plant each flag the first time the climber reaches it
+      for (let i = 0; i <= KM_N; i++) if (km.planted[i] == null && p >= i / KM_N - 0.004) { km.planted[i] = now; km.wave = now; kmWind(); }
+      const summit = p >= 0.996;
+      if (summit !== km.atSummit) {
+        km.atSummit = summit; if (summit) km.summitAt = now;
+        kmSummit.classList.toggle("on", summit);
+        kmCard.style.display = summit ? "none" : "";
+      }
+      const c = Math.min(KM_N - 1, Math.floor(p * KM_N + 0.03));
+      if (!summit && c !== km.camp) {
+        km.camp = c; const k = KM_CAMPS[c];
+        document.getElementById("kmYear").textContent = k.year;
+        document.getElementById("kmHead").textContent = k.head;
+        document.getElementById("kmLine").textContent = k.line;
+        kmCard.classList.remove("swap"); void kmCard.offsetWidth; kmCard.classList.add("swap");
+      }
+    }
+
+    // a soft gust of wind when a flag goes up
+    let kmAudio = null;
+    function kmWind() {
+      try {
+        if (!kmAudio) return;
+        const ac = kmAudio, len = ac.sampleRate * 0.9, b = ac.createBuffer(1, len, ac.sampleRate), d = b.getChannelData(0);
+        for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.sin(Math.PI * i / len) * 0.5;
+        const s = ac.createBufferSource(); s.buffer = b;
+        const f = ac.createBiquadFilter(); f.type = "bandpass"; f.frequency.value = 600; f.Q.value = 0.7;
+        const g = ac.createGain(); g.gain.value = 0.25;
+        s.connect(f); f.connect(g); g.connect(ac.destination); s.start();
+      } catch (e) {}
+    }
+
+    // swipe up to climb (mouse wheel on a computer)
+    let kmPrevY = 0, kmPrevT = 0;
+    kmCanvas.addEventListener("pointerdown", e => {
+      if (!km) return;
+      if (!kmAudio) { try { kmAudio = new (window.AudioContext || window.webkitAudioContext)(); } catch (err) {} }
+      km.drag = true; km.moved = false; km.v = 0; kmPrevY = e.clientY; kmPrevT = performance.now();
+      kmCanvas.setPointerCapture(e.pointerId);
+    });
+    kmCanvas.addEventListener("pointermove", e => {
+      if (!km || !km.drag) return;
+      const now = performance.now(), dy = kmPrevY - e.clientY, dp = dy / (kmH * 2.4);
+      km.p = Math.max(0, Math.min(1, km.p + dp));
+      km.v = km.v * 0.5 + (dp / Math.max(0.008, (now - kmPrevT) / 1000)) * 0.5;
+      if (Math.abs(dy) > 1) km.moved = true;
+      kmPrevY = e.clientY; kmPrevT = now;
+    });
+    const kmRelease = () => { if (km) { km.drag = false; km.v = Math.max(-0.6, Math.min(0.6, km.v)); } };
+    kmCanvas.addEventListener("pointerup", kmRelease);
+    kmCanvas.addEventListener("pointercancel", kmRelease);
+    kmCanvas.addEventListener("wheel", e => { if (km) { km.p = Math.max(0, Math.min(1, km.p + e.deltaY / (kmH * 3))); e.preventDefault(); } }, { passive: false });
+
+    function kmReset() {
+      km = { p: 0, v: 0, drag: false, moved: false, cam: kmWorld - kmH, planted: {}, camp: -1, atSummit: false, wave: null, summitAt: null };
+      kmSummit.classList.remove("on"); kmCard.style.display = "";
+      kmHint.classList.remove("gone");
+    }
+
+    function openKapurMountain() {
+      if (kmOpen || cgOpen || boothOpen || videoOpen || menuOpen || anilProfileOpen || switchingCamera) return;
+      kmOpen = true;
+      message.style.display = "none";
+      kapurMountain.classList.add("active");
+      kapurMountain.setAttribute("aria-hidden", "false");
+      kmBuild(); kmReset();
+      kmLast = 0; cancelAnimationFrame(kmRaf); kmRaf = requestAnimationFrame(kmFrame);
+    }
+    function closeKapurMountain() {
+      if (!kmOpen) return;
+      closeBts();
+      kmOpen = false; cancelAnimationFrame(kmRaf); km = null;
+      kapurMountain.classList.remove("active");
+      kapurMountain.setAttribute("aria-hidden", "true");
+      message.style.display = "block";
+      message.textContent = targetVisible ? "CHOOSE A CHARACTER" : "SCAN THE MR. INDIA POSTER";
+    }
+    window.addEventListener("resize", () => { if (kmOpen && km) { const p = km.p, pl = km.planted; kmBuild(); km.planted = pl; km.p = p; km.cam = 0; } });
+    document.getElementById("directorBtn").addEventListener("click", openKapurMountain);
+    document.getElementById("kmClose").addEventListener("click", closeKapurMountain);
+    document.getElementById("kmBack").addEventListener("click", closeKapurMountain);
+    document.getElementById("kmAgain").addEventListener("click", () => { kmReset(); });
+
+    // BEHIND THE SCENES: upload behind-the-scenes.mp4 next to this page
+    const btsPlayer = document.getElementById("btsPlayer");
+    const btsVideo = document.getElementById("btsVideo");
+    const btsMissing = document.getElementById("btsMissing");
+    function openBts() {
+      btsMissing.classList.remove("on");
+      btsVideo.style.display = "";
+      btsPlayer.classList.add("active"); btsPlayer.setAttribute("aria-hidden", "false");
+      if (!btsVideo.getAttribute("src")) btsVideo.src = "./behind-the-scenes.mp4";
+      btsVideo.play().catch(() => {});
+    }
+    btsVideo.addEventListener("error", () => { btsMissing.classList.add("on"); btsVideo.style.display = "none"; });
+    function closeBts() {
+      btsVideo.pause();
+      btsPlayer.classList.remove("active"); btsPlayer.setAttribute("aria-hidden", "true");
+    }
+    document.getElementById("kmBts").addEventListener("click", openBts);
+    document.getElementById("kmBts2").addEventListener("click", openBts);
+    document.getElementById("btsClose").addEventListener("click", closeBts);
+
     // POSTER CLICK DETECTION (raycast against the invisible hitboxes)
 
     function installDirectClickDetection() {
@@ -2694,7 +3090,7 @@
         };
 
         const onTap = event => {
-          if (menuOpen || videoOpen || anilProfileOpen || boothOpen || cgOpen || switchingCamera || !targetVisible) return;
+          if (menuOpen || videoOpen || anilProfileOpen || boothOpen || cgOpen || kmOpen || switchingCamera || !targetVisible) return;
 
           // Ignore taps on buttons / links
           if (event.target && event.target.closest &&
