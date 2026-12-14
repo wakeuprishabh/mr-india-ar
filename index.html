@@ -159,69 +159,71 @@
     #pauseSrideviVideo:active { transform: translateX(-50%) scale(.92); }
     #pauseSrideviVideo.paused { background: #FFD447; color: #111; }
 
-    /* VISUAL FOOTNOTE */
-    #blackfaceContextMarker {
-      display: none; position: absolute; top: 22px; left: 18px; z-index: 125;
-      padding: 7px 11px; border: 1px solid rgba(255,212,71,.75); border-radius: 7px;
-      color: #FFD447; background: rgba(0,0,0,.58);
-      font-family: 'Archivo Narrow', 'Helvetica Neue', Arial, sans-serif;
-      font-size: 13px; font-weight: 600; letter-spacing: 1px; cursor: pointer;
-      box-shadow: 0 0 12px rgba(255,212,71,.12); backdrop-filter: blur(4px);
+    /* RED LIGHT: the viewer's finger is Mr. India's red light */
+    #redLight {
+      position: absolute; inset: 0; display: none;   /* no z-index: lets the red multiply onto the video */
+      touch-action: none; cursor: none;
+      --x: 50%; --y: 50%; --r: 90px;
     }
-    #blackfaceContextMarker.visible { display: block; }
+    #videoScreen.active:not(.anil-mode) #redLight { display: block; }
+    #redLight .rl-dark {
+      position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(circle at var(--x) var(--y),
+        transparent 0, transparent calc(var(--r) * .55),
+        rgba(0,0,0,.45) calc(var(--r) * 1.05), rgba(0,0,0,.78) calc(var(--r) * 1.9));
+      transition: opacity 1.4s ease;
+    }
+    #redLight .rl-glow {
+      position: absolute; inset: 0; pointer-events: none; mix-blend-mode: multiply;
+      background: radial-gradient(circle at var(--x) var(--y),
+        #ff3a3a 0, #ff4a4a calc(var(--r) * .65), rgba(255,255,255,0) calc(var(--r) * 1.15));
+      transition: opacity 1.4s ease;
+    }
+    #redLight .rl-ring {
+      position: absolute; left: var(--x); top: var(--y); pointer-events: none;
+      width: calc(var(--r) * 2.1); height: calc(var(--r) * 2.1);
+      transform: translate(-50%,-50%); border-radius: 50%;
+      border: 1px solid rgba(255,80,90,.55);
+      box-shadow: 0 0 28px rgba(255,30,50,.45), inset 0 0 22px rgba(255,30,50,.25);
+      transition: opacity 1.4s ease, width .6s ease, height .6s ease;
+    }
+    #redLight.lights-on .rl-dark, #redLight.lights-on .rl-glow, #redLight.lights-on .rl-ring { opacity: 0; }
+    #redLight.lights-on { pointer-events: none; }
+    #redLight.revealing .rl-ring { animation: ringPulse 1.6s ease-in-out infinite; }
+    @keyframes ringPulse { 50% { box-shadow: 0 0 46px rgba(255,30,50,.8), inset 0 0 30px rgba(255,30,50,.4); } }
 
-    #blackfaceContextPanel {
-      display: none; position: absolute; inset: 0; z-index: 140;
-      align-items: center; justify-content: center; padding: 22px;
-      background: rgba(0,0,0,.72); backdrop-filter: blur(5px);
+    #redLightHint {
+      position: absolute; left: 50%; top: 18px; transform: translateX(-50%); z-index: 112;
+      color: #ff5a66; font-family: 'Archivo Narrow', Arial, sans-serif; font-weight: 600;
+      font-size: 12px; letter-spacing: 4px; text-transform: uppercase; white-space: nowrap;
+      text-shadow: 0 0 12px rgba(255,30,50,.7); pointer-events: none;
+      transition: opacity .6s ease; display: none;
     }
-    #blackfaceContextPanel.visible { display: flex; }
-    .critical-context-card {
-      position: relative; width: min(680px, 100%); max-height: 88vh; overflow: auto;
-      padding: clamp(18px,4vw,30px); border: 1px solid rgba(255,212,71,.72); border-radius: 5px;
-      color: #f5f1e8; background: linear-gradient(145deg,#191919,#070707);
-      box-shadow: 0 22px 70px rgba(0,0,0,.55);
+    #videoScreen.active:not(.anil-mode) #redLightHint { display: block; }
+    #redLightHint.gone { opacity: 0; }
+
+    #redLightReveal {
+      position: absolute; left: 50%; bottom: 104px; transform: translate(-50%, 14px);
+      z-index: 113; width: min(440px, calc(100% - 36px)); text-align: center;
+      opacity: 0; pointer-events: none; transition: opacity .7s ease, transform .7s ease;
     }
-    .critical-context-kicker {
-      color: #FFD447; font-size: 11px; font-weight: 600; letter-spacing: 2.8px; text-transform: uppercase;
-      font-family: 'Archivo Narrow', 'Helvetica Neue', Arial, sans-serif;
+    #redLightReveal.visible { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+    #redLightReveal .rr-title {
+      margin: 0; color: #fff; font-family: 'Baskervville', Georgia, serif; font-style: italic;
+      font-weight: 400; font-size: clamp(34px, 7vw, 54px); line-height: 1;
+      text-shadow: 0 0 24px rgba(255,30,50,.9), 0 2px 10px #000;
     }
-    .critical-context-card h2 {
-      margin: 10px 0 18px; font-family: 'Baskervville', Baskerville, Georgia, serif;
-      font-weight: 400; font-size: clamp(27px,5vw,39px); letter-spacing: -.3px;
+    #redLightReveal .rr-line {
+      margin: 12px auto 18px; max-width: 380px; color: #f3e6e6;
+      font-family: 'Archivo Narrow', Arial, sans-serif; font-size: clamp(14px, 2.4vw, 17px);
+      line-height: 1.45; letter-spacing: .3px; text-shadow: 0 1px 8px #000;
     }
-    .footnote-image-frame {
-      position: relative; width: 100%; aspect-ratio: 16 / 7; margin: 0 0 20px; overflow: hidden;
-      border: 1px dashed rgba(255,212,71,.55);
-      background: repeating-linear-gradient(135deg,#171717,#171717 12px,#202020 12px,#202020 24px);
-      display: grid; place-items: center;
+    #redLightContinue {
+      border: 1px solid #ff5a66; background: rgba(10,0,2,.75); color: #ff8a93;
+      padding: 11px 22px; border-radius: 26px; cursor: pointer;
+      font-family: 'Archivo Narrow', Arial, sans-serif; font-weight: 600; letter-spacing: 2.5px; font-size: 13px;
     }
-    .footnote-image-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .footnote-image-placeholder {
-      position: absolute; inset: 0; display: grid; place-items: center; padding: 12px;
-      color: #b8b2a4; text-align: center; font-size: 11px; letter-spacing: 1.5px;
-      text-transform: uppercase; pointer-events: none;
-    }
-    .visual-footnote-points { list-style: none; counter-reset: footnote; padding: 0; margin: 0 0 20px; }
-    .visual-footnote-points li {
-      counter-increment: footnote; position: relative; padding: 13px 0 13px 42px;
-      border-top: 1px solid rgba(255,255,255,.13); color: #e8e4dc;
-      font-family: 'Baskervville', Baskerville, Georgia, serif; font-size: 16px; line-height: 1.6;
-    }
-    .visual-footnote-points li::before {
-      content: "0" counter(footnote); position: absolute; left: 0; top: 16px;
-      color: #FFD447; font-size: 12px; font-weight: 600; letter-spacing: 1px;
-      font-family: 'Archivo Narrow', 'Helvetica Neue', Arial, sans-serif;
-    }
-    #closeBlackfaceContext {
-      margin-top: 12px; width: 100%; padding: 14px 18px; border: 0; border-radius: 28px;
-      background: #FFD447; color: #111; font-weight: 600; letter-spacing: 2px; cursor: pointer;
-      font-family: 'Archivo Narrow', 'Helvetica Neue', Arial, sans-serif;
-    }
-    @media (max-width: 520px) {
-      #blackfaceContextMarker { top: 14px; left: 12px; padding: 7px 9px; font-size: 12px; }
-      .critical-context-card { padding: 22px; }
-    }
+    #videoScreen.revealing #pauseSrideviVideo { display: none !important; }
 
     /* ANIL CHARACTER PROFILE */
     #anilProfile {
@@ -276,7 +278,6 @@
 
     /* ANIL MODE: no pause button / footnote on his videos */
     #videoScreen.active.anil-mode #pauseSrideviVideo,
-    #videoScreen.active.anil-mode #blackfaceContextMarker { display: none; }
 
     /* ANIL CENTRE "CONTINUE" HOTSPOT */
     #anilContinue {
@@ -487,7 +488,7 @@
     }
     .mag-book{height:min(690px,82dvh)}
     @media(max-width:650px){.mag-book{height:76dvh!important}}
-    #srideviMenu,#anilProfile,#blackfaceContextPanel{-webkit-backdrop-filter:blur(7px)}
+    #srideviMenu,#anilProfile{-webkit-backdrop-filter:blur(7px)}
     .mag-inline-video video{background:#000}
 
     /* HEADINGS: tuned for Anton so Android and Safari match */
@@ -606,27 +607,14 @@
     <video id="experienceVideo" src="./sridevivideo.mp4" playsinline webkit-playsinline preload="auto"></video>
 
 
-    <button id="blackfaceContextMarker" aria-label="Open the visual footnote about representation in Hawa Hawai">
-      ¹ VISUAL FOOTNOTE
-    </button>
-
-    <div id="blackfaceContextPanel" role="dialog" aria-modal="true" aria-labelledby="blackfaceContextTitle">
-      <section class="critical-context-card">
-        <div class="critical-context-kicker">VISUAL FOOTNOTE 01 · CRITICAL VIEWING</div>
-        <h2 id="blackfaceContextTitle">Skin Tone &amp; Spectacle</h2>
-        <div class="footnote-image-frame">
-          <img src="./visual-footnote-image.jpeg" alt="Supporting image for Visual Footnote 01"
-               onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none'">
-          <span class="footnote-image-placeholder">Image slot · add your image as<br>visual-footnote-image.jpeg</span>
-        </div>
-        <ul class="visual-footnote-points">
-          <li>The background dancers appear with darkened skin and Afro wigs.</li>
-          <li>This invokes blackface, a historically racist theatrical practice.</li>
-          <li>Black bodies and features are used as exotic visual decoration rather than represented respectfully.</li>
-          <li>It reinforces racial stereotypes and anti-Black imagery.</li>
-        </ul>
-        <button id="closeBlackfaceContext">RETURN TO THE SCENE</button>
-      </section>
+    <div id="redLight" aria-hidden="true">
+      <div class="rl-dark"></div><div class="rl-glow"></div><div class="rl-ring"></div>
+    </div>
+    <div id="redLightHint">Drag the red light</div>
+    <div id="redLightReveal" role="dialog" aria-live="polite" aria-labelledby="redLightTitle">
+      <h2 class="rr-title" id="redLightTitle">Painted in.</h2>
+      <p class="rr-line">These dancers' skin was darkened and they were given Afro wigs. That's blackface: Black features worn as a costume, not shown as people.</p>
+      <button id="redLightContinue">KEEP WATCHING</button>
     </div>
 
     <button id="pauseSrideviVideo" aria-label="Pause video">
@@ -705,14 +693,6 @@
     const screen = document.getElementById("videoScreen");
     const exitSrideviExperience = document.getElementById("exitSrideviExperience");
     const pauseSrideviVideo = document.getElementById("pauseSrideviVideo");
-    const blackfaceContextMarker = document.getElementById("blackfaceContextMarker");
-    const blackfaceContextPanel = document.getElementById("blackfaceContextPanel");
-    const closeBlackfaceContext = document.getElementById("closeBlackfaceContext");
-
-    // The footnote button appears this many seconds into the video (0 = straight away).
-    const BLACKFACE_CONTEXT_AT = 0;
-    let blackfaceContextOpen = false;
-    let blackfaceContextShown = false;
 
 
     const anilProfile = document.getElementById("anilProfile");
@@ -994,10 +974,7 @@
       video.src = "./sridevivideo.mp4";
       video.load();
       video.currentTime = 0;
-      blackfaceContextShown = false;
-      blackfaceContextOpen = false;
-      blackfaceContextMarker.classList.remove("visible");
-      blackfaceContextPanel.classList.remove("visible");
+      resetRedLight();
       screen.classList.add("active");
       screen.classList.remove("zooming");
       requestAnimationFrame(() => screen.classList.add("zooming"));
@@ -1005,38 +982,110 @@
       try {
         await video.play();
         message.style.display = "none";
-        if (!blackfaceContextShown && video.currentTime >= BLACKFACE_CONTEXT_AT) {
-          blackfaceContextShown = true;
-          blackfaceContextMarker.classList.add("visible");
-        }
       } catch (error) {
         console.error("SRIDEVI VIDEO PLAYBACK ERROR:", error);
         closeExperience();
       }
     }
 
-    // TIMED VISUAL FOOTNOTE BUTTON
-    video.addEventListener("timeupdate", () => {
-      if (currentExperience === "sridevi" && videoOpen && !blackfaceContextShown && video.currentTime >= BLACKFACE_CONTEXT_AT) {
-        blackfaceContextShown = true;
-        blackfaceContextMarker.classList.add("visible");
-      }
-    });
+    // RED LIGHT
+    // In Mr. India, the invisible man shows up under red light. Here the viewer's finger is
+    // that red light. Sridevi stays centre-frame for nearly the whole clip and the painted
+    // dancers flank her, so resting the light off-centre means it is on the dancers.
+    const redLight = document.getElementById("redLight");
+    const redLightHint = document.getElementById("redLightHint");
+    const redLightReveal = document.getElementById("redLightReveal");
+    const redLightContinue = document.getElementById("redLightContinue");
+    const RL_DWELL_MS = 900;        // how long the light must rest on the dancers
+    const RL_AUTO_GUIDE_AT = 14;    // seconds; if nobody finds them, the light drifts there itself
+    let rl = { x: .5, y: .5, dwell: 0, last: 0, revealed: false, touched: false, guiding: false, raf: 0 };
 
-    blackfaceContextMarker.addEventListener("click", () => {
-      if (currentExperience !== "sridevi" || !videoOpen) return;
-      blackfaceContextOpen = true;
+    function videoRect() {
+      // the visible picture inside the letterboxed <video>
+      const box = video.getBoundingClientRect();
+      const vw = video.videoWidth || 16, vh = video.videoHeight || 9;
+      const scale = Math.min(box.width / vw, box.height / vh);
+      const w = vw * scale, h = vh * scale;
+      return { left: box.left + (box.width - w) / 2, top: box.top + (box.height - h) / 2, width: w, height: h };
+    }
+    function placeLight(clientX, clientY) {
+      const host = screen.getBoundingClientRect();
+      const r = videoRect();
+      redLight.style.setProperty("--x", (clientX - host.left) + "px");
+      redLight.style.setProperty("--y", (clientY - host.top) + "px");
+      redLight.style.setProperty("--r", Math.max(56, Math.min(130, r.width * .13)) + "px");
+      rl.x = (clientX - r.left) / r.width;
+      rl.y = (clientY - r.top) / r.height;
+    }
+    function onDancers() {
+      return rl.y > .12 && rl.y < 1 && rl.x > 0 && rl.x < 1 && Math.abs(rl.x - .5) > .2;
+    }
+    function rlLoop(now) {
+      const dt = rl.last ? now - rl.last : 0; rl.last = now;
+      if (currentExperience === "sridevi" && videoOpen && !rl.revealed && !video.paused) {
+        rl.dwell = onDancers() ? rl.dwell + dt : Math.max(0, rl.dwell - dt * .5);
+        if (rl.dwell >= RL_DWELL_MS) revealDancers();
+        else if (!rl.touched && !rl.guiding && video.currentTime >= RL_AUTO_GUIDE_AT) guideLight();
+      }
+      rl.raf = requestAnimationFrame(rlLoop);
+    }
+    function guideLight() {
+      rl.guiding = true;
+      const r = videoRect(), host = screen.getBoundingClientRect();
+      const fromX = host.left + host.width / 2, fromY = host.top + host.height / 2;
+      const toX = r.left + r.width * .8, toY = r.top + r.height * .55;
+      const start = performance.now();
+      (function step(now) {
+        if (rl.touched || rl.revealed) return;
+        const t = Math.min((now - start) / 1400, 1), e = t * t * (3 - 2 * t);
+        placeLight(fromX + (toX - fromX) * e, fromY + (toY - fromY) * e);
+        if (t < 1) requestAnimationFrame(step);
+      })(start);
+    }
+    function revealDancers() {
+      rl.revealed = true;
       video.pause();
-      blackfaceContextPanel.classList.add("visible");
+      screen.classList.add("revealing");
+      redLight.classList.add("revealing");
+      redLight.style.setProperty("--r", (parseFloat(redLight.style.getPropertyValue("--r")) || 90) * 1.35 + "px");
+      redLightHint.classList.add("gone");
+      // on wide screens, put the words on the side away from the light
+      const r = videoRect(), host = screen.getBoundingClientRect();
+      if (host.width >= 700) {
+        const side = rl.x > .5 ? .27 : .73;
+        redLightReveal.style.left = (r.left - host.left + r.width * side) + "px";
+        redLightReveal.style.width = Math.min(420, r.width * .44) + "px";
+      } else { redLightReveal.style.left = ""; redLightReveal.style.width = ""; }
+      redLightReveal.classList.add("visible");
+    }
+    function resetRedLight() {
+      cancelAnimationFrame(rl.raf);
+      rl = { x: .5, y: .5, dwell: 0, last: 0, revealed: false, touched: false, guiding: false, raf: 0 };
+      redLight.classList.remove("revealing", "lights-on");
+      screen.classList.remove("revealing");
+      redLightHint.classList.remove("gone");
+      redLightReveal.classList.remove("visible");
+      const host = screen.getBoundingClientRect();
+      placeLight(host.left + host.width / 2, host.top + host.height / 2);
+      rl.raf = requestAnimationFrame(rlLoop);
+    }
+    function stopRedLight() {
+      cancelAnimationFrame(rl.raf);
+      screen.classList.remove("revealing");
+      redLight.classList.remove("revealing", "lights-on");
+      redLightReveal.classList.remove("visible");
+    }
+    redLight.addEventListener("pointerdown", e => { rl.touched = true; redLightHint.classList.add("gone"); placeLight(e.clientX, e.clientY); });
+    redLight.addEventListener("pointermove", e => {
+      if (rl.revealed) return;
+      if (e.pointerType === "mouse" || e.buttons || e.pressure > 0) { rl.touched = true; placeLight(e.clientX, e.clientY); }
     });
-
-    closeBlackfaceContext.addEventListener("click", () => {
-      blackfaceContextOpen = false;
-      blackfaceContextPanel.classList.remove("visible");
-      if (videoOpen && !video.ended) {
-        blackfaceContextMarker.classList.add("visible");
-        video.play().catch(error => console.error("CONTEXT RESUME ERROR:", error));
-      }
+    redLightContinue.addEventListener("click", () => {
+      redLightReveal.classList.remove("visible");
+      screen.classList.remove("revealing");
+      redLight.classList.remove("revealing");
+      redLight.classList.add("lights-on");   // lights come up for the rest of the song
+      video.play().catch(error => console.error("RED LIGHT RESUME ERROR:", error));
     });
 
     // PAUSE / PLAY
@@ -1083,10 +1132,7 @@
       video.pause();
       video.currentTime = 0;
 
-      blackfaceContextOpen = false;
-      blackfaceContextShown = false;
-      blackfaceContextMarker.classList.remove("visible");
-      blackfaceContextPanel.classList.remove("visible");
+      stopRedLight();
 
       screen.classList.remove("active", "zooming", "anil-mode");
       anilContinue.classList.remove("visible");
@@ -1156,8 +1202,7 @@
       message.style.display = "none";
       posterContent.removeAttribute("animation");
 
-      blackfaceContextMarker.classList.remove("visible");
-      blackfaceContextPanel.classList.remove("visible");
+      stopRedLight();
       anilContinue.classList.remove("visible");
 
       screen.classList.add("active", "anil-mode");
