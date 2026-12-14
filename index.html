@@ -142,6 +142,22 @@
     }
     #videoScreen.active #exitSrideviExperience { display: block; }
 
+    /* HAWA HAWAI POP-UP FACTS (replaces the red light) */
+    #redLight, #redLightHint, #redLightReveal { display: none !important; }
+    #popFacts { position: absolute; inset: 0; z-index: 112; pointer-events: none; }
+    #videoScreen.anil-mode #popFacts { display: none; }
+    .pop-fact { position: absolute; width: min(250px, 64vw); padding: 11px 14px 12px; border-radius: 16px; background: #3a1150; color: #fdf8e3;
+      box-shadow: 0 10px 26px rgba(0,0,0,.45); font: 400 13.5px/1.35 -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
+      transform-origin: var(--ox, 0) var(--oy, 100%); animation: popIn .42s cubic-bezier(.2,1.6,.4,1) both; }
+    .pop-fact b { display: block; margin-bottom: 4px; font: 800 11px/1 -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif; letter-spacing: .6px; text-transform: uppercase; color: #f3b6d0; }
+    .pop-fact:after { content: ""; position: absolute; width: 16px; height: 16px; background: #3a1150; transform: rotate(45deg); left: var(--tx, 22px); top: var(--ty, auto); bottom: var(--tb, -6px); border-radius: 3px; }
+    .pop-fact.big { width: min(300px, 78vw); background: #fdf8e3; color: #3a1150; border: 3px solid #3a1150; }
+    .pop-fact.big b { color: #b4234f; font-size: 12px; }
+    .pop-fact.big:after { background: #fdf8e3; border-right: 3px solid #3a1150; border-bottom: 3px solid #3a1150; }
+    .pop-fact.out { animation: popOut .3s ease-in both; }
+    @keyframes popIn { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    @keyframes popOut { to { transform: scale(.4); opacity: 0; } }
+
     #pauseSrideviVideo {
       display: none; position: absolute; bottom: 24px; left: 50%;
       transform: translateX(-50%); z-index: 110;
@@ -1217,6 +1233,7 @@
     <div id="redLight" aria-hidden="true">
       <div class="rl-dark"></div><div class="rl-glow"></div><div class="rl-ring"></div>
     </div>
+    <div id="popFacts" aria-live="polite"></div>
     <div id="redLightHint">Shine the red light on a dancer</div>
     <div id="redLightReveal" role="dialog" aria-live="polite" aria-labelledby="redLightTitle">
       <h2 class="rr-title" id="redLightTitle">Painted in.</h2>
@@ -2051,6 +2068,71 @@
     const RL_AUTO_GUIDE_AT = 14;    // seconds; if nobody finds them, the light drifts there itself
     let rl = { x: .5, y: .5, dwell: 0, last: 0, revealed: false, touched: false, guiding: false, raf: 0 };
 
+
+    // HAWA HAWAI POP-UP FACTS: little bubbles pop up over the song, like a pop-up video.
+    // t = seconds into the song; f = fraction of the song (used when the length is known).
+    const POP_FACTS = [
+      { t: 2, title: "Pop-up fact", text: "This song was meant for Asha Bhosle. She was away on tour, so Kavita Krishnamurthy sang it, and they kept her version." },
+      { t: 8, title: "Undercover", text: "Seema is in disguise here, sneaking into the villain's den to get her story." },
+      { t: 14, title: "Look at the dancers", big: true, hold: 10, text: "Their skin was darkened and they were given Afro wigs. That's blackface: Black features worn as a costume, not shown as people." },
+      { f: .45, title: "Nonsense, on purpose", text: "Javed Akhtar wrote the made-up words to tease a distributor who said his songs were too poetic." },
+      { f: .6, title: "Practised in a corridor", text: "There was no rehearsal hall, so Sridevi rehearsed Saroj Khan's steps in a corridor." },
+      { f: .75, title: "Overnight star", text: "Hawa Hawai made Kavita Krishnamurthy a household name." },
+      { f: .88, title: "Still going", text: "Thirty years later, Tumhari Sulu (2017) brought it back with Vidya Balan, keeping Kavita's original vocals." }
+    ];
+    const popBox = document.getElementById("popFacts");
+    let popShown = new Set(), popTimers = [], popSide = 0, popCtx = null;
+    function popTimes() {
+      const d = isFinite(video.duration) && video.duration > 0 ? video.duration : 0;
+      let last = -99;
+      return POP_FACTS.map(p => {
+        let t = p.t != null ? p.t : (d ? p.f * d : Infinity);
+        if (d && p.t != null && t > d - 4) t = Infinity;     // song too short for this one
+        t = Math.max(t, last + 6); last = t; return t;
+      });
+    }
+    function popSound() {
+      try {
+        if (!popCtx) popCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const ac = popCtx, t = ac.currentTime, o = ac.createOscillator(), g = ac.createGain();
+        o.type = "sine"; o.frequency.setValueAtTime(520, t); o.frequency.exponentialRampToValueAtTime(1100, t + .07);
+        g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.12, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + .12);
+        o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + .14);
+      } catch (e) {}
+    }
+    function showPop(p) {
+      popBox.querySelectorAll(".pop-fact").forEach(e => { e.classList.add("out"); setTimeout(() => e.remove(), 300); });
+      const el = document.createElement("div"); el.className = "pop-fact" + (p.big ? " big" : "");
+      const b = document.createElement("b"); b.textContent = p.title; el.appendChild(b); el.appendChild(document.createTextNode(p.text));
+      popBox.appendChild(el);
+      // place it over the picture, alternating corners; tail points into the video
+      const host = screen.getBoundingClientRect(), r = videoRect(), W = el.offsetWidth, H = el.offsetHeight;
+      const right = p.big ? false : (popSide++ % 2 === 1);
+      let x = right ? r.left - host.left + r.width - W - 12 : r.left - host.left + 12;
+      x = Math.max(10, Math.min(host.width - W - 10, x));
+      // phone held upright: sit in the black space above the video; otherwise the top corner of the picture
+      const above = r.top - host.top;
+      let y = above >= H + 80 ? above - H - 16 : Math.max(14, above + 14);
+      el.style.left = x + "px"; el.style.top = y + "px";
+      el.style.setProperty("--tx", right ? (W - 38) + "px" : "22px");
+      el.style.setProperty("--ox", right ? "100%" : "0"); el.style.setProperty("--oy", "100%");
+      popSound(); if (navigator.vibrate) navigator.vibrate(12);
+      const t = setTimeout(() => { el.classList.add("out"); setTimeout(() => el.remove(), 300); }, (p.hold || 6) * 1000);
+      popTimers.push(t);
+    }
+    function popTick() {
+      if (currentExperience !== "sridevi" || !videoOpen) return;
+      const times = popTimes(), now = video.currentTime;
+      POP_FACTS.forEach((p, i) => {
+        if (!popShown.has(i) && now >= times[i] && now < times[i] + 3) { popShown.add(i); showPop(p); }
+      });
+    }
+    function popReset() {
+      popTimers.forEach(clearTimeout); popTimers = []; popShown = new Set(); popSide = 0; popBox.innerHTML = "";
+    }
+    video.addEventListener("timeupdate", popTick);
+    video.addEventListener("seeked", () => { popBox.innerHTML = ""; });
+
     function videoRect() {
       // the visible picture inside the letterboxed <video>
       const box = video.getBoundingClientRect();
@@ -2110,6 +2192,7 @@
       redLightReveal.classList.add("visible");
     }
     function resetRedLight() {
+      popReset(); return;
       cancelAnimationFrame(rl.raf);
       rl = { x: .5, y: .5, dwell: 0, last: 0, revealed: false, touched: false, guiding: false, raf: 0 };
       redLight.classList.remove("revealing", "lights-on");
@@ -2121,6 +2204,7 @@
       rl.raf = requestAnimationFrame(rlLoop);
     }
     function stopRedLight() {
+      popReset(); return;
       cancelAnimationFrame(rl.raf);
       screen.classList.remove("revealing");
       redLight.classList.remove("revealing", "lights-on");
