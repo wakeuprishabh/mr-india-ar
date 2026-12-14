@@ -596,6 +596,73 @@
     #afCount { color: #fff; }
     #adBackToFilm { display: block; margin: 16px auto 0; border: 0; cursor: pointer; background: #ff3b4a; color: #090304;
       padding: 12px 18px; font: 400 16px/1 'Anton', Impact, sans-serif; letter-spacing: 1.5px; box-shadow: 4px 4px 0 #fff; }
+
+    /* MOGAMBO'S PHOTOBOOTH — same print style as the magazine, in blue and black */
+    #mogamboBooth {
+      position: fixed; inset: 0; z-index: 140; display: none; overflow-x: hidden; overflow-y: auto;
+      background: radial-gradient(ellipse at 50% 35%, #0b1a44 0%, #050a1c 50%, #020308 100%);
+      color: #fff; font-family: 'Archivo Narrow', Arial, sans-serif; -webkit-overflow-scrolling: touch;
+    }
+    #mogamboBooth.active { display: block; }
+    #mogamboBooth:before { content: ""; position: fixed; inset: 0; pointer-events: none; opacity: .16;
+      background-image: radial-gradient(#5b8cff 0.7px, transparent .7px); background-size: 5px 5px; }
+    .mb-top { position: relative; z-index: 3; display: flex; justify-content: space-between; align-items: center;
+      padding: 14px 18px 0; font-size: 11px; letter-spacing: 2px; color: #8fb0ff; }
+    #mbClose { border: 1px solid #2f6bff; background: #05070f; color: #9dbbff; padding: 8px 13px;
+      letter-spacing: 1px; cursor: pointer; font-family: 'Archivo Narrow', Arial, sans-serif; font-size: 12px; }
+    .mb-screen { position: relative; z-index: 2; display: none; width: min(480px, 100%); margin: 0 auto; padding: 10px 22px 26px; }
+    .mb-screen.on { display: block; }
+    .mb-btn { display: block; border: 0; cursor: pointer; background: #2f6bff; color: #fff; padding: 14px 20px;
+      font: 400 19px/1 'Anton', Impact, 'Arial Black', sans-serif; letter-spacing: 1.5px; box-shadow: 5px 5px 0 #fff;
+      touch-action: manipulation; }
+    .mb-btn.ghost { background: #05070f; color: #9dbbff; border: 1px solid #2f6bff; box-shadow: none; font-size: 15px; }
+    .mb-btn:disabled { opacity: .45; cursor: default; }
+
+    /* intro */
+    .mb-title { margin: 26px 0 8px; font: 400 clamp(48px, 15vw, 84px)/.9 'Anton', Impact, sans-serif; text-transform: uppercase;
+      letter-spacing: .5px; text-shadow: 4px 4px 0 #2f6bff; }
+    .mb-sub { margin: 0 0 22px; padding: 9px 11px; background: #060c20e8; border-left: 3px solid #2f6bff;
+      font: 15px/1.4 Arial, sans-serif; color: #dbe5ff; }
+    .mb-thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 30px; }
+    .mb-thumbs div { aspect-ratio: 1; overflow: hidden; border: 2px solid #2f6bff; box-shadow: 4px 4px 0 #1b3fd1; }
+    .mb-thumbs div:nth-child(1) { transform: rotate(-3deg); }
+    .mb-thumbs div:nth-child(3) { transform: rotate(3deg); }
+    .mb-thumbs img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block; }
+    #mbStart { width: 100%; font-size: 24px; padding: 17px 20px; }
+    #mbError { display: none; margin-top: 16px; color: #ffb3b3; font: 14px/1.4 Arial, sans-serif; }
+
+    /* shooting: Mogambo on top, you underneath */
+    .mb-cell { position: relative; width: min(100%, 36dvh); aspect-ratio: 1; margin: 0 auto; overflow: hidden;
+      border: 2px solid #2f6bff; box-shadow: 6px 6px 0 #1b3fd1; background: #0a1230; }
+    .mb-cell img, .mb-cell video, .mb-cell canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .mb-cell img { object-position: center 20%; }
+    #mbVideo { transform: scaleX(-1); }
+    #mbFreeze { display: none; }
+    #mbFreeze.on { display: block; }
+    .mb-tag { position: absolute; z-index: 3; left: 0; top: 10px; background: #2f6bff; color: #fff;
+      padding: 4px 7px; font: 700 10px/1 Arial, sans-serif; letter-spacing: 1px; }
+    .mb-prompt { margin: 16px auto 14px; width: min(100%, 36dvh); text-align: center;
+      font: 400 clamp(20px, 6vw, 26px)/1.05 'Anton', Impact, sans-serif; text-transform: uppercase; letter-spacing: .5px;
+      text-shadow: 2px 2px 0 #2f6bff; }
+    #mbCount { position: absolute; inset: 0; z-index: 4; display: grid; place-items: center; pointer-events: none;
+      font: 400 120px/1 'Anton', Impact, sans-serif; color: #fff; text-shadow: 5px 5px 0 #2f6bff; }
+    #mbCount.pop { animation: mbPop .9s ease both; }
+    @keyframes mbPop { 0% { transform: scale(1.5); opacity: 0; } 25% { transform: scale(1); opacity: 1; } 80% { opacity: 1; } 100% { opacity: 0; } }
+    #mbFlash { position: fixed; inset: 0; z-index: 150; background: #fff; opacity: 0; pointer-events: none; }
+    #mbFlash.on { animation: mbFlash .45s ease-out both; }
+    @keyframes mbFlash { 0% { opacity: .95; } 100% { opacity: 0; } }
+    .mb-shotbar { display: flex; align-items: center; justify-content: space-between; gap: 14px; width: min(100%, 36dvh); margin: 20px auto 0; }
+    #mbShotNo { font: 400 22px/1 'Anton', Impact, sans-serif; letter-spacing: 1px; color: #9dbbff; }
+    #mbSnap { flex: 1; font-size: 20px; }
+
+    /* the printed strip */
+    .mb-slot { position: relative; height: 10px; margin: 8px 6% 0; background: #000; border: 1px solid #2f6bff; z-index: 3; }
+    .mb-stripwrap { position: relative; overflow: hidden; margin: -5px 9% 0; padding-bottom: 12px; }
+    #mbStrip { display: block; width: 100%; height: auto; box-shadow: 0 10px 30px rgba(0,0,0,.6); transform: translateY(-102%); }
+    #mbStrip.print { animation: mbPrint 2.4s steps(24) forwards; }
+    @keyframes mbPrint { to { transform: none; } }
+    .mb-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; }
+    #mbShare { grid-column: 1 / -1; font-size: 22px; padding: 16px; }
 </style>
 </head>
 
@@ -750,6 +817,46 @@
     </div>
   </div>
 
+  <!-- MOGAMBO'S PHOTOBOOTH -->
+  <div id="mogamboBooth" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Mogambo's photobooth">
+    <div class="mb-top"><span>MR. INDIA · PHOTOBOOTH</span><button id="mbClose">✕ CLOSE</button></div>
+
+    <section class="mb-screen" id="mbIntro">
+      <h2 class="mb-title">Mogambo's<br>Photobooth</h2>
+      <p class="mb-sub">Copy Mogambo. 3 shots, one strip, straight to WhatsApp.</p>
+      <div class="mb-thumbs">
+        <div><img src="./mogambo-1.jpg" alt="Mogambo glaring"></div>
+        <div><img src="./mogambo-2.jpg" alt="Mogambo winking and pointing"></div>
+        <div><img src="./mogambo-3.jpg" alt="Mogambo with his hand on his chin"></div>
+      </div>
+      <button class="mb-btn" id="mbStart">START ▶&#xFE0E;</button>
+      <p id="mbError">The camera is blocked. Allow camera access for this site in your browser settings, then try again.</p>
+    </section>
+
+    <section class="mb-screen" id="mbShoot">
+      <div class="mb-cell"><img id="mbMogambo" alt="Mogambo"><span class="mb-tag">MOGAMBO</span></div>
+      <div class="mb-prompt" id="mbPrompt"></div>
+      <div class="mb-cell">
+        <video id="mbVideo" playsinline webkit-playsinline muted autoplay></video>
+        <canvas id="mbFreeze"></canvas>
+        <span class="mb-tag">YOU</span>
+        <div id="mbCount"></div>
+      </div>
+      <div class="mb-shotbar"><span id="mbShotNo">1 / 3</span><button class="mb-btn" id="mbSnap">I'M READY</button></div>
+    </section>
+
+    <section class="mb-screen" id="mbResult">
+      <div class="mb-slot"></div>
+      <div class="mb-stripwrap"><img id="mbStrip" alt="Your photobooth strip with Mogambo"></div>
+      <div class="mb-actions">
+        <button class="mb-btn" id="mbShare">SHARE ON WHATSAPP</button>
+        <button class="mb-btn ghost" id="mbRetake">↻ RETAKE</button>
+        <button class="mb-btn ghost" id="mbSave">↓ SAVE</button>
+      </div>
+    </section>
+  </div>
+  <div id="mbFlash"></div>
+
   <!-- AR SCENE -->
 
   <a-scene
@@ -789,6 +896,15 @@
           material="shader: flat; color: white; transparent: true; opacity: 0.001; depthWrite: false">
         </a-sphere>
 
+        <!-- MOGAMBO (right glow) -->
+        <a-sphere
+          id="mogamboHitbox"
+          radius="1"
+          position="0.35 0.42 0.05"
+          scale="0.14 0.30 0.1"
+          material="shader: flat; color: white; transparent: true; opacity: 0.001; depthWrite: false">
+        </a-sphere>
+
         <!-- ANIL (centre face) -->
         <a-sphere
           id="anilHitbox"
@@ -810,6 +926,7 @@
     const posterContent = document.getElementById("posterContent");
     const sridevi = document.getElementById("srideviHitbox");
     const anil = document.getElementById("anilHitbox");
+    const mogambo = document.getElementById("mogamboHitbox");
     const message = document.getElementById("message");
     const target = document.querySelector("[mindar-image-target]");
 
@@ -860,7 +977,7 @@
     // CAMERA SWITCH
 
     cameraSwitch.addEventListener("click", async () => {
-      if (switchingCamera || menuOpen || videoOpen || anilProfileOpen) return;
+      if (switchingCamera || menuOpen || videoOpen || anilProfileOpen || boothOpen) return;
 
       switchingCamera = true;
       cameraSwitch.disabled = true;
@@ -1550,6 +1667,241 @@
     document.getElementById("closeAnilDial").addEventListener("click", () => closeAnilDial());
     document.getElementById("adBackToFilm").addEventListener("click", () => closeAnilDial());
 
+    // MOGAMBO'S PHOTOBOOTH
+    // Tap Mogambo → copy his 3 poses with the front camera → a printed strip to share on WhatsApp.
+    // His frames: mogambo-1.jpg, mogambo-2.jpg, mogambo-3.jpg next to this page.
+    const mbShots = [
+      { img: "./mogambo-1.jpg", prompt: "Give the camera your Mogambo glare" },
+      { img: "./mogambo-2.jpg", prompt: "Wink and point at the camera" },
+      { img: "./mogambo-3.jpg", prompt: "Hand on chin. Think like a villain" }
+    ];
+    const mogamboBooth = document.getElementById("mogamboBooth");
+    const mbVideo = document.getElementById("mbVideo");
+    const mbFreeze = document.getElementById("mbFreeze");
+    const mbSnap = document.getElementById("mbSnap");
+    const mbCount = document.getElementById("mbCount");
+    const mbStrip = document.getElementById("mbStrip");
+    let boothOpen = false, mbStream = null, mbShot = 0, mbPhotos = [], mbBusy = false, mbBlob = null, mbArStopped = false;
+
+    function mbShow(id) {
+      ["mbIntro", "mbShoot", "mbResult"].forEach(s => document.getElementById(s).classList.toggle("on", s === id));
+      mogamboBooth.scrollTop = 0;
+    }
+
+    async function openMogamboBooth() {
+      if (boothOpen || videoOpen || menuOpen || anilProfileOpen || switchingCamera) return;
+      boothOpen = true;
+      message.style.display = "none";
+      document.getElementById("mbError").style.display = "none";
+      mogamboBooth.classList.add("active");
+      mogamboBooth.setAttribute("aria-hidden", "false");
+      mbShow("mbIntro");
+    }
+
+    async function mbStartCamera() {
+      // The phone can only run one camera at a time: pause the AR scanner first.
+      const arSystem = scene.systems && scene.systems["mindar-image-system"];
+      if (!mbArStopped && arSystem) {
+        try { await arSystem.stop(); } catch (e) { console.warn("AR STOP:", e); }
+        mbArStopped = true;
+      }
+      const previous = window.mrIndiaFacingMode;
+      window.mrIndiaFacingMode = "user";          // the page's camera helper reads this
+      try {
+        mbStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user", width: { ideal: 1280 }, height: { ideal: 1280 } }, audio: false });
+      } finally {
+        window.mrIndiaFacingMode = previous;
+      }
+      mbVideo.srcObject = mbStream;
+      await mbVideo.play().catch(() => {});
+    }
+
+    function mbStopCamera() {
+      if (mbStream) mbStream.getTracks().forEach(t => t.stop());
+      mbStream = null;
+      mbVideo.srcObject = null;
+    }
+
+    function mbLoadShot(i) {
+      mbShot = i;
+      document.getElementById("mbMogambo").src = mbShots[i].img;
+      document.getElementById("mbPrompt").textContent = mbShots[i].prompt;
+      document.getElementById("mbShotNo").textContent = (i + 1) + " / " + mbShots.length;
+      mbFreeze.classList.remove("on");
+      mbSnap.disabled = false;
+      mbSnap.textContent = "I'M READY";
+    }
+
+    function mbClick() {   // a little shutter sound
+      try {
+        const ac = new (window.AudioContext || window.webkitAudioContext)();
+        const len = ac.sampleRate * 0.08, buf = ac.createBuffer(1, len, ac.sampleRate), d = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3);
+        const src = ac.createBufferSource(); src.buffer = buf; src.connect(ac.destination); src.start();
+        setTimeout(() => ac.close(), 300);
+      } catch (e) {}
+    }
+
+    function mbCapture() {
+      // square, mirrored like a selfie
+      const vw = mbVideo.videoWidth, vh = mbVideo.videoHeight, side = Math.min(vw, vh);
+      const c = document.createElement("canvas"); c.width = c.height = 1080;
+      const ctx = c.getContext("2d");
+      ctx.translate(1080, 0); ctx.scale(-1, 1);
+      ctx.drawImage(mbVideo, (vw - side) / 2, (vh - side) / 2, side, side, 0, 0, 1080, 1080);
+      mbFreeze.width = mbFreeze.height = 540;
+      mbFreeze.getContext("2d").drawImage(c, 0, 0, 540, 540);
+      mbFreeze.classList.add("on");
+      return c;
+    }
+
+    const mbWait = ms => new Promise(r => setTimeout(r, ms));
+
+    mbSnap.addEventListener("click", async () => {
+      if (mbBusy || !mbStream) return;
+      mbBusy = true; mbSnap.disabled = true; mbSnap.textContent = "HOLD IT…";
+      for (const n of ["3", "2", "1"]) {
+        mbCount.textContent = n;
+        mbCount.classList.remove("pop"); void mbCount.offsetWidth; mbCount.classList.add("pop");
+        await mbWait(900);
+      }
+      mbCount.textContent = "";
+      const flash = document.getElementById("mbFlash");
+      flash.classList.remove("on"); void flash.offsetWidth; flash.classList.add("on");
+      mbClick();
+      mbPhotos[mbShot] = mbCapture();
+      await mbWait(1100);
+      mbBusy = false;
+      if (mbShot < mbShots.length - 1) mbLoadShot(mbShot + 1);
+      else await mbFinish();
+    });
+
+    function mbLoadImage(src) {
+      return new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = src; });
+    }
+
+    async function mbBuildStrip() {
+      const W = 1080, H = 1920, c = document.createElement("canvas");
+      c.width = W; c.height = H;
+      const ctx = c.getContext("2d");
+      try { await document.fonts.load("100px Anton"); } catch (e) {}
+      // background + halftone
+      const bg = ctx.createRadialGradient(W / 2, H * .35, 0, W / 2, H * .35, H * .8);
+      bg.addColorStop(0, "#0b1a44"); bg.addColorStop(.55, "#050a1c"); bg.addColorStop(1, "#020308");
+      ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = "rgba(91,140,255,.16)";
+      for (let y = 0; y < H; y += 10) for (let x = (y / 10) % 2 ? 5 : 0; x < W; x += 10) { ctx.beginPath(); ctx.arc(x, y, 1.3, 0, 6.283); ctx.fill(); }
+      // header
+      ctx.textBaseline = "alphabetic"; ctx.textAlign = "center";
+      ctx.font = "400 150px Anton, Impact, sans-serif";
+      ctx.fillStyle = "#2f6bff"; ctx.fillText("MOGAMBO × YOU", W / 2 + 7, 215);
+      ctx.fillStyle = "#ffffff"; ctx.fillText("MOGAMBO × YOU", W / 2, 208);
+      // three rows: Mogambo left, you right
+      const cell = 440, gap = 50, left = (W - cell * 2 - gap) / 2, top0 = 290, rowGap = 56;
+      for (let i = 0; i < mbShots.length; i++) {
+        const y = top0 + i * (cell + rowGap);
+        const mog = await mbLoadImage(mbShots[i].img);
+        const ms = Math.min(mog.naturalWidth, mog.naturalHeight);
+        const cells = [
+          { x: left, draw: () => ctx.drawImage(mog, (mog.naturalWidth - ms) / 2, 0, ms, ms, left, y, cell, cell), tag: "MOGAMBO", tilt: -0.025 },
+          { x: left + cell + gap, draw: () => ctx.drawImage(mbPhotos[i], 0, 0, 1080, 1080, left + cell + gap, y, cell, cell), tag: "YOU", tilt: 0.025 }
+        ];
+        for (const cl of cells) {
+          ctx.save();
+          ctx.translate(cl.x + cell / 2, y + cell / 2); ctx.rotate(cl.tilt); ctx.translate(-(cl.x + cell / 2), -(y + cell / 2));
+          ctx.fillStyle = "#1b3fd1"; ctx.fillRect(cl.x + 12, y + 12, cell, cell);       // hard offset shadow
+          cl.draw();
+          ctx.lineWidth = 5; ctx.strokeStyle = "#2f6bff"; ctx.strokeRect(cl.x, y, cell, cell);
+          ctx.font = "700 24px Arial, sans-serif"; ctx.textAlign = "left";
+          const tw = ctx.measureText(cl.tag).width;
+          ctx.fillStyle = "#2f6bff"; ctx.fillRect(cl.x, y + 22, tw + 24, 40);
+          ctx.fillStyle = "#ffffff"; ctx.fillText(cl.tag, cl.x + 12, y + 51);
+          ctx.restore();
+        }
+      }
+      // footer
+      const d = new Date(), dd = String(d.getDate()).padStart(2, "0"), mm = String(d.getMonth() + 1).padStart(2, "0");
+      ctx.textAlign = "center"; ctx.fillStyle = "#9dbbff";
+      ctx.font = "700 30px Arial, sans-serif";
+      ctx.fillText("MR. INDIA AR  ·  " + dd + "." + mm + "." + d.getFullYear(), W / 2, H - 60);
+      return c;
+    }
+
+    async function mbFinish() {
+      mbStopCamera();
+      const strip = await mbBuildStrip();
+      mbBlob = await new Promise(r => strip.toBlob(r, "image/jpeg", 0.9));
+      if (mbStrip.dataset.url) URL.revokeObjectURL(mbStrip.dataset.url);
+      mbStrip.dataset.url = URL.createObjectURL(mbBlob);
+      mbStrip.src = mbStrip.dataset.url;
+      mbStrip.classList.remove("print");
+      mbShow("mbResult");
+      requestAnimationFrame(() => requestAnimationFrame(() => mbStrip.classList.add("print")));
+    }
+
+    function mbDownload() {
+      if (!mbBlob) return;
+      const a = document.createElement("a");
+      a.href = mbStrip.dataset.url; a.download = "mogambo-x-you.jpg";
+      document.body.appendChild(a); a.click(); a.remove();
+    }
+
+    document.getElementById("mbShare").addEventListener("click", async () => {
+      if (!mbBlob) return;
+      const file = new File([mbBlob], "mogambo-x-you.jpg", { type: "image/jpeg" });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        try { await navigator.share({ files: [file], text: "Me × Mogambo · Mr. India AR" }); }
+        catch (e) { if (e.name !== "AbortError") mbDownload(); }
+      } else {
+        mbDownload();   // phones that can't share files: save it, then send from the gallery
+      }
+    });
+    document.getElementById("mbSave").addEventListener("click", mbDownload);
+
+    document.getElementById("mbStart").addEventListener("click", async () => {
+      const btn = document.getElementById("mbStart");
+      btn.disabled = true;
+      try {
+        await mbStartCamera();
+        mbPhotos = [];
+        mbLoadShot(0);
+        mbShow("mbShoot");
+      } catch (e) {
+        console.error("PHOTOBOOTH CAMERA ERROR:", e);
+        document.getElementById("mbError").style.display = "block";
+      }
+      btn.disabled = false;
+    });
+
+    document.getElementById("mbRetake").addEventListener("click", async () => {
+      try {
+        await mbStartCamera();
+        mbPhotos = [];
+        mbLoadShot(0);
+        mbShow("mbShoot");
+      } catch (e) {
+        mbShow("mbIntro");
+        document.getElementById("mbError").style.display = "block";
+      }
+    });
+
+    async function closeMogamboBooth() {
+      if (!boothOpen) return;
+      mbStopCamera();
+      mbBusy = false;
+      mogamboBooth.classList.remove("active");
+      mogamboBooth.setAttribute("aria-hidden", "true");
+      boothOpen = false;
+      message.style.display = "block";
+      message.textContent = "SCAN THE MR. INDIA POSTER";
+      if (mbArStopped) {
+        mbArStopped = false;
+        const arSystem = scene.systems && scene.systems["mindar-image-system"];
+        try { if (arSystem) await arSystem.start(); } catch (e) { console.error("AR RESTART:", e); message.textContent = "CAMERA ERROR - CHECK PERMISSIONS"; }
+      }
+    }
+    document.getElementById("mbClose").addEventListener("click", closeMogamboBooth);
+
     // POSTER CLICK DETECTION (raycast against the invisible hitboxes)
 
     function installDirectClickDetection() {
@@ -1567,7 +1919,8 @@
 
         const srideviMesh = sridevi.getObject3D("mesh");
         const anilMesh = anil.getObject3D("mesh");
-        if (!srideviMesh || !anilMesh) {
+        const mogamboMesh = mogambo.getObject3D("mesh");
+        if (!srideviMesh || !anilMesh || !mogamboMesh) {
           requestAnimationFrame(tryInstall);
           return;
         }
@@ -1587,7 +1940,7 @@
         };
 
         const onTap = event => {
-          if (menuOpen || videoOpen || anilProfileOpen || switchingCamera || !targetVisible) return;
+          if (menuOpen || videoOpen || anilProfileOpen || boothOpen || switchingCamera || !targetVisible) return;
 
           // Ignore taps on buttons / links
           if (event.target && event.target.closest &&
@@ -1605,15 +1958,18 @@
           scene.camera.updateMatrixWorld(true);
           srideviMesh.updateMatrixWorld(true);
           anilMesh.updateMatrixWorld(true);
+          mogamboMesh.updateMatrixWorld(true);
           raycaster.setFromCamera(pointer, scene.camera);
 
-          const hitS = raycaster.intersectObject(srideviMesh, true)[0];
-          const hitA = raycaster.intersectObject(anilMesh, true)[0];
-          if (!hitS && !hitA) return;
+          const hits = [
+            { hit: raycaster.intersectObject(srideviMesh, true)[0], open: openSridevi },
+            { hit: raycaster.intersectObject(anilMesh, true)[0], open: selectAnil },   // his story starts straight away
+            { hit: raycaster.intersectObject(mogamboMesh, true)[0], open: openMogamboBooth }
+          ].filter(h => h.hit).sort((a, b) => a.hit.distance - b.hit.distance);
+          if (!hits.length) return;
 
           swallowGhostClick();
-          if (hitS && (!hitA || hitS.distance <= hitA.distance)) openSridevi();
-          else selectAnil();   // tap Anil: his story starts straight away (no character card)
+          hits[0].open();
         };
 
         document.addEventListener("pointerup", onTap, false);
