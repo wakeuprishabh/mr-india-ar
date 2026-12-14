@@ -165,11 +165,12 @@
     .bg-judge.show { animation: bgJudge .55s ease-out both; }
     .bg-judge.good { color: #f3b6d0; } .bg-judge.miss { color: #a99d91; font-size: 20px; }
     @keyframes bgJudge { 0% { opacity: 0; transform: translate(-50%, 8px) scale(.8); } 25% { opacity: 1; transform: translate(-50%, 0) scale(1.05); } 100% { opacity: 0; transform: translate(-50%, -14px) scale(1); } }
-    .bg-hint { position: absolute; left: 0; right: 0; top: 46%; text-align: center; font: 800 24px/1.1 var(--sans); letter-spacing: -.6px; color: #fdf8e3; text-shadow: 0 2px 14px rgba(0,0,0,.7); pointer-events: none; transition: opacity .4s; }
+    .bg-hint { position: absolute; left: 0; right: 0; top: 46%; text-align: center; font: 800 24px/1.1 var(--sans); letter-spacing: -.6px; color: #fdf8e3; text-shadow: 0 2px 14px rgba(0,0,0,.7); pointer-events: none; transition: opacity .8s; }
     .bg-hint small { display: block; margin-top: 6px; font: 500 14px/1.2 var(--sans); letter-spacing: 0; opacity: .85; }
     .bg-hint.gone { opacity: 0; }
     .bg-result { position: absolute; inset: 0; display: none; place-items: center; background: rgba(10,6,12,.72); pointer-events: auto; z-index: 3; }
     .bg-result.show { display: grid; }
+    #videoScreen:has(.bg-result.show) #pauseSrideviVideo { display: none !important; }
     .bg-card { width: min(320px, 86vw); padding: 26px 24px 22px; border-radius: 20px; background: #fdf8e3; border: 4px solid #3a1150; color: #3a1150; text-align: center;
       box-shadow: 0 20px 50px rgba(0,0,0,.5); animation: bgCard .45s cubic-bezier(.2,1.3,.4,1) both; }
     @keyframes bgCard { from { transform: translateY(30px) scale(.94); opacity: 0; } to { transform: none; opacity: 1; } }
@@ -178,6 +179,10 @@
     .bg-card .stars { margin: 6px 0 10px; font-size: 22px; letter-spacing: 4px; }
     .bg-card .stars i { font-style: normal; opacity: .2; } .bg-card .stars i.on { opacity: 1; }
     .bg-card p { margin: 0 0 4px; font: 500 14px/1.4 var(--sans); }
+    .bg-card .bg-note { margin: 12px 0 0; padding: 10px 12px; border-radius: 10px; background: #efe4ec; text-align: left; font: 400 13px/1.4 var(--sans); color: #3a1150; }
+    .bg-card .bg-note .bg-note2 { display: block; margin-top: 6px; padding-top: 6px; border-top: 1px solid rgba(58,17,80,.15); }
+    .bg-card .bg-note-pic { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; margin-bottom: 8px; }
+    .bg-card .bg-note b { display: block; margin-bottom: 2px; font-weight: 700; color: #b4234f; }
     .bg-card .row { display: flex; justify-content: center; gap: 14px; margin: 12px 0 18px; font: 600 12px/1 var(--sans); color: #6b4a7e; }
     .bg-card .row b { display: block; margin-bottom: 4px; font: 800 18px/1 var(--sans); color: #3a1150; }
     .bg-card button { display: block; width: 100%; margin-top: 8px; padding: 13px; border-radius: 999px; border: 2px solid #3a1150; cursor: pointer; font: 600 14.5px/1 var(--sans); }
@@ -1375,6 +1380,7 @@
         <small>HAWA HAWAI LEVEL</small><h3 id="bgLevel"></h3>
         <div class="stars" id="bgStars"><i>★</i><i>★</i><i>★</i></div>
         <p id="bgLine"></p>
+        <p class="bg-note"><img class="bg-note-pic" src="./hawa-dancers.jpg" alt="The dancers in Hawa Hawai" onerror="this.remove()"><b>Look back at the dancers.</b> Their skin was darkened and they wore Afro wigs. That's blackface: Black features worn as a costume.<span class="bg-note2">Why it matters: it turns real people into a joke, and feeds the colourism that still treats darker skin as lesser.</span></p>
         <div class="row"><span><b id="bgP">0</b>perfect</span><span><b id="bgG">0</b>good</span><span><b id="bgM">0</b>missed</span></div>
         <button class="again" id="bgAgain">play again ↺</button>
         <button class="leave" id="bgLeave">back to the tickets</button>
@@ -2302,12 +2308,12 @@
 
     // HAWA HAWAI BEAT GAME: stars fall on the song's beats (timings measured from sridevivideo.mp4)
     const BG_CHART = [[2.345,0],[2.74,2],[3.158,2],[3.553,1],[3.947,0],[4.365,1],[4.83,2],[5.271,0],[5.735,0],[6.153,2],[6.594,2],[7.012,1],[7.477,0],[7.895,0],[8.359,1],[8.777,2],[9.218,2],[9.66,1],[10.124,0],[10.542,1],[10.983,2],[11.401,2],[11.865,1],[12.307,0],[12.748,2],[13.166,1],[13.584,0],[14.002,1],[14.443,1],[14.954,2],[15.395,0],[15.836,0],[16.277,2],[16.718,2],[17.16,1],[17.554,1],[17.972,0],[18.413,1],[18.831,0],[19.226,0],[19.644,2],[20.085,1],[20.503,0],[20.968,1],[21.409,0],[21.827,1],[22.245,0],[22.709,0],[23.127,2],[23.568,2],[23.986,1],[24.451,2],[24.892,0],[25.333,1],[25.751,2],[26.192,0],[26.633,0],[27.074,1],[27.492,1],[27.934,2],[28.375,2],[28.816,1],[29.257,2],[29.698,0],[30.116,1],[30.557,0],[30.999,1],[31.463,0],[31.881,2],[32.299,2],[32.717,1],[33.158,0],[33.599,0],[34.04,0],[34.505,2],[34.992,0],[35.434,2],[35.828,2],[36.223,1],[36.664,0],[37.129,1],[37.547,0],[37.965,0],[38.429,2],[38.87,2],[39.288,1],[39.706,1],[40.147,0],[40.588,1],[41.03,0],[41.448,1],[41.889,2],[42.33,1]];   // [seconds, lane]
-    const BG_FALL = 1.5, BG_PERFECT = .09, BG_GOOD = .19;
+    const BG_FALL = 1.5, BG_PERFECT = .09, BG_GOOD = .19, BG_END = 15.4;   // the game stops here (keeps it short)
     const bgLanes = document.getElementById("bgLanes"), bgLaneEls = [...bgLanes.querySelectorAll(".bg-lane")];
     const bgJudge = document.getElementById("bgJudge"), bgHint = document.getElementById("bgHint"), bgResult = document.getElementById("bgResult");
     let bg = null, bgRaf = 0, bgCtx = null;
     const BG_STAR_SVG = '<svg viewBox="0 0 24 24"><path d="M12 1.8l3 6.8 7.4.7-5.6 4.9 1.7 7.3L12 17.7l-6.5 3.8 1.7-7.3-5.6-4.9 7.4-.7z"/></svg>';
-    function bgNew() { return { notes: BG_CHART.map(([t, l]) => ({ t, l, el: null, state: 0 })), score: 0, combo: 0, best: 0, p: 0, g: 0, m: 0, over: false }; }
+    function bgNew() { return { notes: BG_CHART.filter(([t]) => t < BG_END - .3).map(([t, l]) => ({ t, l, el: null, state: 0 })), score: 0, combo: 0, best: 0, p: 0, g: 0, m: 0, over: false }; }
     function bgStart() {
       bgStop(); bg = bgNew();
       document.getElementById("bgScore").textContent = "0"; document.getElementById("bgCombo").textContent = "0";
@@ -2323,7 +2329,8 @@
       bgRaf = requestAnimationFrame(bgLoop);
       if (!bg || currentExperience !== "sridevi" || !videoOpen) return;
       const now = video.currentTime, H = bgLanes.clientHeight, hitY = H - 40 - 29;
-      if (now > 1.6) bgHint.classList.add("gone");
+      if (!bg.over && now >= BG_END) { video.pause(); bgFinish(); return; }
+      if (now > 5) bgHint.classList.add("gone");   // the "how to play" text stays for 5 seconds
       for (const n of bg.notes) {
         if (n.state === 2) continue;
         const dt = n.t - now;
