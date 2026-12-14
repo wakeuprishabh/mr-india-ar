@@ -367,6 +367,26 @@
     .mag-modal-inner img,.mag-modal-inner video{display:block;width:100%;max-height:75vh;object-fit:contain;background:#000}
     #closeMagModal{position:absolute;right:8px;top:8px;z-index:3;background:#ff83c5;color:#000;border:0;padding:9px 12px;font-weight:bold;cursor:pointer}
     #magModalCaption{color:#ff9bd1;letter-spacing:1px;font-size:12px;padding:9px 2px 0}
+    .mag-inline-video{position:absolute;z-index:5;right:5%;bottom:7%;width:42%;height:27%;background:#000;border:3px solid #ff83c5;box-shadow:8px 8px 0 #e83c98;overflow:hidden}
+    .mag-inline-video video{width:100%;height:100%;display:block;object-fit:cover;background:#000}
+    .mag-inline-video .inline-play{position:absolute;inset:0;margin:auto;width:76px;height:76px;border:3px solid #fff;border-radius:50%;background:#ff35a6;color:#080008;font-size:30px;font-weight:900;cursor:pointer;box-shadow:0 0 0 8px #ff35a655;display:grid;place-items:center}
+    .mag-inline-video.playing .inline-play{width:48px;height:48px;font-size:19px;opacity:.88}
+    .mag-inline-video .inline-label{position:absolute;left:10px;top:8px;background:#ff83c5;color:#080008;padding:5px 8px;font-size:11px;font-weight:900;letter-spacing:1px;pointer-events:none}
+    .mag-inline-video .inline-progress{position:absolute;left:0;right:0;bottom:0;height:5px;background:#ffffff55}
+    .mag-inline-video .inline-progress span{display:block;width:0;height:100%;background:#ff35a6}
+    .spread-three .mag-inline-video{right:5%;bottom:20%;width:47%;height:29%}
+    .film-buttons{right:5%;bottom:7%;max-width:50%;}
+    .film-buttons button{font-size:12px;padding:12px 14px}
+    .quiz-launch{position:absolute;left:6%;bottom:8%;z-index:6;background:#ff35a6;color:#080008;border:0;padding:16px 22px;font-family:Impact,'Arial Black',sans-serif;font-size:clamp(20px,3vw,32px);letter-spacing:1px;box-shadow:6px 6px 0 #fff;cursor:pointer;transform:rotate(-3deg)}
+    .quiz-launch:hover{transform:rotate(0) scale(1.06)}
+    #magQuiz{position:absolute;inset:0;z-index:8;background:#050505f5;display:none;align-items:center;justify-content:center;padding:25px}
+    .mag-quiz-card{width:min(760px,94%);min-height:68%;display:flex;flex-direction:column;justify-content:center;text-align:left;border:5px solid #ff35a6;padding:clamp(24px,5vw,60px);background:radial-gradient(circle at 85% 15%,#541039,#10070e 55%);box-shadow:14px 14px 0 #fff}
+    .mag-quiz-card h3{font-size:clamp(46px,8vw,94px);line-height:.85;margin:0 0 22px;color:#ff83c5;text-shadow:5px 5px #fff}
+    .mag-quiz-card p{font-size:clamp(22px,3vw,34px);max-width:none;margin:0 0 22px;color:#fff}
+    .mag-quiz-card button{display:inline-block;width:100%;margin:7px 0;padding:clamp(14px,2vw,20px);font-size:clamp(17px,2.4vw,25px);text-align:left;background:#ff83c5;color:#090509;border:0;font-weight:900;cursor:pointer}
+    .mag-quiz-card button:hover{background:#fff;transform:translateX(8px)}
+    #magQuizResult{min-height:32px;color:#fff;font-size:20px;font-weight:bold;padding:8px 0}
+    @media(max-width:650px){.mag-inline-video{right:4%;bottom:5%;width:49%;height:24%}.mag-inline-video .inline-play{width:55px;height:55px}.spread-three .mag-inline-video{bottom:23%;width:50%;height:23%}.quiz-launch{left:5%;bottom:5%;font-size:21px;padding:12px 15px}.film-buttons{bottom:5%;right:4%;max-width:48%}}
     #magQuiz{position:absolute;inset:0;z-index:8;background:#080608ed;display:none;align-items:center;justify-content:center;padding:25px}
     #magQuiz.active{display:flex}
     .mag-quiz-card{width:min(440px,100%);text-align:center;border:2px solid #ff83c5;padding:25px;background:#120811}
@@ -409,41 +429,41 @@
     <div class="mag-book" id="magBook">
       <article class="mag-page mag-cover active" data-page="0">
         <div class="eyebrow">SPECIAL EDITION · THE SCREEN LEGEND</div>
-        <div class="cover-photo"><img src="./sridevi-mag-cover.jpg" alt="Sridevi cover portrait" onerror="this.style.opacity='.12'"></div>
+        <div class="cover-photo"><img src="https://youandi.imagibyte.sortdcdn.net/wp-content/uploads/2018/03/Chandni-sridevi.jpg?quality=80&type=webp" alt="Sridevi cover portrait" onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg,#171017,#f04aa5)'"></div>
         <h2>THE<br>SRIDEVI<br>ISSUE</h2><div class="cover-stamp">A STAR. A STYLE. A LEGACY.</div><div class="page-no">COVER</div>
       </article>
       <article class="mag-page spread-one" data-page="1">
         <div class="eyebrow">01 / THE BEGINNING</div>
-        <div class="mag-photo big-photo"><img src="./sridevi-childhood-1.jpg" alt="Young Sridevi" data-caption="A young performer, already finding her place on screen." onerror="this.style.opacity='.12'"></div>
+        <div class="mag-photo big-photo"><img src="https://2.bp.blogspot.com/-e4eVXqJphBw/WsdJxWvT6fI/AAAAAAAA7M0/l0dhoV_NK4YexPH44udwN5ZwXu_02xyuwCLcBGAs/s1600/tumblr_p6mi4oLxIR1uqguqmo1_1280.jpg" alt="Young Sridevi" data-caption="A young performer, already finding her place on screen." onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg,#171017,#f04aa5)'"></div>
         <h2>THE<br>FIRST<br>FRAME.</h2><p>Every icon has a beginning.</p>
-        <div class="mag-photo small-photo"><img src="./sridevi-childhood-2.jpg" alt="Sridevi early career" data-caption="From child artist to leading performer." onerror="this.style.opacity='.12'"></div>
+        <div class="mag-photo small-photo"><img src="https://static.abplive.com/wp-content/uploads/2018/12/08085153/5c0b8629a416fsrii.jpg?impolicy=abp_cdn&imwidth=380" alt="Sridevi early career" data-caption="From child artist to leading performer." onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg,#171017,#f04aa5)'"></div>
         <span class="mag-caption" style="left:5%;bottom:8%">ARCHIVE / 01</span>
-        <button class="mag-action" style="position:absolute;right:7%;bottom:9%" data-video="./sridevi-story-clip1.mp4">▶ WATCH CLIP</button><div class="page-no">01</div>
+        <div class="mag-inline-video" data-inline-player><video preload="metadata" playsinline src="./sridevi-story-clip1.mp4"></video><span class="inline-label">EARLY YEARS · VIDEO</span><button class="inline-play" aria-label="Play video">▶</button><div class="inline-progress"><span></span></div></div><div class="page-no">01</div>
       </article>
       <article class="mag-page spread-two" data-page="2">
         <div class="eyebrow">02 / THE RISE</div>
         <h2>TOO<br>BIG TO<br>IGNORE.</h2>
-        <div class="mag-photo big-photo"><img src="./sridevi-rise.jpg" alt="Sridevi in her rising years" data-caption="A screen presence that could not be ignored." onerror="this.style.opacity='.12'"></div>
-        <div class="mag-photo small-photo"><img src="./sridevi-dance.jpg" alt="Sridevi dance performance" data-caption="The expressions. The movement. The star power." onerror="this.style.opacity='.12'"></div>
-        <button class="mag-action" style="position:absolute;left:6%;bottom:9%" data-video="./sridevi-story-clip2.mp4">▶ PLAY PERFORMANCE</button><div class="page-no">02</div>
+        <div class="mag-photo big-photo"><img src="https://2.bp.blogspot.com/-jUlHW4rrbdk/Wripwkd28AI/AAAAAAAA7EM/XV536tcTW1EJojIzeJeIoNQWJ3OEtwmtgCLcBGAs/s1600/tumblr_p608rn2KnM1uqguqmo1_1280.jpg" alt="Sridevi in her rising years" data-caption="A screen presence that could not be ignored." onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg,#171017,#f04aa5)'"></div>
+        <div class="mag-photo small-photo"><img src="https://cf-img-a-in.tosshub.com/sites/visualstory/wp/2025/08/Hawa-HawaiITG-1755071309878.png?size=%2A%3A900" alt="Sridevi dance performance" data-caption="The expressions. The movement. The star power." onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg,#171017,#f04aa5)'"></div>
+        <div class="mag-inline-video" data-inline-player style="left:6%;right:auto"><video preload="metadata" playsinline src="./sridevi-story-clip2.mp4"></video><span class="inline-label">THE RISE · VIDEO</span><button class="inline-play" aria-label="Play video">▶</button><div class="inline-progress"><span></span></div></div><div class="page-no">02</div>
       </article>
       <article class="mag-page spread-three" data-page="3">
         <div class="eyebrow">03 / THE ICON</div>
-        <div class="mag-photo big-photo"><img src="./sridevi-mr-india.jpg" alt="Sridevi in Mr India" data-caption="Hawa Hawai — one of her most unforgettable screen moments." onerror="this.style.opacity='.12'"></div>
+        <div class="mag-photo big-photo"><img src="https://cdn.wionews.com/sites/default/files/2018/09/12/42156-sridevi%25252520hawa%25252520hawai-20180225060929.jpg" alt="Sridevi in Mr India" data-caption="Hawa Hawai — one of her most unforgettable screen moments." onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg,#171017,#f04aa5)'"></div>
         <h2>SHE<br>WAS THE<br>MOMENT.</h2>
-        <div class="film-buttons"><button onclick="document.getElementById('magQuiz').classList.add('active')">QUIZ ✦</button><button data-video="./sridevi-hawa-hawai-clip.mp4">HAWA HAWAI ▶</button><button data-video="./sridevi-chandni-clip.mp4">CHANDNI ▶</button><button data-video="./sridevi-nagina-clip.mp4">NAGINA ▶</button></div>
+        <div class="mag-inline-video" data-inline-player><video preload="metadata" playsinline src="./sridevi-hawa-hawai-clip.mp4"></video><span class="inline-label">HAWA HAWAI · PLAY</span><button class="inline-play" aria-label="Play video">▶</button><div class="inline-progress"><span></span></div></div><div class="film-buttons"><button data-film-src="./sridevi-hawa-hawai-clip.mp4">HAWA HAWAI</button><button data-film-src="./sridevi-chandni-clip.mp4">CHANDNI</button><button data-film-src="./sridevi-nagina-clip.mp4">NAGINA</button></div><button class="quiz-launch" id="openMagQuiz">✦ TAKE THE MOVIE QUIZ</button>
         <div class="page-no">03</div>
       </article>
       <article class="mag-page spread-four" data-page="4">
         <div class="eyebrow">04 / THE COMEBACK</div>
         <h2>NEW<br>CHAPTER.<br>SAME<br>MAGIC.</h2>
-        <div class="mag-photo big-photo"><img src="./sridevi-english-vinglish.jpg" alt="Sridevi in English Vinglish" data-caption="English Vinglish — a return that moved a new generation." onerror="this.style.opacity='.12'"></div>
-        <div class="mag-photo small-photo"><img src="./sridevi-mom.jpg" alt="Sridevi in Mom" data-caption="Mom — a powerful later performance." onerror="this.style.opacity='.12'"></div>
-        <button class="mag-action" style="position:absolute;left:7%;bottom:9%" data-video="./sridevi-comeback-clip.mp4">▶ REVISIT THE COMEBACK</button><div class="page-no">04</div>
+        <div class="mag-photo big-photo"><img src="https://thefederal.com/h-upload/2024/03/29/437469-englishvinglish1.jpg" alt="Sridevi in English Vinglish" data-caption="English Vinglish — a return that moved a new generation." onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg,#171017,#f04aa5)'"></div>
+        <div class="mag-photo small-photo"><img src="https://images.indianexpress.com/2017/07/sridevi-mom-759.jpg" alt="Sridevi in Mom" data-caption="Mom — a powerful later performance." onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg,#171017,#f04aa5)'"></div>
+        <div class="mag-inline-video" data-inline-player style="left:5%;right:auto"><video preload="metadata" playsinline src="./sridevi-comeback-clip.mp4"></video><span class="inline-label">THE COMEBACK · VIDEO</span><button class="inline-play" aria-label="Play video">▶</button><div class="inline-progress"><span></span></div></div><div class="page-no">04</div>
       </article>
       <article class="mag-page spread-five" data-page="5">
         <div class="eyebrow">05 / THE LEGACY</div>
-        <div class="mag-photo big-photo"><img src="./sridevi-tribute.jpg" alt="Sridevi portrait" data-caption="Forever remembered. Forever on screen." onerror="this.style.opacity='.12'"></div>
+        <div class="mag-photo big-photo"><img src="https://fridaymoviezblog.wordpress.com/wp-content/uploads/2014/09/sridevi.jpg?w=812" alt="Sridevi portrait" data-caption="Forever remembered. Forever on screen." onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg,#171017,#f04aa5)'"></div>
         <h2>THE<br>END?<br>NEVER.</h2><p>Some stars never leave the screen.</p>
         <button class="mag-action" id="magFinale">✦ LEAVE A TRIBUTE</button><div class="page-no">05</div>
       </article>
@@ -752,6 +772,31 @@
     document.getElementById("closeMagModal").addEventListener("click", closeMagMedia);
     magMediaModal.addEventListener("click", e => { if (e.target === magMediaModal) closeMagMedia(); });
     magazine.querySelectorAll("[data-video]").forEach(button => button.addEventListener("click", () => openMagVideo(button.dataset.video)));
+    magazine.querySelectorAll("[data-inline-player]").forEach(player => {
+      const clip = player.querySelector("video");
+      const playButton = player.querySelector(".inline-play");
+      const progress = player.querySelector(".inline-progress span");
+      playButton.addEventListener("click", async () => {
+        if (clip.paused) {
+          try { await clip.play(); } catch (error) { playButton.textContent = "!"; }
+        } else { clip.pause(); }
+      });
+      clip.addEventListener("play", () => { player.classList.add("playing"); playButton.textContent = "Ⅱ"; });
+      clip.addEventListener("pause", () => { player.classList.remove("playing"); playButton.textContent = "▶"; });
+      clip.addEventListener("ended", () => { player.classList.remove("playing"); playButton.textContent = "↻"; });
+      clip.addEventListener("timeupdate", () => { progress.style.width = clip.duration ? (clip.currentTime / clip.duration * 100) + "%" : "0%"; });
+      playButton.addEventListener("click", () => { if (clip.ended) { clip.currentTime = 0; clip.play().catch(() => {}); } });
+    });
+    document.querySelectorAll("[data-film-src]").forEach(button => button.addEventListener("click", () => {
+      const player = document.querySelector(".spread-three [data-inline-player]");
+      const clip = player.querySelector("video");
+      clip.pause(); clip.src = button.dataset.filmSrc; clip.load();
+      player.querySelector(".inline-label").textContent = button.textContent + " · PLAY";
+      player.querySelector(".inline-play").textContent = "▶";
+      player.classList.remove("playing");
+    }));
+    document.getElementById("openMagQuiz").addEventListener("click", () => document.getElementById("magQuiz").classList.add("active"));
+
     magazine.querySelectorAll(".mag-page img").forEach(img => img.addEventListener("click", () => {
       magModalVideo.pause(); magModalVideo.style.display = "none"; magModalImage.src = img.src;
       magModalImage.style.display = "block"; magModalCaption.textContent = img.dataset.caption || img.alt;
@@ -1125,5 +1170,6 @@
     });
   </script>
 
+  <!-- Editorial image sources: ABP Live, WION, India Today, The Federal, Indian Express, Friday Moviez, You & I, and Sridevi fan archive. Check reuse permissions before public/commercial publication. -->
 </body>
 </html>
