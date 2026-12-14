@@ -134,7 +134,7 @@
     }
 
     #exitSrideviExperience {
-      display: none; position: absolute; bottom: 24px; left: 24px; z-index: 115;
+      display: none; position: absolute; bottom: 24px; left: 24px; z-index: 125;
       background: rgba(0,0,0,.82); color: #fff;
       border: 1px solid rgba(255,212,71,.85); padding: 12px 20px; border-radius: 25px;
       font-family: 'Archivo Narrow', 'Helvetica Neue', Arial, sans-serif;
@@ -277,7 +277,68 @@
     }
 
     /* ANIL MODE: no pause button / footnote on his videos */
-    #videoScreen.active.anil-mode #pauseSrideviVideo,
+    #videoScreen.active.anil-mode #pauseSrideviVideo { display: none; }
+
+    /* ARUN'S INVISIBILITY WATCH: the viewer presses it, like Arun does in the film */
+    #arunWatch {
+      position: absolute; inset: 0; z-index: 121; display: none;
+      flex-direction: column; align-items: center; justify-content: center; gap: 62px;
+      background: radial-gradient(circle at 50% 52%, rgba(0,0,0,.15) 0, rgba(0,0,0,.72) 70%);
+      opacity: 0; transition: opacity .45s ease;
+    }
+    #arunWatch.visible { display: flex; }
+    #arunWatch.shown { opacity: 1; }
+    .aw-label {
+      color: #FFD447; font-family: 'Archivo Narrow', Arial, sans-serif; font-weight: 600;
+      font-size: 13px; letter-spacing: 3.5px; text-transform: uppercase; text-align: center;
+      text-shadow: 0 0 14px rgba(0,0,0,.9), 0 0 10px rgba(255,212,71,.35); padding: 0 20px;
+    }
+    #arunWatch[data-mode="appear"] .aw-label { color: #ff7a84; text-shadow: 0 0 14px rgba(0,0,0,.9), 0 0 12px rgba(255,40,60,.5); }
+    #arunWatchBtn {
+      position: relative; width: 132px; height: 132px; padding: 0; border: 0; border-radius: 50%;
+      background: none; cursor: pointer; touch-action: manipulation;
+      animation: awBob 2.4s ease-in-out infinite;
+    }
+    @keyframes awBob { 50% { transform: translateY(-5px); } }
+    .aw-strap { position: absolute; left: 50%; top: -34px; bottom: -34px; width: 58px; transform: translateX(-50%);
+      background: linear-gradient(90deg,#1b130c,#3a2816 30%,#2a1c0f 70%,#140d07); border-radius: 10px; z-index: 0;
+      box-shadow: inset 0 0 8px #000; }
+    .aw-bezel { position: absolute; inset: 0; border-radius: 50%; z-index: 1;
+      background: conic-gradient(from 20deg,#7a5a14,#f6d77a,#a37a1c,#ffe9a3,#8a6516,#f2cf6b,#7a5a14);
+      box-shadow: 0 10px 26px rgba(0,0,0,.7), 0 0 0 2px #3b2a08, inset 0 0 6px rgba(0,0,0,.6); }
+    .aw-glass { position: absolute; inset: 11px; border-radius: 50%; overflow: hidden;
+      background: radial-gradient(circle at 38% 30%, #3a3434 0, #121012 45%, #050405 100%);
+      box-shadow: inset 0 0 14px #000, inset 0 0 0 2px #2a2108; }
+    .aw-glass:after { content: ""; position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
+      background: linear-gradient(140deg, rgba(255,255,255,.22) 0, rgba(255,255,255,0) 38%); }
+    .aw-led { position: absolute; left: 50%; top: 50%; width: 9px; height: 9px; margin: -4.5px; border-radius: 50%;
+      background: var(--c); transform: rotate(var(--a)) translateY(-40px);
+      box-shadow: 0 0 6px var(--c), 0 0 12px var(--c); opacity: .35;
+      animation: awBlink 1.6s ease-in-out infinite; animation-delay: var(--d); }
+    @keyframes awBlink { 50% { opacity: 1; } }
+    .aw-core { position: absolute; left: 50%; top: 50%; width: 30px; height: 30px; margin: -15px; border-radius: 50%;
+      background: radial-gradient(circle, #ff8a8a 0, #e01020 45%, #5a0008 100%);
+      box-shadow: 0 0 14px rgba(255,20,40,.75); animation: awCore 1.6s ease-in-out infinite; }
+    @keyframes awCore { 50% { box-shadow: 0 0 26px rgba(255,20,40,1), 0 0 50px rgba(255,20,40,.5); } }
+    .aw-crown { position: absolute; right: -11px; top: 50%; width: 14px; height: 24px; margin-top: -12px; z-index: 0;
+      border-radius: 3px; background: repeating-linear-gradient(0deg,#b88a24 0 2px,#ffe08a 2px 4px); box-shadow: 0 0 4px #000; }
+    .aw-ring { position: absolute; inset: -6px; border-radius: 50%; border: 2px solid rgba(255,212,71,.75); z-index: 2;
+      pointer-events: none; animation: awRing 1.8s ease-out infinite; }
+    #arunWatch[data-mode="appear"] .aw-ring { border-color: rgba(255,60,80,.8); }
+    @keyframes awRing { from { transform: scale(1); opacity: .9; } to { transform: scale(1.55); opacity: 0; } }
+    /* pressed: LEDs chase, core blazes, watch punches forward */
+    #arunWatch.firing #arunWatchBtn { animation: awPress .7s cubic-bezier(.3,1.6,.4,1) forwards; }
+    @keyframes awPress { 0% { transform: scale(1); } 25% { transform: scale(.9); } 100% { transform: scale(1.35); opacity: 0; } }
+    #arunWatch.firing .aw-led { opacity: 1; animation: awChase .28s linear infinite; animation-delay: calc(var(--i) * -0.023s); }
+    @keyframes awChase { 0%,60% { opacity: .2; } 30% { opacity: 1; } }
+    #arunWatch.firing .aw-core { animation: none; background: radial-gradient(circle,#fff 0,#ff4a5a 40%,#c00010 100%);
+      box-shadow: 0 0 40px #ff2030, 0 0 90px rgba(255,20,40,.8); }
+    #arunWatch.firing .aw-ring { display: none; }
+    #arunWatch.firing .aw-label { opacity: 0; transition: opacity .2s; }
+    #arunFlash { position: absolute; inset: 0; z-index: 122; pointer-events: none; opacity: 0; }
+    #arunFlash.vanish { background: radial-gradient(circle at 50% 50%, #ffffff 0, #d8f0ff 30%, rgba(120,170,255,.55) 70%); animation: awFlash 1s ease-out forwards; }
+    #arunFlash.appear { background: radial-gradient(circle at 50% 50%, #ff6a6a 0, #e0101e 40%, rgba(90,0,8,.85) 80%); animation: awFlash 1.1s ease-out forwards; }
+    @keyframes awFlash { 0% { opacity: 0; } 12% { opacity: .95; } 35% { opacity: .85; } 100% { opacity: 0; } }
 
     /* ANIL CENTRE "CONTINUE" HOTSPOT */
     #anilContinue {
@@ -623,6 +684,18 @@
     </button>
     <button id="exitSrideviExperience" aria-label="Exit video and return to poster">✕ EXIT</button>
     <button id="anilContinue" aria-label="Continue scene">✦</button>
+
+    <!-- ARUN'S INVISIBILITY WATCH -->
+    <div id="arunWatch" data-mode="vanish">
+      <div class="aw-label" id="arunWatchLabel">Press the watch to go invisible</div>
+      <button id="arunWatchBtn" aria-label="Press Arun's invisibility watch">
+        <span class="aw-strap"></span>
+        <span class="aw-crown"></span>
+        <span class="aw-bezel"><span class="aw-glass" id="arunWatchGlass"><span class="aw-core"></span></span></span>
+        <span class="aw-ring"></span>
+      </button>
+    </div>
+    <div id="arunFlash"></div>
   </div>
 
   <!-- AR SCENE -->
@@ -709,6 +782,70 @@
       "./part4.mp4"
     ];
     let anilPart = 0;
+
+    // Arun's watch: shown before the part where he vanishes and before the part where he returns.
+    const anilWatchGates = {
+      "./part2.mp4": { mode: "vanish", label: "Press the watch to go invisible" },
+      "./part4.mp4": { mode: "appear", label: "Press the watch to come back" }
+    };
+    const arunWatch = document.getElementById("arunWatch");
+    const arunWatchBtn = document.getElementById("arunWatchBtn");
+    const arunWatchLabel = document.getElementById("arunWatchLabel");
+    const arunFlash = document.getElementById("arunFlash");
+    let arunWatchTarget = -1;
+
+    // the film's watch: a ring of red, green and yellow lights
+    (function buildWatchLights() {
+      const glass = document.getElementById("arunWatchGlass");
+      const colours = ["#ff3030","#ff3030","#3dff6a","#ff3030","#ffd23a","#ff3030","#ff3030","#3dff6a","#ff3030","#ffd23a","#ff3030","#ff3030"];
+      colours.forEach((c, i) => {
+        const led = document.createElement("span");
+        led.className = "aw-led";
+        led.style.setProperty("--a", (i * 30) + "deg");
+        led.style.setProperty("--c", c);
+        led.style.setProperty("--d", (-(i * 0.37) % 1.6).toFixed(2) + "s");
+        led.style.setProperty("--i", i);
+        glass.appendChild(led);
+      });
+    })();
+
+    function showArunWatch(index) {
+      const gate = anilWatchGates[anilVideos[index]];
+      arunWatchTarget = index;
+      arunWatch.dataset.mode = gate.mode;
+      arunWatchLabel.textContent = gate.label;
+      arunWatchBtn.setAttribute("aria-label", gate.mode === "vanish" ? "Press the watch to become invisible" : "Press the watch to become visible");
+      arunWatch.classList.remove("firing", "shown");
+      arunWatch.classList.add("visible");
+      requestAnimationFrame(() => requestAnimationFrame(() => arunWatch.classList.add("shown")));
+    }
+
+    function hideArunWatch() {
+      arunWatchTarget = -1;
+      arunWatch.classList.remove("visible", "shown", "firing");
+      arunFlash.className = "";
+    }
+
+    // Go to a part: through the watch if that part has one, otherwise straight in.
+    function goToAnilPart(index) {
+      if (index >= anilVideos.length) { closeExperience(); return; }
+      if (anilWatchGates[anilVideos[index]]) showArunWatch(index);
+      else playAnilPart(index);
+    }
+
+    arunWatchBtn.addEventListener("click", () => {
+      if (arunWatchTarget < 0 || arunWatch.classList.contains("firing")) return;
+      const index = arunWatchTarget;
+      const mode = arunWatch.dataset.mode;
+      arunWatch.classList.add("firing");
+      // flash covers the cut, the clip starts underneath it (play() stays inside the tap for iOS)
+      arunFlash.className = "";
+      void arunFlash.offsetWidth;
+      arunFlash.className = mode;
+      playAnilPart(index);
+      setTimeout(() => { arunWatch.classList.remove("visible", "shown", "firing"); arunWatchTarget = -1; }, 700);
+      setTimeout(() => { arunFlash.className = ""; }, 1200);
+    });
 
     let currentExperience = "idle";   // "idle" | "sridevi" | "anil"
     let videoOpen = false;
@@ -1119,9 +1256,10 @@
       if (!videoOpen) return;
 
       if (currentExperience === "anil") {
-        // More parts left? Show the centre hotspot. Last part? Back to the poster.
-        if (anilPart < anilVideos.length - 1) anilContinue.classList.add("visible");
-        else closeExperience();
+        // Next part has the watch? Show it. Otherwise the centre hotspot. Last part? Back to the poster.
+        if (anilPart >= anilVideos.length - 1) closeExperience();
+        else if (anilWatchGates[anilVideos[anilPart + 1]]) showArunWatch(anilPart + 1);
+        else anilContinue.classList.add("visible");
         return;
       }
       closeExperience();
@@ -1136,6 +1274,7 @@
 
       screen.classList.remove("active", "zooming", "anil-mode");
       anilContinue.classList.remove("visible");
+      hideArunWatch();
       anilPart = 0;
       setPauseButton(false);
 
@@ -1189,9 +1328,9 @@
         console.log("ANIL PART " + (index + 1) + " PLAYING");
       } catch (error) {
         console.error("ANIL VIDEO ERROR (part " + (index + 1) + "):", error);
-        // Missing or broken file: skip to the next part, or finish.
-        if (index < anilVideos.length - 1) playAnilPart(index + 1);
-        else closeExperience();
+        // Missing or broken file: skip to the next part (through its watch, if it has one), or finish.
+        if (!videoOpen || currentExperience !== "anil") return;
+        goToAnilPart(index + 1);
       }
     }
 
@@ -1204,6 +1343,7 @@
 
       stopRedLight();
       anilContinue.classList.remove("visible");
+      hideArunWatch();
 
       screen.classList.add("active", "anil-mode");
       screen.classList.remove("zooming");
@@ -1214,8 +1354,8 @@
 
     anilContinue.addEventListener("click", () => {
       if (currentExperience !== "anil" || !videoOpen) return;
-      if (anilPart < anilVideos.length - 1) playAnilPart(anilPart + 1);
-      else closeExperience();
+      anilContinue.classList.remove("visible");
+      goToAnilPart(anilPart + 1);
     });
 
     closeAnilProfile.addEventListener("click", closeAnilProfilePanel);
