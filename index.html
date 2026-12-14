@@ -42,28 +42,19 @@
       font-family: 'Archivo Narrow', 'Helvetica Neue', Arial, sans-serif;
     }
 
-    #message {
-      position: fixed;
-      top: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: max-content;
-      max-width: calc(100% - 40px);
-      text-align: center;
-      color: #fff;
-      background: #3b82f6;
-      padding: 8px 14px 9px;
-      z-index: 10;
-      letter-spacing: 1px;
-      font: 700 14px/1.2 -apple-system, "SF Pro Display", "Helvetica Neue", Roboto, Arial, sans-serif;
-      text-transform: uppercase;
-      pointer-events: none;
-      box-shadow: 0 6px 18px rgba(0,0,0,.25);
-    }
-    #message:before, #message:after { content: ""; position: absolute; width: 10px; height: 10px; border-radius: 50%; background: #1d4ed8; }
-    #message:before { left: -5px; top: -5px; }
-    #message:after { right: -5px; bottom: -5px; }
-    #message.big { top: 24px; font-size: 21px; letter-spacing: .5px; padding: 10px 18px 11px; }
+    #message { position: fixed; top: 20px; left: 0; width: 100%; z-index: 10; pointer-events: none; opacity: 0; }
+
+    /* START TEXT: drawn from #message, as a small frosted pill */
+    #msgView { position: fixed; z-index: 11; left: 0; right: 0; top: 18px; text-align: center; pointer-events: none; color: #fff; }
+    #msgView.off { display: none; }
+    #msgView .k { display: block; }
+    #msgView .t em { font-style: italic; }
+    /* C: small frosted pill */
+    #msgView .k { display: none; }
+    #msgView .t { display: inline-block; padding: 9px 16px; border-radius: 22px; background: rgba(10,14,24,.55);
+      -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); font: 500 15px/1.2 -apple-system, "SF Pro Display", "Helvetica Neue", Roboto, Arial, sans-serif; }
+    #msgView .t em { font-style: normal; }
+    #msgView.big .t { font-size: 17px; font-weight: 600; padding: 11px 20px; }
 
     #cameraSwitch {
       position: fixed;
@@ -863,6 +854,21 @@
       box-shadow: 0 10px 22px rgba(59,130,246,.4); }
     .dc-play svg { width: 22px; height: 22px; fill: #fff; }
     .dc-time { font: 600 15px/1 -apple-system, "Helvetica Neue", Arial, sans-serif; color: #26324a; font-variant-numeric: tabular-nums; }
+    .dc-list { padding: 6px 14px; border-radius: 16px; background: rgba(255,255,255,.72); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+      box-shadow: 0 8px 22px rgba(20,30,60,.12); }
+    .dc-list div { display: flex; gap: 12px; align-items: baseline; padding: 6px 0; border-bottom: 1px solid rgba(90,110,140,.15);
+      font: 400 13px/1.25 -apple-system, "Helvetica Neue", Roboto, Arial, sans-serif; color: #3d4554; }
+    .dc-list div:last-child { border-bottom: 0; }
+    .dc-list b { flex: 0 0 50px; font-weight: 600; color: #3b82f6; }
+    .dc-reel { cursor: pointer; }
+    .dc-reel video { object-fit: contain; }
+    .dc-reelplay { position: absolute; left: 50%; top: 50%; width: 66px; height: 66px; margin: -33px; border-radius: 50%; background: rgba(255,255,255,.88);
+      display: grid; place-items: center; box-shadow: 0 8px 20px rgba(0,0,0,.3); pointer-events: none; transition: opacity .2s, transform .2s; }
+    .dc-reelplay svg { width: 26px; height: 26px; fill: #1c2433; margin-left: 3px; }
+    .dc-reelplay.hide { opacity: 0; transform: scale(.8); }
+    .dc-reelbar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(255,255,255,.25); pointer-events: none; }
+    .dc-reelbar span { display: block; width: 0; height: 100%; background: #fff; }
+    .dc-reelcap { text-align: center; font: 500 13px/1 -apple-system, "Helvetica Neue", Roboto, Arial, sans-serif; color: #4a5260; }
     .dc-rec { padding: 6px 10px; border-radius: 14px; background: #fff; color: #e11d48; font: 700 11px/1 Arial, sans-serif; letter-spacing: 1px;
       box-shadow: 0 6px 14px rgba(20,30,60,.15); }
 </style>
@@ -871,6 +877,7 @@
 <body>
 
   <div id="message">SCAN THE MR. INDIA POSTER</div>
+  <div id="msgView"><span class="t"></span></div>
 
   <button id="cameraSwitch" aria-label="Switch camera">⇄</button>
   <button id="directorBtn" aria-label="About the director, Shekhar Kapur"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h16v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-9zm-.4-1.8L18.9 4a1 1 0 0 1 1.2.7l.5 1.7L5.3 10.6 3.6 8.2z"/></svg>THE DIRECTOR</button>
@@ -1118,85 +1125,56 @@
   <!-- MEET THE DIRECTOR -->
   <div id="dirPage" class="dc-page" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Meet the director, Shekhar Kapur">
     <div class="dc-stage" id="dirStage">
-      <div class="dc-abs dc-gridline" style="top:250px"></div><div class="dc-abs dc-gridline" style="top:380px"></div>
-      <div class="dc-abs dc-gridline" style="top:510px"></div><div class="dc-abs dc-gridline" style="top:640px"></div>
+      <div class="dc-abs dc-gridline" style="top:250px"></div><div class="dc-abs dc-gridline" style="top:610px"></div>
+      <div class="dc-abs dc-icons"><button class="dc-x" data-dc-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/></svg></button></div>
 
-      <div class="dc-abs dc-brand"><i>MI</i><b>MR. INDIA</b><span>AR<br>experience<br>1987</span></div>
-      <div class="dc-abs dc-icons">
-        <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="7" rx="3"/><rect x="4" y="13" width="16" height="7" rx="3"/></svg>
-        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
-        <button class="dc-x" data-dc-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/></svg></button>
-      </div>
+      <h2 class="dc-abs dc-title" style="top:58px">Meet the<br>Director</h2>
+      <div class="dc-abs dc-pill" style="top:56px"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z"/></svg><div><b>Shekhar Kapur</b><small>Director · Mr. India</small></div></div>
+      <button class="dc-abs dc-pill" id="dirToReel" style="top:112px"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg><div><b>Behind the Scenes</b><small>Watch the reel</small></div></button>
 
-      <h2 class="dc-abs dc-title">Meet the<br>Director</h2>
-      <div class="dc-abs dc-week"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div>
-      <div class="dc-abs dc-note">tap a year ✦</div>
-
-      <div class="dc-abs dc-pill" style="top:62px"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z"/></svg><div><b>Shekhar Kapur</b><small>Director · Mr. India</small></div></div>
-      <button class="dc-abs dc-pill" id="dirToReel" style="top:118px"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg><div><b>Behind the Scenes</b><small>Watch the reel</small></div></button>
-
-      <button class="dc-abs dc-year" data-y="0" style="left:10px;top:290px">1945</button>
-      <button class="dc-abs dc-year" data-y="1" style="left:22px;top:420px">22</button>
-      <button class="dc-abs dc-year" data-y="2" style="left:322px;top:262px">1983</button>
-      <button class="dc-abs dc-year" data-y="3" style="left:322px;top:392px">1987</button>
-      <button class="dc-abs dc-year" data-y="4" style="left:322px;top:522px">1994</button>
-      <button class="dc-abs dc-year" data-y="5" style="left:322px;top:592px">1998</button>
-
-      <div class="dc-abs dc-win" style="left:82px;top:200px;width:228px;height:395px">
+      <div class="dc-abs dc-win" style="left:72px;top:184px;width:246px;height:366px">
         <div class="bar"><i></i><i></i><i></i></div>
         <div class="dc-photo"><img src="./kapur.jpg" alt="Shekhar Kapur"></div>
       </div>
-      <div class="dc-abs dc-sel" style="left:112px;top:232px;width:176px;height:250px;transform:rotate(-7deg)">
-        <i style="left:0;top:0"></i><i style="left:50%;top:0"></i><i style="left:100%;top:0"></i><i style="left:0;top:50%"></i>
-        <i style="left:100%;top:50%"></i><i style="left:0;top:100%"></i><i style="left:50%;top:100%"></i><i style="left:100%;top:100%"></i>
+      <div class="dc-abs dc-sel" style="left:104px;top:214px;width:184px;height:240px;transform:rotate(-6deg)">
+        <i style="left:0;top:0"></i><i style="left:100%;top:0"></i><i style="left:0;top:100%"></i><i style="left:100%;top:100%"></i>
       </div>
-      <img class="dc-abs dc-stk" data-dc-stk="folder" style="left:38px;top:336px;width:62px;transform:rotate(-8deg)" alt="">
-      <img class="dc-abs dc-stk" data-dc-stk="badge" style="left:264px;top:170px;width:90px;transform:rotate(6deg)" alt="">
-      <img class="dc-abs dc-stk" data-dc-stk="clapper" style="left:226px;top:444px;width:92px;transform:rotate(9deg)" alt="">
+      <img class="dc-abs dc-stk" data-dc-stk="badge" style="left:268px;top:160px;width:82px;transform:rotate(6deg)" alt="">
+      <img class="dc-abs dc-stk" data-dc-stk="clapper" style="left:250px;top:452px;width:88px;transform:rotate(9deg)" alt="">
 
-      <div class="dc-abs dc-menu" style="left:34px;top:568px"><button data-dc-copy>Copy</button><button data-dc-share>Share…</button></div>
-      <div class="dc-abs dc-name" style="left:52px;top:620px;transform:rotate(-3deg)">Shekhar Kapur</div>
+      <div class="dc-abs dc-menu" style="left:30px;top:520px"><button data-dc-copy>Copy</button><button data-dc-share>Share…</button></div>
+      <div class="dc-abs dc-name" style="left:46px;top:568px;transform:rotate(-3deg)">Shekhar Kapur</div>
 
-      <div class="dc-abs dc-kb" id="dirKb"></div>
-      <div class="dc-abs dc-tip" id="dirTip"></div>
+      <div class="dc-abs dc-list" style="left:16px;top:630px;width:358px">
+        <div><b>1945</b><span>Born in Lahore. Dev Anand was his uncle.</span></div>
+        <div><b>Age 22</b><span>Chartered accountant in England.</span></div>
+        <div><b>1983</b><span>Masoom, his first film as director.</span></div>
+        <div><b>1987</b><span>Mr. India.</span></div>
+        <div><b>1994</b><span>Bandit Queen, National Award winner.</span></div>
+        <div><b>1998</b><span>Elizabeth, seven Oscar nominations.</span></div>
+      </div>
       <div class="dc-abs dc-toast" id="dirToast"></div>
     </div>
   </div>
 
-  <!-- BEHIND THE SCENES REEL -->
+  <!-- BEHIND THE SCENES REEL (vertical, like a reel) -->
   <div id="reelPage" class="dc-page" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Behind the scenes reel">
     <div class="dc-stage" id="reelStage">
-      <div class="dc-abs dc-gridline" style="top:250px"></div><div class="dc-abs dc-gridline" style="top:640px"></div>
       <button class="dc-abs dc-back" id="reelBack">‹ Director</button>
-      <div class="dc-abs dc-icons">
-        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
-        <button class="dc-x" data-dc-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/></svg></button>
-      </div>
-      <h2 class="dc-abs dc-title" style="top:62px">Behind the<br>Scenes Reel</h2>
-      <div class="dc-abs dc-rec" style="left:18px;top:156px">● REC · MR. INDIA</div>
+      <div class="dc-abs dc-icons"><button class="dc-x" data-dc-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/></svg></button></div>
+      <h2 class="dc-abs dc-title" style="top:58px;font-size:34px">Behind the Scenes</h2>
 
-      <div class="dc-abs dc-win" style="left:14px;top:186px;width:362px;height:230px">
-        <div class="bar"><i></i><i></i><i></i><span>mr-india-bts.mp4</span></div>
-        <div class="dc-video"><video id="reelVideo" playsinline webkit-playsinline preload="none"></video>
-          <div class="dc-soon" id="reelSoon">The behind-the-scenes reel<br>is coming soon.</div></div>
+      <div class="dc-abs dc-win" style="left:47px;top:120px;width:296px;height:552px">
+        <div class="bar"><i></i><i></i><i></i><span>reel.mp4</span></div>
+        <div class="dc-video dc-reel" id="reelBox">
+          <video id="reelVideo" playsinline webkit-playsinline preload="none"></video>
+          <div class="dc-reelplay" id="reelPlayIcon"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></div>
+          <div class="dc-reelbar"><span id="reelProg"></span></div>
+          <div class="dc-soon" id="reelSoon">The behind-the-scenes reel<br>is coming soon.</div>
+        </div>
       </div>
-      <img class="dc-abs dc-stk" data-dc-stk="clapper" style="left:296px;top:128px;width:88px;transform:rotate(12deg)" alt="">
-
-      <div class="dc-abs dc-tl" id="reelTl" style="left:14px;top:440px;width:362px">
-        <div class="dc-track"></div>
-        <div class="dc-track audio"><div class="dc-wave" id="reelWave"></div></div>
-        <div class="dc-head" id="reelHead" style="left:12px"></div>
-      </div>
-      <div class="dc-abs dc-ctrl" style="left:22px;top:548px">
-        <button class="dc-play" id="reelPlay" aria-label="Play"><svg viewBox="0 0 24 24" id="reelIcon"><path d="M7 4.5v15l13-7.5z"/></svg></button>
-        <span class="dc-time" id="reelTime">0:00 / 0:00</span>
-      </div>
-      <img class="dc-abs dc-stk" data-dc-stk="reel" style="left:262px;top:520px;width:110px;transform:rotate(-10deg)" alt="">
-      <img class="dc-abs dc-stk" data-dc-stk="folder" style="left:300px;top:690px;width:62px;transform:rotate(10deg)" alt="">
-
-      <div class="dc-abs dc-menu" style="left:30px;top:650px"><button data-dc-copy>Copy</button><button data-dc-share>Share…</button></div>
-      <div class="dc-abs dc-name" style="left:46px;top:702px;transform:rotate(-3deg)">Mr. India · 1987</div>
-      <div class="dc-abs dc-toast" id="reelToast"></div>
+      <img class="dc-abs dc-stk" data-dc-stk="clapper" style="left:300px;top:96px;width:76px;transform:rotate(12deg)" alt="">
+      <div class="dc-abs dc-reelcap" style="left:0;right:0;top:690px">Mr. India · 1987 · tap the reel to play</div>
     </div>
   </div>
 
@@ -1315,9 +1293,19 @@
     let targetVisible = false;
     let directClickInstalled = false;
 
-    // the "choose a character" message is shown bigger than the others
-    new MutationObserver(() => message.classList.toggle("big", message.textContent.trim() === "CHOOSE A CHARACTER"))
-      .observe(message, { childList: true, characterData: true, subtree: true });
+    // START TEXT: shows #message in a nicer way ("choose your character" bigger than the rest)
+    const msgView = document.getElementById("msgView");
+    const MSG_NICE = { "SCAN THE MR. INDIA POSTER": "<em>scan</em> the poster", "CHOOSE A CHARACTER": "<em>choose</em> your character" };
+    function msgRender() {
+      const text = message.textContent.trim();
+      msgView.classList.toggle("off", message.style.display === "none");
+      msgView.classList.toggle("big", text === "CHOOSE A CHARACTER");
+      const t = msgView.querySelector(".t");
+      if (MSG_NICE[text]) t.innerHTML = MSG_NICE[text];
+      else t.textContent = text.charAt(0) + text.slice(1).toLowerCase();
+    }
+    new MutationObserver(msgRender).observe(message, { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ["style"] });
+    msgRender();
 
     // CAMERA READY
 
@@ -2968,51 +2956,7 @@
       });
       document.querySelectorAll("[data-dc-stk]").forEach(img => { img.src = stickers[img.dataset.dcStk]; });
 
-      // keyboard
-      const rows = [["q","w","e","r","t","y","u","i","o","p"], ["a","s","d","f","g","h","j","k","l"],
-                    [["⇧","wide"],"z","x","c","v","b","n","m",["⌫","wide"]], [["123","wide"],["☺","wide"],["space","space"],["return","ret"]]];
-      const kb = document.getElementById("dirKb");
-      rows.forEach(r => {
-        const row = document.createElement("div"); row.className = "dc-row";
-        r.forEach(k => {
-          const [label, cls] = Array.isArray(k) ? k : [k, ""];
-          const b = document.createElement("button"); b.className = "dc-key " + cls; b.textContent = label;
-          b.addEventListener("pointerdown", () => { b.classList.add("down"); dirTick(); setTimeout(() => b.classList.remove("down"), 130); });
-          if (label === "return") b.addEventListener("click", closeDirector);
-          row.appendChild(b);
-        });
-        kb.appendChild(row);
-      });
-
-      // waveform under the reel
-      const wave = document.getElementById("reelWave");
-      for (let i = 0; i < 70; i++) { const b = document.createElement("i"); b.style.height = (20 + Math.abs(Math.sin(i * .7) * 50) + Math.random() * 30) + "%"; wave.appendChild(b); }
     }
-
-    let dirAudio = null;
-    function dirTick() {   // tiny key click
-      try {
-        if (!dirAudio) dirAudio = new (window.AudioContext || window.webkitAudioContext)();
-        const t = dirAudio.currentTime, o = dirAudio.createOscillator(), g = dirAudio.createGain();
-        o.type = "square"; o.frequency.value = 1800; g.gain.setValueAtTime(.04, t); g.gain.exponentialRampToValueAtTime(.0001, t + .03);
-        o.connect(g); g.connect(dirAudio.destination); o.start(t); o.stop(t + .04);
-      } catch (e) {}
-    }
-
-    // tap a year → a little bubble with that part of his life
-    const dirTip = document.getElementById("dirTip");
-    document.querySelectorAll(".dc-year").forEach(b => b.addEventListener("click", e => {
-      e.stopPropagation();
-      const [y, line] = DIR_YEARS[Number(b.dataset.y)];
-      dirTip.innerHTML = "<b></b><span></span>"; dirTip.querySelector("b").textContent = y; dirTip.querySelector("span").textContent = line;
-      const right = b.offsetLeft > 200;
-      dirTip.style.top = (b.offsetTop + 46) + "px";
-      dirTip.style.left = right ? "auto" : (b.offsetLeft + 4) + "px";
-      dirTip.style.right = right ? "12px" : "auto";
-      dirTip.classList.remove("on"); void dirTip.offsetWidth; dirTip.classList.add("on");
-      b.classList.add("seen");
-    }));
-    dirPage.addEventListener("click", e => { if (!e.target.closest(".dc-year")) dirTip.classList.remove("on"); });
 
     function dirToast(id, text) {
       const t = document.getElementById(id); t.textContent = text;
@@ -3030,40 +2974,18 @@
       else { try { await navigator.clipboard.writeText(location.href); dirToast(toast, "Link copied"); } catch (e) { dirToast(toast, location.href); } }
     }));
 
-    // ---------- the reel ----------
-    const reelHead = document.getElementById("reelHead"), reelTl = document.getElementById("reelTl");
-    const reelFmt = t => isFinite(t) ? Math.floor(t / 60) + ":" + String(Math.floor(t % 60)).padStart(2, "0") : "0:00";
-    function reelUpdate() {
-      const d = reelVideo.duration, f = d ? reelVideo.currentTime / d : 0;
-      reelHead.style.left = (12 + f * (reelTl.clientWidth - 24)) + "px";
-      document.getElementById("reelTime").textContent = reelFmt(reelVideo.currentTime) + " / " + reelFmt(d);
-    }
-    function reelSetIcon(playing) {
-      document.getElementById("reelIcon").innerHTML = playing ? '<rect x="6" y="5" width="4.5" height="14" rx="1"/><rect x="13.5" y="5" width="4.5" height="14" rx="1"/>' : '<path d="M7 4.5v15l13-7.5z"/>';
-    }
-    reelVideo.addEventListener("timeupdate", reelUpdate);
-    reelVideo.addEventListener("loadedmetadata", reelUpdate);
-    reelVideo.addEventListener("play", () => reelSetIcon(true));
-    reelVideo.addEventListener("pause", () => reelSetIcon(false));
-    reelVideo.addEventListener("error", () => document.getElementById("reelSoon").classList.add("on"));
-    document.getElementById("reelPlay").addEventListener("click", () => {
-      if (!reelVideo.getAttribute("src")) reelVideo.src = "./behind-the-scenes.mp4";
+    // ---------- the reel: vertical, tap to play / pause ----------
+    const reelProg = document.getElementById("reelProg"), reelIcon = document.getElementById("reelPlayIcon");
+    function reelLoad() { if (!reelVideo.getAttribute("src")) { reelVideo.src = "./behind-the-scenes.mp4"; reelVideo.preload = "metadata"; reelVideo.load(); } }
+    reelVideo.addEventListener("timeupdate", () => { reelProg.style.width = reelVideo.duration ? (reelVideo.currentTime / reelVideo.duration * 100) + "%" : "0"; });
+    reelVideo.addEventListener("play", () => reelIcon.classList.add("hide"));
+    reelVideo.addEventListener("pause", () => reelIcon.classList.remove("hide"));
+    reelVideo.addEventListener("ended", () => reelIcon.classList.remove("hide"));
+    reelVideo.addEventListener("error", () => { document.getElementById("reelSoon").classList.add("on"); reelIcon.classList.add("hide"); });
+    document.getElementById("reelBox").addEventListener("click", () => {
+      reelLoad();
       if (reelVideo.paused) reelVideo.play().catch(() => {}); else reelVideo.pause();
     });
-    // drag on the timeline to scrub
-    let reelScrub = false;
-    function reelSeek(e) {
-      const r = reelTl.getBoundingClientRect(), f = Math.max(0, Math.min(1, (e.clientX - r.left - 12 * r.width / reelTl.clientWidth) / (r.width * (1 - 24 / reelTl.clientWidth))));
-      if (reelVideo.duration) reelVideo.currentTime = f * reelVideo.duration;
-      reelUpdate();
-    }
-    reelTl.addEventListener("pointerdown", e => {
-      if (!reelVideo.getAttribute("src")) { reelVideo.src = "./behind-the-scenes.mp4"; reelVideo.load(); }
-      reelScrub = true; reelTl.setPointerCapture(e.pointerId); reelSeek(e);
-    });
-    reelTl.addEventListener("pointermove", e => { if (reelScrub) reelSeek(e); });
-    reelTl.addEventListener("pointerup", () => { reelScrub = false; });
-    reelTl.addEventListener("pointercancel", () => { reelScrub = false; });
 
     // ---------- open / switch / close ----------
     function dirShow(page) {
@@ -3076,16 +2998,15 @@
       dirMakeArt(); dirFit(); dirShow(dirPage);
     }
     function openReel() {
-      dirTip.classList.remove("on");
       dirShow(reelPage); dirFit();
       document.getElementById("reelSoon").classList.remove("on");
-      if (!reelVideo.getAttribute("src")) { reelVideo.src = "./behind-the-scenes.mp4"; reelVideo.preload = "metadata"; reelVideo.load(); }
+      reelLoad();
     }
     function closeDirector() {
       if (!kmOpen) return;
       kmOpen = false;
       reelVideo.pause();
-      dirShow(null); dirTip.classList.remove("on");
+      dirShow(null);
       message.style.display = "block";
       message.textContent = targetVisible ? "CHOOSE A CHARACTER" : "SCAN THE MR. INDIA POSTER";
     }
