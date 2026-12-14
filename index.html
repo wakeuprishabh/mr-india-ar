@@ -277,7 +277,7 @@
     }
 
     /* ANIL MODE: no pause button / footnote on his videos */
-    #videoScreen.active.anil-mode #pauseSrideviVideo,
+    #videoScreen.active.anil-mode #pauseSrideviVideo { display: none; }
 
     /* ANIL CENTRE "CONTINUE" HOTSPOT */
     #anilContinue {
@@ -506,6 +506,109 @@
       .mag-cover h2{font-size:clamp(40px,11vw,64px)!important}
       .spread-one h2,.spread-two h2,.spread-three h2,.spread-four h2,.spread-five h2{font-size:clamp(32px,9vw,54px)!important}
     }
+
+    /* WHO IS ANIL? button: sits at the bottom while his videos play */
+    #whoIsAnil {
+      display: none; position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%); z-index: 118;
+      padding: 12px 20px; border-radius: 25px; cursor: pointer; touch-action: manipulation; white-space: nowrap;
+      background: rgba(0,0,0,.82); color: #FFD447; border: 1px solid #FFD447;
+      font-family: 'Archivo Narrow', Arial, sans-serif; font-weight: 600; letter-spacing: 2px; font-size: 13px;
+      box-shadow: 0 0 16px rgba(255,212,71,.25);
+    }
+    #videoScreen.active.anil-mode #whoIsAnil { display: block; }
+    @media (max-width: 420px) { #whoIsAnil { left: auto; right: 20px; transform: none; } }
+
+    /* ANIL'S TIME DIAL: his life story, told through his watch */
+    #anilDial {
+      position: fixed; inset: 0; z-index: 130; display: none; overflow-y: auto;
+      background: radial-gradient(circle at 50% 22%, #2a1f08 0, #0b0906 55%, #030303 100%);
+      color: #f5f1e8; -webkit-overflow-scrolling: touch;
+    }
+    #anilDial.active { display: block; }
+    .ad-wrap { min-height: 100%; display: flex; flex-direction: column; align-items: center;
+      padding: 62px 20px 28px; gap: 18px; }
+    #closeAnilDial {
+      position: absolute; top: 16px; right: 16px; z-index: 3;
+      border: 1px solid #FFD447; border-radius: 24px; padding: 9px 14px;
+      color: #FFD447; background: rgba(0,0,0,.75); cursor: pointer;
+      font-family: 'Archivo Narrow', Arial, sans-serif; font-weight: 600; letter-spacing: 1.5px; font-size: 12px;
+    }
+    @media (max-width: 520px) { .ad-kicker { display: none; } }
+    .ad-kicker { position: absolute; top: 24px; left: 20px; color: #FFD447; letter-spacing: 4px;
+      font-size: 11px; font-weight: 600; font-family: 'Archivo Narrow', Arial, sans-serif; }
+
+    /* the dial */
+    .ad-dial { position: relative; width: min(230px, 58vw); aspect-ratio: 1; flex: none; }
+    .ad-bezel { position: absolute; inset: 0; border-radius: 50%;
+      background: conic-gradient(from 20deg,#7a5a14,#f6d77a,#a37a1c,#ffe9a3,#8a6516,#f2cf6b,#7a5a14);
+      box-shadow: 0 14px 34px rgba(0,0,0,.75), 0 0 0 3px #3b2a08, 0 0 50px rgba(255,212,71,.12); }
+    .ad-face { position: absolute; inset: 7%; border-radius: 50%;
+      background: radial-gradient(circle at 38% 30%, #3a3434 0, #121012 45%, #050405 100%);
+      box-shadow: inset 0 0 18px #000; }
+    .ad-face:after { content: ""; position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
+      background: linear-gradient(140deg, rgba(255,255,255,.16) 0, rgba(255,255,255,0) 40%); }
+    .ad-stop { position: absolute; left: 50%; top: 50%; width: 30%; height: 13%; margin: -6.5% -15%;
+      border: 0; background: none; padding: 0; cursor: pointer; z-index: 2;
+      transform: rotate(var(--a)) translateY(-245%) rotate(calc(var(--a) * -1));
+      color: #8d7c55; font-family: 'Archivo Narrow', Arial, sans-serif; font-weight: 600;
+      font-size: clamp(11px, 3vw, 13px); letter-spacing: 1px; transition: color .3s, text-shadow .3s; }
+    .ad-stop.on { color: #ff4050; text-shadow: 0 0 10px rgba(255,40,60,.9); }
+    .ad-hand { position: absolute; left: 50%; top: 50%; width: 3px; height: 21%; margin-left: -1.5px;
+      transform-origin: 50% 0; transform: rotate(180deg); border-radius: 3px; z-index: 1;
+      background: linear-gradient(#ff4050, #ffb3ba); box-shadow: 0 0 10px rgba(255,40,60,.8);
+      transition: transform .8s cubic-bezier(.4,1.4,.5,1); }
+    .ad-pin { position: absolute; left: 50%; top: 50%; width: 16px; height: 16px; margin: -8px; border-radius: 50%; z-index: 1;
+      background: radial-gradient(circle, #ff8a8a 0, #e01020 55%, #5a0008 100%); box-shadow: 0 0 12px rgba(255,20,40,.9); }
+    .ad-crown { position: absolute; right: -5%; top: 50%; width: 7%; height: 15%; transform: translateY(-50%);
+      border-radius: 3px; background: repeating-linear-gradient(0deg,#b88a24 0 3px,#ffe08a 3px 6px); }
+
+    /* the chapter card */
+    .ad-card { width: min(460px, 100%); touch-action: pan-y; }
+    .ad-photo { position: relative; width: 100%; aspect-ratio: 16 / 10; border-radius: 16px; overflow: hidden;
+      border: 1px solid rgba(255,212,71,.55);
+      background: radial-gradient(circle at 70% 30%, #3b2a08 0, #120d05 60%, #070503 100%); }
+    .ad-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+    .ad-photo img.cutout { object-fit: contain; object-position: center bottom; }
+    .ad-photo-year { position: absolute; right: 16px; bottom: 6px; font: 400 clamp(60px, 18vw, 96px)/1 'Anton', Impact, sans-serif;
+      color: rgba(255,212,71,.13); letter-spacing: 2px; pointer-events: none; }
+    .ad-text { padding: 16px 4px 0; text-align: center; }
+    .ad-year { font: 400 clamp(44px, 12vw, 64px)/1 'Anton', Impact, sans-serif; color: #FFD447; letter-spacing: 2px; }
+    .ad-head { margin: 6px 0 6px; font-family: 'Baskervville', Baskerville, Georgia, serif; font-weight: 400;
+      font-size: clamp(26px, 6.5vw, 34px); }
+    .ad-line { margin: 0; color: #d9d3c6; font-size: 16px; line-height: 1.45; font-family: 'Baskervville', Baskerville, Georgia, serif; }
+    .ad-card.appear .ad-photo, .ad-card.appear .ad-text { animation: adMaterialise .9s ease both; }
+    .ad-card.appear .ad-text { animation-delay: .18s; }
+    @keyframes adMaterialise {
+      0% { opacity: 0; filter: blur(14px); transform: scale(.97); }
+      35% { opacity: .4; filter: blur(7px); }
+      55% { opacity: .15; }
+      100% { opacity: 1; filter: blur(0); transform: none; }
+    }
+
+    /* the hidden Sridevi extra on 1987 */
+    #adSecret { display: none; margin: 14px auto 0; width: 44px; height: 44px; border-radius: 50%; cursor: pointer;
+      border: 1px solid #ff83c5; background: rgba(0,0,0,.6); color: #ff83c5; font-size: 20px;
+      box-shadow: 0 0 14px rgba(255,131,197,.5); animation: hotspotPulse2 1.3s ease-in-out infinite alternate; }
+    @keyframes hotspotPulse2 { to { box-shadow: 0 0 26px rgba(255,131,197,.95); } }
+    #adSecret.show { display: block; }
+    #adSecretNote { display: none; margin: 12px auto 0; max-width: 380px; padding: 12px 14px; border-radius: 12px;
+      border: 1px solid rgba(255,131,197,.6); background: rgba(30,8,20,.85); }
+    #adSecretNote.show { display: block; animation: adMaterialise .8s ease both; }
+    #adSecretNote b { display: block; color: #ff9bd1; font-family: 'Archivo Narrow', Arial, sans-serif; letter-spacing: 2px; font-size: 12px; margin-bottom: 4px; }
+    #adSecretNote span { color: #f5dce9; font-size: 15px; line-height: 1.45; font-family: 'Baskervville', Georgia, serif; }
+
+    /* controls */
+    .ad-controls { display: flex; align-items: center; gap: 16px; margin-top: 4px; }
+    .ad-controls button { width: 50px; height: 50px; border-radius: 50%; cursor: pointer; font-size: 20px;
+      border: 1px solid #FFD447; background: rgba(0,0,0,.6); color: #FFD447; }
+    .ad-controls button:disabled { opacity: .25; cursor: default; }
+    .ad-dots { display: flex; gap: 7px; }
+    .ad-dots span { width: 7px; height: 7px; border-radius: 50%; background: #4a3d20; transition: background .3s; }
+    .ad-dots span.on { background: #FFD447; }
+    #adBackToFilm { display: none; padding: 14px 24px; border: 0; border-radius: 30px; cursor: pointer; color: #fff;
+      background: linear-gradient(180deg, #e8202e, #9a0612); box-shadow: 0 0 22px rgba(255,20,40,.45);
+      font-family: 'Archivo Narrow', Arial, sans-serif; font-weight: 600; letter-spacing: 2px; font-size: 14px; }
+    #adBackToFilm.show { display: block; }
 </style>
 </head>
 
@@ -623,6 +726,41 @@
     </button>
     <button id="exitSrideviExperience" aria-label="Exit video and return to poster">✕ EXIT</button>
     <button id="anilContinue" aria-label="Continue scene">✦</button>
+    <button id="whoIsAnil">WHO IS ANIL?</button>
+  </div>
+
+  <!-- ANIL'S TIME DIAL: his life, one year at a time -->
+  <div id="anilDial" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Anil Kapoor's story">
+    <div class="ad-kicker">ANIL KAPOOR · THROUGH THE YEARS</div>
+    <button id="closeAnilDial">✕ BACK TO THE FILM</button>
+    <div class="ad-wrap">
+      <div class="ad-dial" id="adDial">
+        <div class="ad-crown"></div>
+        <div class="ad-bezel"></div>
+        <div class="ad-face"></div>
+        <div class="ad-hand" id="adHand"></div>
+        <div class="ad-pin"></div>
+      </div>
+      <div class="ad-card" id="adCard">
+        <div class="ad-photo">
+          <img id="adPhoto" alt="">
+          <div class="ad-photo-year" id="adPhotoYear"></div>
+        </div>
+        <div class="ad-text">
+          <div class="ad-year" id="adYear"></div>
+          <h2 class="ad-head" id="adHead"></h2>
+          <p class="ad-line" id="adLine"></p>
+          <button id="adSecret" aria-label="A hidden story about Seema and Arun">✦</button>
+          <div id="adSecretNote"><b>SEEMA &amp; ARUN · ON SCREEN AND OFF</b><span>Co-stars in Mr. India, Lamhe and Judaai. Off screen, family: Sridevi married his elder brother, Boney Kapoor.</span></div>
+        </div>
+      </div>
+      <div class="ad-controls">
+        <button id="adPrev" aria-label="Earlier">←</button>
+        <div class="ad-dots" id="adDots"></div>
+        <button id="adNext" aria-label="Later">→</button>
+      </div>
+      <button id="adBackToFilm">▶&#xFE0E; &nbsp; BACK TO THE FILM</button>
+    </div>
   </div>
 
   <!-- AR SCENE -->
@@ -1136,6 +1274,7 @@
 
       screen.classList.remove("active", "zooming", "anil-mode");
       anilContinue.classList.remove("visible");
+      closeAnilDial(false);
       anilPart = 0;
       setPauseButton(false);
 
@@ -1227,6 +1366,111 @@
       selectAnil();
     });
 
+    // WHO IS ANIL? THE TIME DIAL
+    // Photos: put these files next to this page. If one is missing, the year shows on its own.
+    const anilStops = [
+      { year: "1956",  label: "1956",  photo: "./anil-1956.jpg",   head: "Born into cinema", line: "Son of film producer Surinder Kapoor, born in Bombay." },
+      { year: "1987",  label: "1987",  photo: "./anil-cutout.png", head: "Mr. India",        line: "The film that made him a superstar.", cutout: true, secret: true },
+      { year: "1988",  label: "1988",  photo: "./anil-1988.jpg",   head: "Tezaab",           line: "His first Filmfare Best Actor award." },
+      { year: "2008",  label: "2008",  photo: "./anil-2008.jpg",   head: "Going global",     line: "Slumdog Millionaire, then 24 and Mission: Impossible." },
+      { year: "TODAY", label: "TODAY", photo: "./anil-today.jpg",  head: "The legend",       line: "100+ films. Still jhakaas." }
+    ];
+    const anilDial = document.getElementById("anilDial");
+    const adCard = document.getElementById("adCard");
+    const adPhoto = document.getElementById("adPhoto");
+    const adHand = document.getElementById("adHand");
+    const adPrev = document.getElementById("adPrev");
+    const adNext = document.getElementById("adNext");
+    const adSecret = document.getElementById("adSecret");
+    const adSecretNote = document.getElementById("adSecretNote");
+    const adBackToFilm = document.getElementById("adBackToFilm");
+    const AD_STEP = 360 / anilStops.length;
+    let adIndex = 0, adTurns = 0, adResume = false;
+
+    // years around the dial, a dot per year under the card
+    anilStops.forEach((stop, i) => {
+      const b = document.createElement("button");
+      b.className = "ad-stop";
+      b.textContent = stop.label;
+      b.style.setProperty("--a", (i * AD_STEP) + "deg");
+      b.setAttribute("aria-label", "Go to " + stop.label);
+      b.addEventListener("click", () => showAnilStop(i));
+      document.getElementById("adDial").appendChild(b);
+      document.getElementById("adDots").appendChild(document.createElement("span"));
+    });
+
+    adPhoto.addEventListener("error", () => { adPhoto.style.display = "none"; });
+
+    function showAnilStop(i) {
+      // turn the hand the short way round
+      let diff = i - adIndex;
+      if (diff > anilStops.length / 2) diff -= anilStops.length;
+      if (diff < -anilStops.length / 2) diff += anilStops.length;
+      adTurns += diff;
+      adIndex = i;
+      const stop = anilStops[i];
+      adHand.style.transform = "rotate(" + (180 + adTurns * AD_STEP) + "deg)";
+      document.querySelectorAll(".ad-stop").forEach((b, n) => b.classList.toggle("on", n === i));
+      document.querySelectorAll("#adDots span").forEach((d, n) => d.classList.toggle("on", n === i));
+
+      adPhoto.style.display = "";
+      adPhoto.className = stop.cutout ? "cutout" : "";
+      adPhoto.src = stop.photo;
+      adPhoto.alt = "Anil Kapoor, " + stop.label;
+      document.getElementById("adPhotoYear").textContent = stop.year;
+      document.getElementById("adYear").textContent = stop.year;
+      document.getElementById("adHead").textContent = stop.head;
+      document.getElementById("adLine").textContent = stop.line;
+      adSecret.classList.toggle("show", !!stop.secret);
+      adSecretNote.classList.remove("show");
+      adPrev.disabled = i === 0;
+      adNext.disabled = i === anilStops.length - 1;
+      adBackToFilm.classList.toggle("show", i === anilStops.length - 1);
+
+      // each stop flickers in out of thin air
+      adCard.classList.remove("appear");
+      void adCard.offsetWidth;
+      adCard.classList.add("appear");
+    }
+
+    function openAnilDial() {
+      if (currentExperience !== "anil" || !videoOpen) return;
+      adResume = !video.paused && !video.ended;
+      video.pause();
+      anilDial.classList.add("active");
+      anilDial.setAttribute("aria-hidden", "false");
+      anilDial.scrollTop = 0;
+      adTurns = 0; adIndex = 0;
+      showAnilStop(0);
+    }
+
+    function closeAnilDial(resume = true) {
+      if (!anilDial.classList.contains("active")) return;
+      anilDial.classList.remove("active");
+      anilDial.setAttribute("aria-hidden", "true");
+      if (resume && adResume && currentExperience === "anil" && videoOpen) {
+        video.play().catch(error => console.error("ANIL RESUME ERROR:", error));
+      }
+      adResume = false;
+    }
+
+    document.getElementById("whoIsAnil").addEventListener("click", openAnilDial);
+    document.getElementById("closeAnilDial").addEventListener("click", () => closeAnilDial());
+    adBackToFilm.addEventListener("click", () => closeAnilDial());
+    adPrev.addEventListener("click", () => showAnilStop(Math.max(0, adIndex - 1)));
+    adNext.addEventListener("click", () => showAnilStop(Math.min(anilStops.length - 1, adIndex + 1)));
+    adSecret.addEventListener("click", () => adSecretNote.classList.toggle("show"));
+
+    // swipe the card to move through the years
+    let adSwipeX = null;
+    adCard.addEventListener("pointerdown", e => { adSwipeX = e.clientX; });
+    adCard.addEventListener("pointerup", e => {
+      if (adSwipeX === null) return;
+      const dx = e.clientX - adSwipeX; adSwipeX = null;
+      if (Math.abs(dx) > 50) showAnilStop(Math.max(0, Math.min(anilStops.length - 1, adIndex + (dx < 0 ? 1 : -1))));
+    });
+    adCard.addEventListener("pointercancel", () => { adSwipeX = null; });
+
     // POSTER CLICK DETECTION (raycast against the invisible hitboxes)
 
     function installDirectClickDetection() {
@@ -1290,7 +1534,7 @@
 
           swallowGhostClick();
           if (hitS && (!hitA || hitS.distance <= hitA.distance)) openSridevi();
-          else openAnilProfile();
+          else selectAnil();   // tap Anil: his story starts straight away
         };
 
         document.addEventListener("pointerup", onTap, false);
