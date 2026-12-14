@@ -9,7 +9,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Baskervville:ital,wght@0,400;0,600;1,400&family=Archivo+Narrow:wght@400;600&family=Anton&family=Bangers&family=Caveat:wght@500;700&family=Limelight&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Baskervville:ital,wght@0,400;0,600;1,400&family=Archivo+Narrow:wght@400;600&family=Anton&family=Bangers&family=Caveat:wght@500;700&family=Limelight&family=IM+Fell+English:ital@0;1&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=Pinyon+Script&family=Mrs+Saint+Delafield&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
 
   <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
@@ -872,10 +872,249 @@
     .dc-reelcap { text-align: center; font: 500 13px/1 -apple-system, "Helvetica Neue", Roboto, Arial, sans-serif; color: #4a5260; }
     .dc-rec { padding: 6px 10px; border-radius: 14px; background: #fff; color: #e11d48; font: 700 11px/1 Arial, sans-serif; letter-spacing: 1px;
       box-shadow: 0 6px 14px rgba(20,30,60,.15); }
+
+    /* ===== SRIDEVI MAGAZINE RESTYLE: same layout, editorial colours + fonts (Instrument Serif + Inter) ===== */
+    #srideviMagazine { background: radial-gradient(ellipse at 50% 30%, #2a1219 0%, #14090d 60%, #0c0508 100%) !important; color: #f3e7dc !important; }
+    #srideviMagazine .mag-bg { display: none !important; }
+    #closeMagazine, #srideviMagazine .mag-controls button { white-space: nowrap !important; flex: none; }
+    #srideviMagazine .mag-top { color: #d9b8a8 !important; font: 500 10.5px/1.3 Inter, -apple-system, Arial, sans-serif !important; letter-spacing: 2.5px !important; }
+    #closeMagazine { border: 1px solid rgba(232,170,186,.55) !important; border-radius: 20px !important; background: transparent !important; color: #f3e7dc !important;
+      padding: 8px 14px !important; font: 500 11px/1 Inter, -apple-system, Arial, sans-serif !important; letter-spacing: 1.5px !important; }
+
+    /* pages: dark wine paper with a hairline rose edge */
+    #srideviMagazine .mag-page, #srideviMagazine .mag-cover { background: linear-gradient(160deg, #1f0f15 0%, #160a0f 100%) !important; }
+    #srideviMagazine .mag-sheet, #srideviMagazine .mag-page { box-shadow: inset 0 0 0 1px rgba(232,170,186,.16) !important; }
+    #srideviMagazine .mag-page:before { opacity: 0 !important; }
+    #srideviMagazine .mag-page .eyebrow, #srideviMagazine .mag-page .page-no {
+      color: #e8aaba !important; font: 500 10px/1 Inter, -apple-system, Arial, sans-serif !important; letter-spacing: 2.5px !important; }
+
+    /* headlines: elegant italic serif */
+    #srideviMagazine .mag-page h2, #srideviMagazine .mag-cover h2 {
+      font-family: 'Instrument Serif', Georgia, serif !important; font-style: italic !important; font-weight: 400 !important;
+      text-transform: lowercase !important; letter-spacing: -1px !important; line-height: .9 !important;
+      color: #f6ecdf !important; text-shadow: none !important; }
+    #srideviMagazine .mag-cover h2 { font-style: normal !important; }
+    @media (max-width: 650px) {
+      #srideviMagazine .mag-page h2 { font-size: clamp(40px, 11.5vw, 66px) !important; }
+      #srideviMagazine .mag-cover h2 { font-size: clamp(50px, 14vw, 84px) !important; }
+      #srideviMagazine .mag-page .story-copy { font-size: clamp(11px, 2.9vw, 12.5px) !important; line-height: 1.45 !important; }
+    }
+
+    /* photos: fine ivory border, soft shadow (no frames) */
+    #srideviMagazine .mag-page .mag-photo, #srideviMagazine .mag-cover .cover-photo, #srideviMagazine .mag-cover .cover-archive {
+      border: 1px solid rgba(246,236,223,.7) !important; border-radius: 2px !important; box-shadow: 0 18px 40px rgba(0,0,0,.55) !important; background: #241218 !important; }
+    #srideviMagazine .mag-page img { filter: saturate(.92) contrast(1.03) !important; }
+
+    /* story text: quiet card with a rose rule */
+    #srideviMagazine .mag-page .story-copy { background: rgba(14,6,9,.72) !important; border-left: 1px solid #e8aaba !important; border-radius: 0 !important;
+      color: #eadbd0 !important; box-shadow: none !important; font: 400 13.5px/1.55 Inter, -apple-system, Arial, sans-serif !important; letter-spacing: .1px !important; }
+    #srideviMagazine .mag-page p { color: #eadbd0 !important; }
+    #srideviMagazine .cover-stamp { color: #e8aaba !important; font: italic 400 clamp(15px, 2vw, 22px)/1.1 'Instrument Serif', Georgia, serif !important; letter-spacing: .3px !important; }
+    #srideviMagazine .mag-page .mag-caption { background: transparent !important; color: #e8aaba !important; border: 1px solid rgba(232,170,186,.5);
+      font: 500 9.5px/1 Inter, -apple-system, Arial, sans-serif !important; letter-spacing: 2px !important; }
+
+    /* videos: same size + place, fine border */
+    #srideviMagazine .mag-inline-video { border: 1px solid rgba(246,236,223,.7) !important; border-radius: 2px !important; box-shadow: 0 16px 34px rgba(0,0,0,.55) !important; }
+    #srideviMagazine .mag-inline-video .inline-label { background: rgba(14,6,9,.75) !important; color: #f3e7dc !important; border-radius: 0;
+      font: 500 9.5px/1 Inter, -apple-system, Arial, sans-serif !important; letter-spacing: 2px !important; padding: 6px 8px !important; }
+    #srideviMagazine .mag-inline-video .inline-play { background: rgba(246,236,223,.92) !important; color: #1a0b10 !important; border: 0 !important; box-shadow: 0 8px 20px rgba(0,0,0,.4) !important; }
+    #srideviMagazine .mag-inline-video .inline-progress { background: rgba(246,236,223,.2) !important; }
+    #srideviMagazine .mag-inline-video .inline-progress span { background: #e8aaba !important; }
+
+    /* buttons: hairline pills */
+    #srideviMagazine .mag-controls button, #srideviMagazine .mag-page .mag-action {
+      border: 1px solid rgba(232,170,186,.6) !important; border-radius: 22px !important; background: transparent !important; color: #f3e7dc !important; box-shadow: none !important;
+      font: 500 11px/1 Inter, -apple-system, Arial, sans-serif !important; letter-spacing: 1.8px !important; }
+    #srideviMagazine .mag-controls button:disabled { opacity: .25 !important; }
+    #srideviMagazine #magPageCount { color: #d9b8a8 !important; font: 500 11px/1 Inter, -apple-system, Arial, sans-serif !important; letter-spacing: 2px !important; }
+    #srideviMagazine .mag-hint { color: #b9998b !important; font: 400 10px/1 Inter, -apple-system, Arial, sans-serif !important; letter-spacing: 1.5px !important; }
+    #srideviMagazine .quiz-launch { background: #e8aaba !important; color: #1a0b10 !important; box-shadow: none !important; border-radius: 30px !important; transform: none !important;
+      font: italic 400 clamp(20px, 3vw, 30px)/1 'Instrument Serif', Georgia, serif !important; letter-spacing: 0 !important; text-transform: none !important; padding: 13px 22px !important; }
+
+    /* quiz */
+    #srideviMagazine #magQuiz { background: rgba(12,5,8,.96) !important; }
+    #srideviMagazine .mag-quiz-card { border: 1px solid rgba(232,170,186,.3) !important; border-radius: 4px !important; background: #170a10 !important; box-shadow: 0 24px 50px rgba(0,0,0,.6) !important; }
+    #srideviMagazine .quiz-visual { background: #241218 !important; }
+    #srideviMagazine .quiz-visual:after { background: rgba(14,6,9,.8) !important; color: #e8aaba !important; transform: none !important;
+      font: 500 9.5px/1 Inter, -apple-system, Arial, sans-serif !important; letter-spacing: 2px !important; }
+    #srideviMagazine .quiz-content { background: #170a10 !important; border-left: 1px solid rgba(232,170,186,.2) !important; border-top-color: rgba(232,170,186,.2) !important; }
+    #srideviMagazine .quiz-progress { color: #e8aaba !important; font: 500 10px/1 Inter, -apple-system, Arial, sans-serif !important; letter-spacing: 2px !important; }
+    #srideviMagazine .mag-quiz-card h3 { font-family: 'Instrument Serif', Georgia, serif !important; font-style: italic !important; font-weight: 400 !important;
+      text-transform: lowercase !important; letter-spacing: -.5px !important; color: #f6ecdf !important; text-shadow: none !important; }
+    #srideviMagazine .mag-quiz-card p { color: #f3e7dc !important; font: 400 clamp(17px, 2vw, 22px)/1.3 Inter, -apple-system, Arial, sans-serif !important; }
+    #srideviMagazine .mag-quiz-card button { border: 1px solid rgba(232,170,186,.3) !important; border-radius: 10px !important; background: transparent !important; color: #f3e7dc !important;
+      font: 500 14px/1.2 Inter, -apple-system, Arial, sans-serif !important; letter-spacing: .5px !important; }
+    #srideviMagazine .mag-quiz-card button.is-selected { background: #e8aaba !important; color: #1a0b10 !important; outline: 0 !important; }
+    #srideviMagazine #quizNext { background: #e8aaba !important; color: #1a0b10 !important; border: 0 !important; }
+    #srideviMagazine #closeMagQuiz { background: transparent !important; border: 1px solid rgba(232,170,186,.5) !important; color: #e8aaba !important; }
+    #srideviMagazine #magQuizResult { color: #e8aaba !important; font: 500 14px/1.3 Inter, -apple-system, Arial, sans-serif !important; }
+    /* SRIDEVI PASSPORT + FLIGHT: cream cards, purple star borders, director-page fonts (system sans) */
+    .pp-page { --sans: -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
+      position: fixed; inset: 0; z-index: 145; display: none; overflow: hidden; background: #efd9d6;
+      background-image: radial-gradient(rgba(120,70,70,.06) 1px, transparent 1.2px), radial-gradient(rgba(255,255,255,.35) 1px, transparent 1.2px);
+      background-size: 5px 5px, 7px 7px; color: #3a1150; font-family: var(--sans); -webkit-user-select: none; user-select: none; }
+    .pp-page.active { display: block; }
+    .pp-stage { position: absolute; left: 50%; top: 50%; width: 390px; height: 844px; }
+    .pp-x { position: absolute; z-index: 9; right: 14px; top: 14px; width: 36px; height: 36px; border-radius: 50%; border: 2px solid #3a1150;
+      background: #fdf8e3; color: #3a1150; font: 600 15px/1 var(--sans); cursor: pointer; }
+    .pp-back { position: absolute; z-index: 9; left: 12px; top: 20px; border: 0; background: none; padding: 4px; cursor: pointer; color: #3a1150; font: 500 17px/1 var(--sans); }
+    .pp-flight { position: absolute; left: 0; right: 0; top: 24px; text-align: center; font: 600 13px/1 var(--sans); letter-spacing: -.2px; color: #3a1150; }
+
+    .pp-card { position: absolute; background: #fdf8e3; border: 4px solid #3a1150; border-radius: 20px; box-shadow: 0 10px 26px rgba(58,17,80,.18); overflow: hidden; }
+    .pp-stars { position: absolute; inset: 7px; pointer-events: none;
+      --s: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='19' height='19' viewBox='0 0 24 24'%3E%3Cpath fill='%235b2a7a' d='M12 4l2.2 5 5.4.5-4.1 3.6 1.2 5.3L12 15.6l-4.7 2.8 1.2-5.3-4.1-3.6 5.4-.5z'/%3E%3C/svg%3E");
+      background: var(--s) left top / 19px 19px repeat-x, var(--s) left bottom / 19px 19px repeat-x, var(--s) left top / 19px 19px repeat-y, var(--s) right top / 19px 19px repeat-y; }
+    .pp-script { position: absolute; font: 800 44px/1 var(--sans); letter-spacing: -1.8px; color: #3a1150; }
+    .pp-vert { left: 34px; top: 258px; transform-origin: 0 0; transform: rotate(-90deg); font-size: 50px; }
+    .pp-photo { position: absolute; overflow: hidden; background: #cbbbe0; }
+    .pp-photo img, .pp-media img { width: 100%; height: 100%; object-fit: cover; object-position: center 22%; display: block; filter: grayscale(1) contrast(1.25) brightness(1.08); }
+    .pp-photo:after, .pp-media.pic:after { content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(rgba(40,10,60,.55) 0.9px, transparent 1.3px) 0 0 / 3.5px 3.5px, rgba(170,140,210,.35); mix-blend-mode: multiply; }
+    .pp-bigstar { position: absolute; z-index: 3; fill: #3a1150; filter: drop-shadow(0 2px 0 rgba(255,255,255,.4)); }
+    .pp-tiny { position: absolute; font: 500 8px/1 var(--sans); color: #3a1150; }
+    .pp-table { position: absolute; border: 1px solid #3a1150; }
+    .pp-table .r { display: flex; border-bottom: 1px solid #3a1150; }
+    .pp-table .r:last-child { border-bottom: 0; }
+    .pp-table .c { padding: 4px 5px 6px; border-right: 1px solid #3a1150; min-width: 0; }
+    .pp-table .c:last-child { border-right: 0; }
+    .pp-table i { display: block; font: 500 8px/1.2 var(--sans); font-style: normal; opacity: .75; }
+    .pp-table b { display: block; margin-top: 4px; font: 700 11px/1.15 var(--sans); letter-spacing: -.1px; text-align: center; white-space: nowrap; }
+    .pp-table b.sig { font: 400 24px/1 'Mrs Saint Delafield', 'Snell Roundhand', cursive; letter-spacing: 0; margin-top: 2px; }
+
+    /* the two buttons under the passport */
+    .pp-actions { position: absolute; left: 0; right: 0; top: 688px; display: flex; justify-content: center; gap: 46px; }
+    .pp-plane { display: flex; flex-direction: column; align-items: center; gap: 9px; border: 0; background: none; cursor: pointer; padding: 0; }
+    .pp-plane .disc { width: 76px; height: 76px; border-radius: 50%; background: #3a1150; display: grid; place-items: center; box-shadow: 0 10px 24px rgba(58,17,80,.35); }
+    #ppBoard .disc { animation: ppPulse 1.6s ease-in-out infinite; }
+    .pp-plane.alt .disc { background: #fdf8e3; border: 3px solid #3a1150; box-shadow: 0 10px 24px rgba(58,17,80,.18); }
+    .pp-plane .disc svg { width: 38px; height: 38px; fill: #fdf8e3; }
+    #ppBoard .disc svg { transform: rotate(45deg); }
+    .pp-plane.alt .disc svg { fill: #3a1150; width: 34px; height: 34px; }
+    .pp-plane .lbl { font: 600 13.5px/1 var(--sans); letter-spacing: -.2px; color: #3a1150; }
+    @keyframes ppPulse { 0%,100% { box-shadow: 0 10px 24px rgba(58,17,80,.35), 0 0 0 0 rgba(58,17,80,.35); } 60% { box-shadow: 0 10px 24px rgba(58,17,80,.35), 0 0 0 16px rgba(58,17,80,0); } }
+    .pp-takeoff #ppBoard .disc { animation: ppTakeoff .9s cubic-bezier(.5,0,.3,1) forwards; }
+    @keyframes ppTakeoff { to { transform: translate(160px, -520px) scale(.4) rotate(-8deg); opacity: 0; } }
+
+    /* compact map strip */
+    .pp-mapcard { left: 14px; top: 54px; width: 362px; height: 176px; }
+    .pp-map { position: absolute; left: 0; top: 0; z-index: 1; }
+    .pp-map .route { fill: none; stroke: #3a1150; stroke-width: 2; stroke-dasharray: 2 6; stroke-linecap: round; opacity: .35; }
+    .pp-map .done { fill: none; stroke: #3a1150; stroke-width: 2.5; stroke-dasharray: 6 5; stroke-linecap: round; }
+    .pp-map .pin { fill: #fdf8e3; stroke: #3a1150; stroke-width: 2.5; }
+    .pp-map .pin.on { fill: #3a1150; }
+    .pp-map .lab { font: 700 9px var(--sans); fill: #3a1150; paint-order: stroke; stroke: #fdf8e3; stroke-width: 4px; stroke-linejoin: round; }
+    .pp-map .yr { font: 500 8.5px var(--sans); fill: #6b4a7e; paint-order: stroke; stroke: #fdf8e3; stroke-width: 4px; stroke-linejoin: round; }
+    .pp-map .planeg path { fill: #3a1150; }
+
+    /* the big postcard */
+    .pp-post { left: 14px; top: 242px; width: 362px; height: 588px; display: flex; flex-direction: column; padding: 32px 34px 32px; box-sizing: border-box; }
+    .pp-post.pop { animation: ppPop .45s cubic-bezier(.2,1.3,.4,1) both; }
+    @keyframes ppPop { from { transform: translateY(40px) rotate(-2deg); opacity: 0; } to { transform: none; opacity: 1; } }
+    .pp-media { position: relative; flex: 0 0 auto; height: 330px; overflow: hidden; background: #2a1036; border-radius: 4px; }
+    .pp-media.vid { height: 300px; }
+    .pp-media video { width: 100%; height: 100%; object-fit: contain; display: block; background: #2a1036; }
+    .pp-media .play { position: absolute; left: 50%; top: 50%; width: 56px; height: 56px; margin: -28px; border-radius: 50%; background: rgba(253,248,227,.92);
+      display: grid; place-items: center; pointer-events: none; transition: opacity .2s; }
+    .pp-media .play svg { width: 24px; height: 24px; fill: #3a1150; margin-left: 3px; }
+    .pp-media.playing .play { opacity: 0; }
+    .pp-media .tap { position: absolute; left: 8px; bottom: 8px; padding: 4px 7px; border-radius: 4px; background: rgba(253,248,227,.92); font: 600 10px/1 var(--sans); color: #3a1150; }
+    .pp-media.empty { background: #e6dcf0; }
+    .pp-stamp { position: absolute; z-index: 4; right: 22px; top: 18px; width: 74px; height: 74px; border-radius: 50%; border: 3px double currentColor; background: rgba(253,248,227,.82);
+      display: grid; place-items: center; text-align: center; font: 700 8px/1.2 var(--sans); letter-spacing: .6px; pointer-events: none; transform: rotate(12deg);
+      animation: ppStamp .35s cubic-bezier(.3,1.6,.5,1) .25s both; }
+    .pp-stamp b { display: block; font-size: 10.5px; letter-spacing: 0; }
+    @keyframes ppStamp { from { transform: scale(1.9) rotate(12deg); opacity: 0; } to { transform: scale(1) rotate(12deg); opacity: 1; } }
+    .pp-where { margin-top: 14px; font: 600 11px/1 var(--sans); letter-spacing: .3px; color: #6b4a7e; text-transform: uppercase; }
+    .pp-head { margin-top: 6px; font: 800 30px/1 var(--sans); letter-spacing: -1.1px; color: #3a1150; }
+    .pp-head:empty { display: none; }
+    .pp-text { margin: 8px 0 0; font: 400 15px/1.4 var(--sans); color: #3a1150; }
+    .pp-btns { margin-top: auto; display: flex; justify-content: flex-end; gap: 8px; padding-top: 10px; }
+    .pp-btn { white-space: nowrap; border: 2px solid #3a1150; border-radius: 22px; padding: 10px 16px; background: #3a1150; color: #fdf8e3; cursor: pointer; font: 600 13.5px/1 var(--sans); }
+    .pp-btn.ghost { background: transparent; color: #3a1150; }
+    .pp-post.quiz .pp-media { height: 170px; }
+    .pp-post.quiz .pp-text { font-weight: 600; font-size: 15px; }
+    .pp-opts { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+    .pp-opts button { border: 1.5px solid #3a1150; border-radius: 12px; padding: 11px 12px; background: transparent; text-align: left; cursor: pointer; font: 600 13.5px/1 var(--sans); color: #3a1150; }
+    .pp-opts button.right { background: #3a1150; color: #fdf8e3; }
+    .pp-opts button.wrong { opacity: .45; text-decoration: line-through; }
 </style>
 </head>
 
 <body>
+  <!-- SRIDEVI · HER STORY AS A PASSPORT + FLIGHT -->
+  <div id="ppPage" class="pp-page" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Sridevi's passport">
+    <div class="pp-stage" id="ppStage">
+      <button class="pp-x" data-pp-close aria-label="Close">✕</button>
+
+      <!-- top card -->
+      <div class="pp-card" style="left:22px;top:64px;width:346px;height:296px">
+        <div class="pp-stars"></div>
+        <div class="pp-script pp-vert">Passport.</div>
+        <div class="pp-photo" style="left:112px;top:34px;width:206px;height:228px">
+          <img src="./sridevi-passport-1.jpg" alt="Sridevi"
+            onerror="this.onerror=function(){this.style.opacity=0}; this.src='https://youandi.imagibyte.sortdcdn.net/wp-content/uploads/2018/03/Chandni-sridevi.jpg?quality=80&type=webp'">
+        </div>
+        <svg class="pp-bigstar" style="left:286px;top:20px;width:46px" viewBox="0 0 24 24"><path d="M12 1.5l3.1 7 7.6.7-5.8 5 1.8 7.5L12 17.8l-6.7 3.9 1.8-7.5-5.8-5 7.6-.7z"/></svg>
+        <svg class="pp-bigstar" style="left:96px;top:222px;width:40px" viewBox="0 0 24 24"><path d="M12 1.5l3.1 7 7.6.7-5.8 5 1.8 7.5L12 17.8l-6.7 3.9 1.8-7.5-5.8-5 7.6-.7z"/></svg>
+      </div>
+
+      <!-- bottom card -->
+      <div class="pp-card" style="left:22px;top:366px;width:346px;height:300px">
+        <div class="pp-stars"></div>
+        <div class="pp-photo" style="left:24px;top:30px;width:108px;height:136px">
+          <img src="./sridevi-passport-2.jpg" alt="Sridevi"
+            onerror="this.onerror=function(){this.style.opacity=0}; this.src='https://static.abplive.com/wp-content/uploads/2018/12/08085153/5c0b8629a416fsrii.jpg?impolicy=abp_cdn&imwidth=380'">
+        </div>
+        <svg class="pp-bigstar" style="left:112px;top:150px;width:28px" viewBox="0 0 24 24"><path d="M12 1.5l3.1 7 7.6.7-5.8 5 1.8 7.5L12 17.8l-6.7 3.9 1.8-7.5-5.8-5 7.6-.7z"/></svg>
+        <div class="pp-script" style="left:26px;top:186px;font-size:27px;letter-spacing:-1px">Passport.</div>
+        <div class="pp-tiny" style="left:26px;top:226px">signature of authorized traveler.</div>
+
+        <div class="pp-table" style="left:146px;top:30px;width:178px">
+          <div class="r"><div class="c" style="flex:1"><i>name:</i><b>SRIDEVI</b></div><div class="c" style="width:54px"><i>gender:</i><b>F</b></div></div>
+          <div class="r"><div class="c" style="flex:1"><i>birthdate:</i><b>AUG 13, 1963</b></div><div class="c" style="width:54px"><i>debut:</i><b>AGE 4</b></div></div>
+          <div class="r"><div class="c" style="flex:1"><i>birthplace:</i><b>SIVAKASI, T.N.</b></div><div class="c" style="width:54px"><i>nation:</i><b>INDIA</b></div></div>
+          <div class="r"><div class="c" style="flex:1"><i>profession:</i><b>ACTRESS · 300 FILMS</b></div></div>
+          <div class="r"><div class="c" style="flex:1"><i>signature:</i><b class="sig">Sridevi</b></div></div>
+        </div>
+        <div class="pp-tiny" style="right:22px;bottom:18px;text-align:right">valid forever</div>
+      </div>
+
+      <div class="pp-actions">
+        <button class="pp-plane" id="ppBoard" aria-label="Board the flight">
+          <span class="disc"><svg viewBox="0 0 24 24"><path d="M21.5 15.5v-1.8l-8-5V3.2a1.5 1.5 0 0 0-3 0v5.5l-8 5v1.8l8-2.5v5.5l-2 1.5v1.4l3.5-1 3.5 1v-1.4l-2-1.5V13z"/></svg></span>
+          <span class="lbl">board the flight</span>
+        </button>
+        <button class="pp-plane alt" id="ppQuizBtn" aria-label="Take the quiz">
+          <span class="disc"><svg viewBox="0 0 24 24"><path d="M12 1.5l3.1 7 7.6.7-5.8 5 1.8 7.5L12 17.8l-6.7 3.9 1.8-7.5-5.8-5 7.6-.7z"/></svg></span>
+          <span class="lbl">take the quiz</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- THE FLIGHT: the plane visits each place and reveals that chapter -->
+  <div id="ppTrip" class="pp-page" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Sridevi's journey">
+    <div class="pp-stage" id="ppTripStage">
+      <button class="pp-back" id="ppBackToPass">‹ passport</button>
+      <div class="pp-flight">SD · 1963 → 2017</div>
+      <button class="pp-x" data-pp-close aria-label="Close">✕</button>
+
+      <div class="pp-card pp-mapcard">
+        <div class="pp-stars"></div>
+        <svg class="pp-map" id="ppMap" viewBox="0 0 362 176" width="362" height="176"></svg>
+      </div>
+
+      <div class="pp-card pp-post" id="ppPost">
+        <div class="pp-stars" style="position:absolute"></div>
+        <div class="pp-media" id="ppMedia"></div>
+        <div class="pp-where" id="ppWhere"></div>
+        <div class="pp-head" id="ppHead"></div>
+        <p class="pp-text" id="ppText"></p>
+        <div class="pp-btns" id="ppBtns"></div>
+      </div>
+    </div>
+  </div>
+
 
   <div id="message">SCAN THE MR. INDIA POSTER</div>
   <div id="msgView"><span class="t"></span></div>
@@ -1323,7 +1562,7 @@
     // CAMERA SWITCH
 
     cameraSwitch.addEventListener("click", async () => {
-      if (switchingCamera || menuOpen || videoOpen || anilProfileOpen || boothOpen || cgOpen || kmOpen) return;
+      if (switchingCamera || menuOpen || videoOpen || anilProfileOpen || ppOpen || boothOpen || cgOpen || kmOpen) return;
 
       switchingCamera = true;
       cameraSwitch.disabled = true;
@@ -1517,7 +1756,230 @@
     document.getElementById("magNext").addEventListener("dblclick", () => document.getElementById("magQuiz").classList.add("active"));
 
     document.getElementById("ticketHawaHawai").addEventListener("click", openHawaHawai);
-    document.getElementById("ticketStory").addEventListener("click", openSrideviStory);
+    document.getElementById("ticketStory").addEventListener("click", () => openPassport());
+    // SRIDEVI · HER STORY: a passport, then a flight that stops at each place in her life
+    // Optional files next to this page: sridevi-passport-1.jpg, sridevi-passport-2.jpg (otherwise the magazine's photo links are used)
+    // Videos (same as the magazine): sridevi-story-clip1.mp4, sridevi-story-clip2.mp4, sridevi-comeback-clip.mp4
+    const ppPage = document.getElementById("ppPage");
+    const ppTrip = document.getElementById("ppTrip");
+    const ppMap = document.getElementById("ppMap");
+    const ppPost = document.getElementById("ppPost");
+    const PP_IMG = {
+      early: "https://static.abplive.com/wp-content/uploads/2018/12/08085153/5c0b8629a416fsrii.jpg?impolicy=abp_cdn&imwidth=380",
+      chandni: "https://youandi.imagibyte.sortdcdn.net/wp-content/uploads/2018/03/Chandni-sridevi.jpg?quality=80&type=webp",
+      legacy: "https://fridaymoviezblog.wordpress.com/wp-content/uploads/2014/09/sridevi.jpg?w=812"
+    };
+    const PP_STOPS = [
+      { x: 80, y: 116, lab: "SIVAKASI", yr: "1963", where: "SIVAKASI · TAMIL NADU · 1963", head: "where it began",
+        text: "Born Shree Amma Yanger Ayyapan on 13 August 1963, in a village near Sivakasi.", img: "./sridevi-stop-1.jpg", alt: PP_IMG.early },
+      { x: 126, y: 66, lab: "MADRAS", yr: "1967", where: "MADRAS · 1967", head: "on screen at four",
+        text: "At just four, she made her debut in the Tamil film Kandhan Karunai.", video: "./sridevi-story-clip1.mp4" },
+      { x: 176, y: 116, lab: "SOUTH", yr: "1970s", where: "TAMIL · TELUGU · MALAYALAM · KANNADA", head: "a star in four languages",
+        text: "A child star across South Indian cinema, who grew into its leading lady.", video: "./sridevi-story-clip2.mp4" },
+      { x: 224, y: 66, lab: "BOMBAY", yr: "1983", where: "BOMBAY · 1983 – 1989", head: "hindi cinema's queen",
+        text: "Himmatwala made her a Hindi star. Then came Nagina, Mr. India and Chandni.", img: "./sridevi-stop-4.jpg", alt: PP_IMG.chandni },
+      { x: 272, y: 116, lab: "NEW YORK", yr: "2012", where: "NEW YORK · 2012", head: "the comeback",
+        text: "After nearly 15 years away, English Vinglish, set mostly in New York, brought her back.", video: "./sridevi-comeback-clip.mp4" },
+      { x: 312, y: 70, lab: "HOME", yr: "2017", where: "HOME · 2017", head: "a legend lands",
+        text: "Mom, her 300th film, won her the National Award for Best Actress.", img: "./sridevi-stop-6.jpg", alt: PP_IMG.legacy, last: true }
+    ];
+    const PP_START = { x: 42, y: 70 };
+    let ppOpen = false, ppAt = -1, ppFlying = false, ppBuilt = false, ppPlaneEl = null, ppDonePath = "", ppAudio = null;
+
+    function ppFit() {
+      const s = Math.min(window.innerWidth / 390, window.innerHeight / 844);
+      ["ppStage", "ppTripStage"].forEach(id => { document.getElementById(id).style.transform = "translate(-50%, -50%) scale(" + s + ")"; });
+    }
+    window.addEventListener("resize", () => { if (ppOpen) ppFit(); });
+
+    function ppSound(kind) {
+      try {
+        if (!ppAudio) ppAudio = new (window.AudioContext || window.webkitAudioContext)();
+        const ac = ppAudio, t = ac.currentTime, len = kind === "fly" ? 1.4 : .25;
+        const b = ac.createBuffer(1, ac.sampleRate * len, ac.sampleRate), d = b.getChannelData(0);
+        for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (kind === "fly" ? Math.sin(Math.PI * i / d.length) * .35 : Math.pow(1 - i / d.length, 6));
+        const s = ac.createBufferSource(); s.buffer = b;
+        const f = ac.createBiquadFilter(); f.type = kind === "fly" ? "bandpass" : "lowpass";
+        f.frequency.setValueAtTime(kind === "fly" ? 300 : 500, t); if (kind === "fly") f.frequency.linearRampToValueAtTime(1400, t + len);
+        const g = ac.createGain(); g.gain.value = kind === "fly" ? .5 : .9;
+        s.connect(f); f.connect(g); g.connect(ac.destination); s.start();
+      } catch (e) {}
+    }
+
+    // ---------- the map ----------
+    const NS = "http://www.w3.org/2000/svg";
+    const ppEl = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); Object.entries(attrs).forEach(([k, v]) => e.setAttribute(k, v)); (parent || ppMap).appendChild(e); return e; };
+    function ppSeg(a, b, k) {   // a gentle curve between two points
+      const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2, dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) || 1;
+      return "M" + a.x + " " + a.y + " Q" + (mx - dy / len * k) + " " + (my + dx / len * k) + " " + b.x + " " + b.y;
+    }
+    function ppBuildMap() {
+      ppMap.innerHTML = "";
+      const pts = [PP_START].concat(PP_STOPS);
+      let full = "";
+      for (let i = 0; i < pts.length - 1; i++) full += " " + ppSeg(pts[i], pts[i + 1], i % 2 ? -14 : 14);
+      ppEl("path", { d: full, class: "route" });
+      ppEl("path", { d: "", class: "done", id: "ppDone" });
+      PP_STOPS.forEach((s, i) => {
+        ppEl("circle", { cx: s.x, cy: s.y, r: 6, class: "pin", id: "ppPin" + i });
+        const down = s.y > 90;   // labels go below low pins, above high pins
+        const t = ppEl("text", { x: s.x, y: down ? s.y + 19 : s.y - 20, class: "lab", "text-anchor": "middle" }); t.textContent = s.lab;
+        const y = ppEl("text", { x: s.x, y: down ? s.y + 29 : s.y - 10, class: "yr", "text-anchor": "middle" }); y.textContent = s.yr;
+      });
+      // runway
+      ppPlaneEl = ppEl("g", { class: "planeg" });
+      ppEl("path", { d: "M21.5 15.5v-1.8l-8-5V3.2a1.5 1.5 0 0 0-3 0v5.5l-8 5v1.8l8-2.5v5.5l-2 1.5v1.4l3.5-1 3.5 1v-1.4l-2-1.5V13z", transform: "translate(-13 -13) scale(1.1)" }, ppPlaneEl);
+      ppPlaneEl.addEventListener("click", () => ppFlyNext());
+      ppPlaceStill(PP_START, -30);
+      ppDonePath = "";
+    }
+    function ppPlaceStill(p, ang) { ppPlaneEl.setAttribute("transform", "translate(" + p.x + " " + p.y + ") rotate(" + (ang + 90) + ")"); }
+
+    function ppFlyNext() {
+      if (ppFlying || ppAt >= PP_STOPS.length - 1) return;
+      ppFlying = true; ppStopVideo(); ppSound("fly");
+      const from = ppAt < 0 ? PP_START : PP_STOPS[ppAt], to = PP_STOPS[ppAt + 1];
+      const d = ppSeg(from, to, (ppAt + 1) % 2 ? -14 : 14);
+      const seg = ppEl("path", { d, fill: "none", stroke: "none" });
+      const L = seg.getTotalLength(), start = performance.now(), dur = 1700;
+      ppPost.style.opacity = .35;
+      (function step(now) {
+        const t = Math.min(1, (now - start) / dur), e = t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+        const p = seg.getPointAtLength(L * e), q = seg.getPointAtLength(Math.min(L, L * e + 1));
+        const ang = Math.atan2(q.y - p.y, q.x - p.x) * 180 / Math.PI;
+        const lift = 1 + Math.sin(Math.PI * t) * .3;      // a little bigger mid-flight
+        ppPlaneEl.setAttribute("transform", "translate(" + p.x + " " + p.y + ") rotate(" + (ang + 90) + ") scale(" + lift + ")");
+        if (t < 1) requestAnimationFrame(step);
+        else { seg.remove(); ppDonePath += " " + d; document.getElementById("ppDone").setAttribute("d", ppDonePath); ppArrive(ppAt + 1); }
+      })(start);
+    }
+
+    function ppArrive(i) {
+      ppAt = i; ppFlying = false;
+      const s = PP_STOPS[i];
+      document.getElementById("ppPin" + i).classList.add("on");
+      ppSound("stamp"); if (navigator.vibrate) navigator.vibrate(18);
+      // postcard
+      ppShowPost(s);
+    }
+
+    // ---------- the postcard ----------
+    let ppVideo = null;
+    function ppStopVideo() { if (ppVideo) { ppVideo.pause(); } }
+    function ppMedia(s) {
+      const m = document.getElementById("ppMedia"); m.className = "pp-media" + (s.video ? " vid" : ""); m.innerHTML = ""; ppVideo = null;
+      if (s.video) {
+        const v = document.createElement("video"); v.src = s.video; v.playsInline = true; v.setAttribute("webkit-playsinline", ""); v.preload = "metadata";
+        m.appendChild(v);
+        m.insertAdjacentHTML("beforeend", '<div class="play"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></div><div class="tap">TAP TO PLAY</div>');
+        m.onclick = () => { if (v.paused) v.play().catch(() => {}); else v.pause(); };
+        v.addEventListener("play", () => m.classList.add("playing"));
+        v.addEventListener("pause", () => m.classList.remove("playing"));
+        v.addEventListener("error", () => { m.classList.add("empty"); m.querySelector(".tap").textContent = "CLIP COMING SOON"; });
+        ppVideo = v;
+      } else if (s.img) {
+        m.classList.add("pic"); m.onclick = null;
+        const im = document.createElement("img"); im.alt = "Sridevi"; im.onerror = () => { if (s.alt && im.src.indexOf(s.alt) < 0) im.src = s.alt; else im.style.opacity = 0; }; im.src = s.img;
+        m.appendChild(im);
+      } else { m.classList.add("empty"); m.onclick = null; }
+    }
+    function ppButtons(list) {
+      const b = document.getElementById("ppBtns"); b.innerHTML = "";
+      list.forEach(([label, fn, ghost]) => { const e = document.createElement("button"); e.className = "pp-btn" + (ghost ? " ghost" : ""); e.textContent = label; e.addEventListener("click", fn); b.appendChild(e); });
+    }
+    function ppShowPost(s) {
+      ppPost.style.opacity = 1;
+      ppPost.classList.remove("quiz");
+      document.getElementById("ppWhere").textContent = s.where;
+      document.getElementById("ppHead").textContent = s.head;
+      document.getElementById("ppText").textContent = s.text;
+      document.getElementById("ppText").style.display = "";
+      const old = ppPost.querySelector(".pp-opts"); if (old) old.remove();
+      ppMedia(s);
+      if (!s.start) {
+        const st = document.createElement("div"); st.className = "pp-stamp"; st.style.color = PP_STOPS.indexOf(s) % 2 ? "#b4234f" : "#3a1150";
+        st.innerHTML = "<div><b></b><span></span><br>ARRIVED</div>"; st.querySelector("b").textContent = s.lab; st.querySelector("span").textContent = s.yr;
+        document.getElementById("ppMedia").appendChild(st);
+      }
+      if (s.last) ppButtons([["take the quiz ✦", ppQuizStart], ["land ✈", closePassport, true]]);
+      else if (s.start) ppButtons([["take off ✈", ppFlyNext]]);
+      else ppButtons([["fly on ✈", ppFlyNext]]);
+      ppPost.classList.remove("pop"); void ppPost.offsetWidth; ppPost.classList.add("pop");
+    }
+
+    // ---------- quiz on a postcard (same five questions as the magazine) ----------
+    let ppQi = 0, ppScore = 0;
+    function ppQuizStart() { ppQi = 0; ppScore = 0; ppQuizRender(); }
+    function ppQuizRender() {
+      const q = quizQuestions[ppQi];
+      ppStopVideo();
+      ppPost.classList.add("quiz");
+      ppMedia({ img: q.img });
+      document.getElementById("ppWhere").textContent = "QUIZ · " + (ppQi + 1) + " / " + quizQuestions.length + " · SCORE " + ppScore;
+      document.getElementById("ppHead").textContent = "";
+      const tx = document.getElementById("ppText"); tx.textContent = q.q; tx.style.display = "";
+      let opts = ppPost.querySelector(".pp-opts"); if (opts) opts.remove();
+      opts = document.createElement("div"); opts.className = "pp-opts"; ppPost.insertBefore(opts, document.getElementById("ppBtns"));
+      ppButtons([]);
+      q.a.forEach((ans, i) => {
+        const b = document.createElement("button"); b.textContent = ans;
+        b.addEventListener("click", () => {
+          const ok = i === q.correct; if (ok) ppScore++;
+          opts.querySelectorAll("button").forEach((o, n) => { o.disabled = true; if (n === q.correct) o.classList.add("right"); else if (n === i) o.classList.add("wrong"); });
+          document.getElementById("ppWhere").textContent = (ok ? "THAT'S RIGHT ✦" : "NOT QUITE: " + q.a[q.correct]) + " · SCORE " + ppScore;
+          if (ppQi < quizQuestions.length - 1) ppButtons([["next →", () => { ppQi++; ppQuizRender(); }]]);
+          else ppButtons([["see my score →", ppQuizEnd]]);
+        });
+        opts.appendChild(b);
+      });
+    }
+    function ppQuizEnd() {
+      const opts = ppPost.querySelector(".pp-opts"); if (opts) opts.remove();
+      ppPost.classList.remove("quiz");
+      ppMedia({ img: PP_IMG.chandni });
+      document.getElementById("ppWhere").textContent = "FINAL SCORE";
+      document.getElementById("ppHead").textContent = ppScore + " / " + quizQuestions.length + (ppScore === quizQuestions.length ? " · superfan" : " · well flown");
+      document.getElementById("ppText").textContent = "Thank you for flying with Sridevi.";
+      ppButtons([["play again ↺", ppQuizStart, true], ["done ✈", closePassport]]);
+    }
+
+    // ---------- open / close ----------
+    function ppShow(page) {
+      [ppPage, ppTrip].forEach(p => { const on = p === page; p.classList.toggle("active", on); p.setAttribute("aria-hidden", on ? "false" : "true"); });
+    }
+    function openPassport() {
+      closeSrideviMenu();
+      ppOpen = true; message.style.display = "none";
+      ppPage.classList.remove("pp-takeoff");
+      ppFit(); ppShow(ppPage);
+    }
+    function ppBoard() {
+      ppPage.classList.add("pp-takeoff"); ppSound("fly");
+      setTimeout(() => {
+        ppShow(ppTrip); ppFit();
+        if (!ppBuilt || ppAt >= PP_STOPS.length - 1) {
+          ppBuilt = true; ppAt = -1; ppFlying = false; ppBuildMap();
+          ppShowPost({ start: true, img: PP_IMG.chandni, where: "BOARDING · GATE MR. INDIA", head: "ready for take-off",
+            text: "Tap the plane to fly to each place in her life. Every stop gets a stamp." });
+        }
+      }, 650);
+    }
+    function closePassport() {
+      if (!ppOpen) return;
+      ppOpen = false; ppStopVideo(); ppShow(null);
+      message.style.display = "block";
+      message.textContent = targetVisible ? "CHOOSE A CHARACTER" : "SCAN THE MR. INDIA POSTER";
+    }
+    document.getElementById("ppBoard").addEventListener("click", ppBoard);
+    document.getElementById("ppQuizBtn").addEventListener("click", () => {
+      ppShow(ppTrip); ppFit();
+      if (!ppBuilt) { ppBuilt = true; ppAt = -1; ppFlying = false; ppBuildMap(); }
+      ppPost.style.opacity = 1; ppQuizStart();
+      ppPost.classList.remove("pop"); void ppPost.offsetWidth; ppPost.classList.add("pop");
+    });
+    document.getElementById("ppBackToPass").addEventListener("click", () => { ppStopVideo(); ppPage.classList.remove("pp-takeoff"); ppShow(ppPage); });
+    document.querySelectorAll("[data-pp-close]").forEach(b => b.addEventListener("click", closePassport));
+
     document.getElementById("closeSrideviMenu").addEventListener("click", closeSrideviMenu);
     srideviMenu.addEventListener("click", e => { if (e.target === srideviMenu) closeSrideviMenu(); });
 
@@ -2228,7 +2690,7 @@
     }
 
     function openMogamboBooth() {
-      if (boothOpen || cgOpen || videoOpen || menuOpen || anilProfileOpen || switchingCamera) return;
+      if (boothOpen || cgOpen || videoOpen || menuOpen || anilProfileOpen || ppOpen || switchingCamera) return;
       boothOpen = true;
       message.style.display = "none";
       document.getElementById("mbError").style.display = "none";
@@ -2815,7 +3277,7 @@
     cgCanvas.addEventListener("contextmenu", e => e.preventDefault());
 
     async function openChaplinGame() {
-      if (cgOpen || boothOpen || videoOpen || menuOpen || anilProfileOpen || switchingCamera) return;
+      if (cgOpen || boothOpen || videoOpen || menuOpen || anilProfileOpen || ppOpen || switchingCamera) return;
       cgOpen = true;
       message.style.display = "none";
       chaplinGame.classList.add("active");
@@ -2992,7 +3454,7 @@
       [dirPage, reelPage].forEach(p => { const on = p === page; p.classList.toggle("active", on); p.setAttribute("aria-hidden", on ? "false" : "true"); });
     }
     function openDirector() {
-      if (kmOpen || cgOpen || boothOpen || videoOpen || menuOpen || anilProfileOpen || switchingCamera) return;
+      if (kmOpen || cgOpen || boothOpen || videoOpen || menuOpen || anilProfileOpen || ppOpen || switchingCamera) return;
       kmOpen = true;
       message.style.display = "none";
       dirMakeArt(); dirFit(); dirShow(dirPage);
@@ -3054,7 +3516,7 @@
         };
 
         const onTap = event => {
-          if (menuOpen || videoOpen || anilProfileOpen || boothOpen || cgOpen || kmOpen || switchingCamera || !targetVisible) return;
+          if (menuOpen || videoOpen || anilProfileOpen || ppOpen || boothOpen || cgOpen || kmOpen || switchingCamera || !targetVisible) return;
 
           // Ignore taps on buttons / links
           if (event.target && event.target.closest &&
