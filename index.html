@@ -194,19 +194,11 @@
 
     #redLightHint {
       position: absolute; left: 50%; top: 18px; transform: translateX(-50%); z-index: 112;
-      text-align: center; white-space: nowrap; pointer-events: none;
-      text-shadow: 0 0 12px rgba(255,30,50,.7), 0 1px 6px #000;
-      transition: opacity .5s ease; display: none;
+      color: #ff5a66; font-family: 'Archivo Narrow', Arial, sans-serif; font-weight: 600;
+      font-size: 12px; letter-spacing: 3px; text-transform: uppercase; white-space: nowrap;
+      text-shadow: 0 0 12px rgba(255,30,50,.7); pointer-events: none;
+      transition: opacity .6s ease; display: none;
     }
-    #redLightHint .rh-kicker {
-      display: block; color: #ff5a66; font-family: 'Archivo Narrow', Arial, sans-serif; font-weight: 600;
-      font-size: 12px; letter-spacing: 4px; text-transform: uppercase;
-    }
-    #redLightHint .rh-line {
-      display: block; margin-top: 4px; color: #fff; font-family: 'Baskervville', Georgia, serif;
-      font-style: italic; font-size: clamp(17px, 3vw, 22px);
-    }
-    #redLightHint.swap { opacity: 0; }
     #videoScreen.active:not(.anil-mode) #redLightHint { display: block; }
     #redLightHint.gone { opacity: 0; }
 
@@ -618,7 +610,7 @@
     <div id="redLight" aria-hidden="true">
       <div class="rl-dark"></div><div class="rl-glow"></div><div class="rl-ring"></div>
     </div>
-    <div id="redLightHint"><span class="rh-kicker">Red light reveals what's hidden</span><span class="rh-line">Drag your finger across the screen</span></div>
+    <div id="redLightHint">Shine the red light on a dancer</div>
     <div id="redLightReveal" role="dialog" aria-live="polite" aria-labelledby="redLightTitle">
       <h2 class="rr-title" id="redLightTitle">Painted in.</h2>
       <p class="rr-line">These dancers' skin was darkened and they were given Afro wigs. That's blackface: Black features worn as a costume, not shown as people.</p>
@@ -1006,7 +998,7 @@
     const redLightContinue = document.getElementById("redLightContinue");
     const RL_DWELL_MS = 900;        // how long the light must rest on the dancers
     const RL_AUTO_GUIDE_AT = 14;    // seconds; if nobody finds them, the light drifts there itself
-    let rl = { x: .5, y: .5, dwell: 0, last: 0, revealed: false, touched: false, guiding: false, raf: 0, hintStep: 1, hintTimer: 0 };
+    let rl = { x: .5, y: .5, dwell: 0, last: 0, revealed: false, touched: false, guiding: false, raf: 0 };
 
     function videoRect() {
       // the visible picture inside the letterboxed <video>
@@ -1034,7 +1026,6 @@
         rl.dwell = onDancers() ? rl.dwell + dt : Math.max(0, rl.dwell - dt * .5);
         if (rl.dwell >= RL_DWELL_MS) revealDancers();
         else if (!rl.touched && !rl.guiding && video.currentTime >= RL_AUTO_GUIDE_AT) guideLight();
-        if (rl.hintStep < 2 && video.currentTime >= 4) hintStepTwo();
       }
       rl.raf = requestAnimationFrame(rlLoop);
     }
@@ -1069,10 +1060,7 @@
     }
     function resetRedLight() {
       cancelAnimationFrame(rl.raf);
-      clearTimeout(rl.hintTimer);
-      rl = { x: .5, y: .5, dwell: 0, last: 0, revealed: false, touched: false, guiding: false, raf: 0, hintStep: 1, hintTimer: 0 };
-      redLightHint.querySelector(".rh-kicker").textContent = "Red light reveals what's hidden";
-      redLightHint.querySelector(".rh-line").textContent = "Drag your finger across the screen";
+      rl = { x: .5, y: .5, dwell: 0, last: 0, revealed: false, touched: false, guiding: false, raf: 0 };
       redLight.classList.remove("revealing", "lights-on");
       screen.classList.remove("revealing");
       redLightHint.classList.remove("gone");
@@ -1087,20 +1075,7 @@
       redLight.classList.remove("revealing", "lights-on");
       redLightReveal.classList.remove("visible");
     }
-    function setHint(kicker, line) {
-      redLightHint.classList.add("swap");
-      setTimeout(() => {
-        redLightHint.querySelector(".rh-kicker").textContent = kicker;
-        redLightHint.querySelector(".rh-line").textContent = line;
-        redLightHint.classList.remove("swap");
-      }, 500);
-    }
-    function hintStepTwo() {
-      if (rl.hintStep >= 2 || rl.revealed) return;
-      rl.hintStep = 2;
-      setHint("Look behind her", "Hold the light on one of the dancers");
-    }
-    redLight.addEventListener("pointerdown", e => { rl.touched = true; placeLight(e.clientX, e.clientY); if (!rl.hintTimer) rl.hintTimer = setTimeout(hintStepTwo, 1200); });
+    redLight.addEventListener("pointerdown", e => { rl.touched = true; placeLight(e.clientX, e.clientY); });
     redLight.addEventListener("pointermove", e => {
       if (rl.revealed) return;
       if (e.pointerType === "mouse" || e.buttons || e.pressure > 0) { rl.touched = true; placeLight(e.clientX, e.clientY); }
