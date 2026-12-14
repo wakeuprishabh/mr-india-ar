@@ -305,73 +305,103 @@
     }
 
 
-    /* SRIDEVI HER STORY - Y2K DIGITAL SCRAPBOOK */
+    /* SRIDEVI HER STORY - Y2K MAGAZINE SCRAPBOOK */
     #srideviStory {
-      position: fixed; inset: 0; z-index: 150; display: none; overflow-y: auto;
-      padding: 22px; color: #3b2034;
-      background: radial-gradient(circle at 15% 10%, #fff7fc 0, transparent 30%),
-                  radial-gradient(circle at 90% 85%, #f4a9d0 0, transparent 32%),
-                  linear-gradient(135deg, #f8d9eb, #f4b9d9 48%, #fff0f8);
-      font-family: 'Archivo Narrow', Arial, sans-serif;
+      position:fixed; inset:0; z-index:150; display:none; overflow-y:auto;
+      padding:clamp(12px,3vw,30px); color:#261c27;
+      background:#f5b8d6;
+      background-image:radial-gradient(#ffffff70 1px,transparent 1px);
+      background-size:17px 17px;
+      font-family:'Archivo Narrow',Arial,sans-serif;
     }
-    #srideviStory.active { display: block; }
-    .story-shell { width: min(980px, 100%); margin: 0 auto; }
-    .story-topbar { display:flex; justify-content:space-between; align-items:center; gap:12px; color:#74415f; font-size:11px; letter-spacing:2px; font-weight:600; }
-    .story-close, .story-small-button {
-      border:1px solid #a85b88; border-radius:24px; padding:9px 14px; color:#713d5e;
-      background:rgba(255,255,255,.72); cursor:pointer; font:600 12px 'Archivo Narrow',Arial,sans-serif;
-      letter-spacing:1px;
+    #srideviStory.active { display:block; }
+    .story-shell { width:min(1060px,100%); margin:0 auto; }
+    .story-topbar { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:13px; color:#542b4a; font-size:11px; letter-spacing:2px; font-weight:600; }
+    .story-close,.story-small-button {
+      border:1px solid #342535; border-radius:2px; padding:9px 14px; color:#342535;
+      background:#fff8fb; cursor:pointer; font:600 12px 'Archivo Narrow',Arial,sans-serif;
+      letter-spacing:1px; box-shadow:3px 3px 0 #342535;
     }
-    .story-hero { position:relative; margin:18px 0 20px; padding:clamp(18px,4vw,34px); overflow:hidden;
-      border:1px solid rgba(255,255,255,.9); border-radius:22px; text-align:center;
-      background:linear-gradient(145deg,rgba(255,255,255,.82),rgba(255,232,246,.65));
-      box-shadow:0 14px 40px rgba(139,62,111,.16); }
-    .story-sticker { color:#a34e80; letter-spacing:4px; font-size:11px; font-weight:600; }
-    .story-hero h1 { margin:8px 0 5px; color:#49243d; font:400 clamp(42px,9vw,76px) 'Baskervville',Georgia,serif; letter-spacing:-2px; }
-    .story-hero p { margin:0; color:#80516e; font-size:14px; letter-spacing:1px; }
-    .story-hero-image { width:100%; max-height:260px; object-fit:cover; margin-top:18px; border-radius:14px; border:5px solid white; box-shadow:0 8px 22px #9c5c8033; }
-    .story-chapters { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:9px; margin:0 0 16px; }
-    .story-chapter-button { min-height:82px; padding:12px 7px; border:1px solid #d99abc; border-radius:14px;
-      background:rgba(255,255,255,.72); color:#754361; cursor:pointer; font:600 12px 'Archivo Narrow',Arial,sans-serif;
-      box-shadow:0 5px 12px #a34e8015; transition:transform .15s,background .15s; }
-    .story-chapter-button span { display:block; margin-bottom:5px; color:#bd6b9a; font-size:20px; }
-    .story-chapter-button.active { color:#fff; background:linear-gradient(135deg,#b85f94,#824c86); border-color:#fff; transform:translateY(-3px); }
-    .story-chapter-button.active span { color:#fff; }
-    .story-content { padding:clamp(17px,4vw,28px); border:1px solid #fff; border-radius:20px; background:rgba(255,255,255,.78); box-shadow:0 12px 30px #914c751c; }
-    .story-content-kicker { color:#b35e91; font-size:11px; font-weight:600; letter-spacing:3px; }
-    .story-content h2 { margin:7px 0 5px; color:#48243c; font:400 clamp(29px,6vw,43px) 'Baskervville',Georgia,serif; }
-    .story-content > p { margin:0 0 18px; color:#80516e; font-size:15px; }
-    .story-gallery { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
-    .story-photo { position:relative; min-width:0; padding:7px 7px 24px; border:0; border-radius:5px; background:#fff;
-      box-shadow:0 5px 15px #65334c22; cursor:pointer; transform:rotate(-1deg); }
-    .story-photo:nth-child(2) { transform:rotate(1.5deg); }
-    .story-photo:nth-child(3) { transform:rotate(-.5deg); }
+    .story-masthead {
+      position:relative; display:flex; justify-content:space-between; align-items:end; gap:12px;
+      padding:10px 5px 13px; border-top:3px solid #241b24; border-bottom:1px solid #241b24;
+      color:#241b24; text-transform:uppercase;
+    }
+    .story-masthead small { display:block; font-size:10px; letter-spacing:3px; }
+    .story-masthead strong { font:italic 900 clamp(38px,8vw,76px)/.82 Georgia,serif; letter-spacing:-5px; }
+    .story-masthead .masthead-side { text-align:right; font-size:10px; line-height:1.5; letter-spacing:1px; }
+    .story-cover-strip {
+      display:grid; grid-template-columns:1.1fr .9fr; gap:12px; margin:14px 0;
+      padding:13px; background:#fff9f3; border:1px solid #332632;
+      box-shadow:6px 6px 0 #b34f89;
+      transform:rotate(-.35deg);
+    }
+    .story-cover-copy { align-self:center; padding:clamp(8px,2vw,22px); }
+    .story-cover-copy .story-sticker { display:inline-block; padding:5px 9px; color:#fff; background:#ed399b; font-size:10px; letter-spacing:2px; transform:rotate(-3deg); }
+    .story-cover-copy h1 { margin:14px 0 8px; color:#2c202c; font:900 clamp(42px,9vw,90px)/.82 Georgia,serif; letter-spacing:-5px; text-transform:uppercase; }
+    .story-cover-copy p { max-width:260px; margin:0; font-size:13px; line-height:1.4; text-transform:uppercase; letter-spacing:1px; }
+    .story-hero-image { width:100%; height:clamp(190px,32vw,340px); object-fit:cover; border:5px solid white; filter:saturate(.9); }
+    .story-chapters { display:flex; flex-wrap:wrap; justify-content:center; gap:7px; margin:18px 0 12px; }
+    .story-chapter-button { padding:8px 12px; border:1px solid #38283a; border-radius:0; color:#38283a; background:#fff8fb; cursor:pointer; font:700 11px 'Archivo Narrow',Arial,sans-serif; letter-spacing:1px; box-shadow:2px 2px 0 #38283a; }
+    .story-chapter-button span { margin-right:5px; }
+    .story-chapter-button.active { color:#fff; background:#ed399b; box-shadow:2px 2px 0 #38283a; }
+    .story-book {
+      position:relative; display:grid; grid-template-columns:1fr 1fr; gap:0;
+      margin:0 auto 12px; padding:12px; background:#f9f1e7;
+      border:1px solid #342535; box-shadow:9px 10px 0 #9b4778,0 15px 35px #5a244533;
+      perspective:1600px;
+    }
+    .story-book:before {
+      content:""; position:absolute; z-index:3; top:0; bottom:0; left:50%; width:17px;
+      transform:translateX(-50%); background:linear-gradient(90deg,#d9cbbb,#fff9f1 45%,#cdbdae);
+      box-shadow:inset 2px 0 3px #6e5b5540,inset -2px 0 3px #6e5b5540; pointer-events:none;
+    }
+    .story-content {
+      position:relative; min-width:0; min-height:420px; padding:clamp(18px,3vw,34px);
+      background:#fffdf8; border:0; border-radius:0; box-shadow:none;
+      background-image:linear-gradient(90deg,#e8dfd3 1px,transparent 1px);
+      background-size:100% 100%;
+    }
+    .story-content:before { content:""; position:absolute; inset:0 auto 0 0; width:4px; background:#ed399b; }
+    .story-content-kicker { color:#ed399b; font-size:10px; font-weight:700; letter-spacing:3px; }
+    .story-content h2 { margin:10px 0 5px; color:#241b24; font:900 clamp(31px,5vw,54px)/.95 Georgia,serif; letter-spacing:-2px; text-transform:uppercase; }
+    .story-content > p { margin:0 0 18px; color:#594c56; font-size:13px; text-transform:uppercase; letter-spacing:1px; }
+    .story-gallery { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:13px; }
+    .story-photo { position:relative; min-width:0; padding:6px 6px 24px; border:1px solid #ddd2c8; border-radius:0; background:white; box-shadow:2px 4px 8px #35233825; cursor:pointer; transform:rotate(-2deg); }
+    .story-photo:nth-child(2) { transform:rotate(2deg); }
+    .story-photo:nth-child(3) { transform:rotate(-1deg); }
     .story-photo img { display:block; width:100%; aspect-ratio:4/5; object-fit:cover; background:#f2d7e7; }
-    .story-photo span { position:absolute; left:5px; right:5px; bottom:6px; color:#754361; font-size:11px; text-align:center; }
-    .story-video-row { display:flex; flex-wrap:wrap; gap:9px; margin-top:18px; }
-    .story-video-button, .story-next-button { padding:12px 17px; border:0; border-radius:25px; color:#fff; background:linear-gradient(135deg,#b85f94,#824c86); cursor:pointer; font:600 12px 'Archivo Narrow',Arial,sans-serif; letter-spacing:1px; }
-    .story-video-button { background:#fff; color:#874b70; border:1px solid #d99abc; }
-    .story-bottom { display:flex; justify-content:space-between; align-items:center; gap:10px; margin:16px 0 8px; }
-    .story-progress { color:#87516f; font-size:11px; letter-spacing:1px; }
-    #storyMediaModal { position:fixed; inset:0; z-index:170; display:none; align-items:center; justify-content:center; padding:20px; background:rgba(35,13,29,.9); }
+    .story-photo span { position:absolute; left:5px; right:5px; bottom:6px; color:#4b3a48; font:italic 11px Georgia,serif; text-align:center; }
+    .story-video-row { display:flex; flex-wrap:wrap; gap:8px; margin-top:17px; }
+    .story-video-button,.story-next-button,.story-prev-button { padding:11px 14px; border:1px solid #302332; border-radius:0; color:#fff; background:#ed399b; cursor:pointer; font:700 11px 'Archivo Narrow',Arial,sans-serif; letter-spacing:1px; box-shadow:3px 3px 0 #302332; }
+    .story-video-button { color:#342535; background:#fff; }
+    .story-bottom { display:flex; justify-content:space-between; align-items:center; gap:10px; margin:18px 0 5px; }
+    .story-progress { color:#594052; font-size:10px; font-weight:700; letter-spacing:2px; }
+    .story-turning { animation:pageTurn .48s ease both; transform-origin:left center; }
+    @keyframes pageTurn { 0%{opacity:.45;transform:rotateY(-13deg) translateX(12px)} 100%{opacity:1;transform:rotateY(0) translateX(0)} }
+    #storyMediaModal { position:fixed; inset:0; z-index:170; display:none; align-items:center; justify-content:center; padding:20px; background:#211521eF; }
     #storyMediaModal.active { display:flex; }
-    .story-media-card { position:relative; width:min(850px,100%); padding:14px; border-radius:16px; background:#fff0f8; }
-    #storyMediaImage, #storyMediaVideo { display:none; width:100%; max-height:78vh; object-fit:contain; background:#120b10; border-radius:9px; }
-    #storyMediaImage.visible, #storyMediaVideo.visible { display:block; }
+    .story-media-card { position:relative; width:min(850px,100%); padding:14px; border:1px solid #342535; border-radius:0; background:#fff8f3; box-shadow:8px 8px 0 #ed399b; }
+    #storyMediaImage,#storyMediaVideo { display:none; width:100%; max-height:78vh; object-fit:contain; background:#120b10; }
+    #storyMediaImage.visible,#storyMediaVideo.visible { display:block; }
     #closeStoryMedia { display:block; margin:0 0 10px auto; }
-    #storyQuiz { display:none; margin-top:16px; padding:20px; border:1px dashed #c879a6; border-radius:16px; background:#fff7fc; }
+    #storyQuiz { display:none; margin-top:16px; padding:15px; border:1px dashed #ed399b; background:#fff8fb; }
     #storyQuiz.active { display:block; }
-    #storyQuiz h3 { margin:0 0 12px; color:#572b47; font:400 25px 'Baskervville',Georgia,serif; }
-    .story-quiz-option { display:block; width:100%; margin:8px 0; padding:11px; border:1px solid #dfa9c7; border-radius:10px; color:#70415e; background:#fff; text-align:left; cursor:pointer; }
-    #storyQuizResult { min-height:20px; margin-top:10px; color:#9a4d7c; font-weight:600; }
-    @media(max-width:600px) {
-      #srideviStory { padding:14px; }
-      .story-chapters { grid-template-columns:repeat(3,minmax(0,1fr)); }
+    #storyQuiz h3 { margin:0 0 10px; color:#302332; font:900 24px Georgia,serif; text-transform:uppercase; }
+    .story-quiz-option { display:block; width:100%; margin:7px 0; padding:10px; border:1px solid #d7a9c3; border-radius:0; color:#493347; background:#fff; text-align:left; cursor:pointer; }
+    #storyQuizResult { min-height:20px; margin-top:10px; color:#ed399b; font-weight:700; }
+    @media(max-width:650px) {
+      .story-cover-strip { grid-template-columns:1fr .85fr; padding:8px; gap:7px; }
+      .story-cover-copy { padding:5px; }
+      .story-cover-copy h1 { font-size:clamp(34px,10vw,58px); letter-spacing:-3px; }
+      .story-masthead strong { letter-spacing:-3px; }
+      .story-book { padding:7px; grid-template-columns:1fr; }
+      .story-book:before { display:none; }
+      .story-content { min-height:0; padding:20px 16px; }
       .story-gallery { grid-template-columns:repeat(2,minmax(0,1fr)); }
-      .story-gallery .story-photo:last-child { display:none; }
-      .story-hero-image { max-height:190px; }
+      .story-photo:nth-child(3) { display:none; }
+      .story-bottom { flex-wrap:wrap; }
     }
-
   </style>
 </head>
 
@@ -399,45 +429,64 @@
 
 
 
-  <!-- SRIDEVI HER STORY: Y2K DIGITAL SCRAPBOOK -->
+  <!-- SRIDEVI HER STORY: Y2K PRINT MAGAZINE -->
   <div id="srideviStory" aria-hidden="true">
     <main class="story-shell">
       <div class="story-topbar">
-        <span>SRIDEVI ARCHIVES · 001</span>
-        <button class="story-close" id="closeSrideviStory">✕ CLOSE</button>
+        <span>THE SRIDEVI ISSUE · NO. 001</span>
+        <button class="story-close" id="closeSrideviStory">✕ CLOSE MAGAZINE</button>
       </div>
-      <header class="story-hero">
-        <div class="story-sticker">✦ THE LIFE &amp; LEGACY OF AN ICON ✦</div>
-        <h1>HER STORY.</h1>
-        <p>Five chapters. Countless memories. One unforgettable star.</p>
-        <img class="story-hero-image" src="./sridevi-story-cover.jpg" alt="Sridevi portrait" onerror="this.style.display='none'">
+      <header class="story-masthead">
+        <div><small>THE SPECIAL COLLECTOR'S ISSUE</small><strong>ICON!</strong></div>
+        <div class="masthead-side">BOLLYWOOD FOREVER<br>EST. 1963 · THE LEGEND ISSUE</div>
       </header>
-      <nav class="story-chapters" id="storyChapters" aria-label="Sridevi story chapters">
-        <button class="story-chapter-button active" data-chapter="0"><span>🎀</span>01 · Beginning</button>
-        <button class="story-chapter-button" data-chapter="1"><span>📸</span>02 · The Rise</button>
-        <button class="story-chapter-button" data-chapter="2"><span>⭐</span>03 · The Icon</button>
-        <button class="story-chapter-button" data-chapter="3"><span>💿</span>04 · Comeback</button>
-        <button class="story-chapter-button" data-chapter="4"><span>💗</span>05 · Legacy</button>
-      </nav>
-      <section class="story-content" aria-live="polite">
-        <div class="story-content-kicker" id="storyChapterDate">1963 — 1975</div>
-        <h2 id="storyChapterTitle">The Beginning</h2>
-        <p id="storyChapterCaption">Every star has a beginning.</p>
-        <div class="story-gallery" id="storyGallery"></div>
-        <div class="story-video-row" id="storyVideoRow"></div>
-        <div id="storyQuiz">
-          <h3>How well do you know Sridevi?</h3>
-          <p id="storyQuizQuestion">Which film featured Sridevi as an English student who rediscovers her confidence?</p>
-          <button class="story-quiz-option" data-answer="wrong">Mr. India</button>
-          <button class="story-quiz-option" data-answer="correct">English Vinglish</button>
-          <button class="story-quiz-option" data-answer="wrong">Chandni</button>
-          <div id="storyQuizResult"></div>
+      <section class="story-cover-strip">
+        <div class="story-cover-copy">
+          <span class="story-sticker">THE SRI DEVI EDITION ✦</span>
+          <h1>HER<br>STORY.</h1>
+          <p>From first steps to forever icon. Flip through the moments that made her.</p>
         </div>
-        <div class="story-bottom">
-          <span class="story-progress" id="storyProgress">CHAPTER 01 / 05</span>
-          <button class="story-next-button" id="storyNextButton">NEXT CHAPTER →</button>
-        </div>
+        <img class="story-hero-image" src="./sridevi-story-cover.jpg" alt="Sridevi magazine cover portrait" onerror="this.style.display='none'">
       </section>
+      <nav class="story-chapters" id="storyChapters" aria-label="Magazine chapters">
+        <button class="story-chapter-button active" data-chapter="0"><span>♡</span>01 BEGINNING</button>
+        <button class="story-chapter-button" data-chapter="1"><span>✧</span>02 THE RISE</button>
+        <button class="story-chapter-button" data-chapter="2"><span>★</span>03 THE ICON</button>
+        <button class="story-chapter-button" data-chapter="3"><span>◎</span>04 COMEBACK</button>
+        <button class="story-chapter-button" data-chapter="4"><span>♥</span>05 LEGACY</button>
+      </nav>
+      <div class="story-book">
+        <section class="story-content" id="storyPage" aria-live="polite">
+          <div class="story-content-kicker" id="storyChapterDate">1963 — 1975 · THE EARLY YEARS</div>
+          <h2 id="storyChapterTitle">The Beginning</h2>
+          <p id="storyChapterCaption">Every star has a beginning.</p>
+          <div class="story-gallery" id="storyGallery"></div>
+          <div class="story-video-row" id="storyVideoRow"></div>
+          <div id="storyQuiz">
+            <h3>Pop quiz!</h3>
+            <p id="storyQuizQuestion">Which film featured Sridevi as an English student who rediscovers her confidence?</p>
+            <button class="story-quiz-option" data-answer="wrong">Mr. India</button>
+            <button class="story-quiz-option" data-answer="correct">English Vinglish</button>
+            <button class="story-quiz-option" data-answer="wrong">Chandni</button>
+            <div id="storyQuizResult"></div>
+          </div>
+          <div class="story-bottom">
+            <button class="story-prev-button" id="storyPrevButton">← PREVIOUS</button>
+            <span class="story-progress" id="storyProgress">PAGE 01 / 05</span>
+            <button class="story-next-button" id="storyNextButton">TURN PAGE →</button>
+          </div>
+        </section>
+        <aside class="story-content" aria-label="Magazine side notes">
+          <div class="story-content-kicker">FROM THE ARCHIVES ✦</div>
+          <h2 style="font-size:clamp(25px,4vw,40px)">A STAR<br>IN THE<br>MAKING.</h2>
+          <p>Photographs, film moments and little pieces of cinema history.</p>
+          <div style="margin:18px 0;padding:14px;border:1px dashed #ed399b;background:#fff8fb;transform:rotate(2deg)">
+            <div style="font:italic 22px Georgia,serif;color:#ed399b">“Forever on screen.”</div>
+            <p style="margin:8px 0 0;font-size:11px;letter-spacing:1px">THE SRIDEVI ARCHIVE · SPECIAL EDITION</p>
+          </div>
+          <div style="font-size:10px;letter-spacing:2px;line-height:1.7">CUT OUT THE MOMENTS.<br>KEEP THE MEMORIES.<br>FLIP TO THE NEXT PAGE →</div>
+        </aside>
+      </div>
     </main>
   </div>
   <div id="storyMediaModal" aria-hidden="true">
@@ -729,12 +778,18 @@
 
     function renderSrideviStoryChapter(index) {
       activeStoryChapter = index;
+      const page = document.getElementById("storyPage");
+      page.classList.remove("story-turning");
+      void page.offsetWidth;
+      page.classList.add("story-turning");
       const chapter = srideviStoryChapters[index];
       document.getElementById("storyChapterDate").textContent = chapter.date;
       document.getElementById("storyChapterTitle").textContent = chapter.title;
       document.getElementById("storyChapterCaption").textContent = chapter.caption;
-      document.getElementById("storyProgress").textContent = `CHAPTER 0${index + 1} / 05`;
-      document.getElementById("storyNextButton").textContent = index === 4 ? "BACK TO BEGINNING ↺" : "NEXT CHAPTER →";
+      document.getElementById("storyProgress").textContent = `PAGE 0${index + 1} / 05`;
+      document.getElementById("storyNextButton").textContent = index === 4 ? "BACK TO COVER ↺" : "TURN PAGE →";
+      document.getElementById("storyPrevButton").disabled = index === 0;
+      document.getElementById("storyPrevButton").style.opacity = index === 0 ? ".35" : "1";
       document.querySelectorAll(".story-chapter-button").forEach(button => {
         button.classList.toggle("active", Number(button.dataset.chapter) === index);
       });
@@ -824,6 +879,9 @@
     });
     document.getElementById("storyNextButton").addEventListener("click", () => {
       renderSrideviStoryChapter((activeStoryChapter + 1) % srideviStoryChapters.length);
+    });
+    document.getElementById("storyPrevButton").addEventListener("click", () => {
+      if (activeStoryChapter > 0) renderSrideviStoryChapter(activeStoryChapter - 1);
     });
     document.getElementById("closeSrideviStory").addEventListener("click", closeSrideviStory);
     document.getElementById("closeStoryMedia").addEventListener("click", closeStoryMedia);
