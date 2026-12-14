@@ -9,7 +9,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Baskervville:ital,wght@0,400;0,600;1,400&family=Archivo+Narrow:wght@400;600&family=Anton&family=Bangers&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Baskervville:ital,wght@0,400;0,600;1,400&family=Archivo+Narrow:wght@400;600&family=Anton&family=Bangers&family=Caveat:wght@500;700&family=Limelight&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
 
   <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
@@ -704,6 +704,51 @@
     .mb-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 20px; opacity: 0; pointer-events: none; transition: opacity .4s; }
     #mbResult.ready .mb-actions, #mbResult.ready .mb-fliphint { opacity: 1; pointer-events: auto; }
     #mbShare { grid-column: 1 / -1; font-size: 30px; padding: 17px; }
+
+    /* CHAPLIN GAME: "DON'T GET CAUGHT!", a silent-film red light green light */
+    #chaplinGame { position: fixed; inset: 0; z-index: 145; display: none; background: #000; overflow: hidden;
+      touch-action: none; -webkit-user-select: none; user-select: none; }
+    #chaplinGame.active { display: block; }
+    #cgCanvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    .cg-hud { position: absolute; z-index: 3; left: 16px; top: 14px; color: #eee; font: 400 22px/1 'Limelight', Georgia, serif;
+      letter-spacing: 1px; text-shadow: 0 0 6px #000; pointer-events: none; }
+    .cg-hud small { display: block; margin-top: 4px; font: italic 15px/1 'IM Fell English', Georgia, serif; color: #bbb; letter-spacing: 0; }
+    #cgClose { position: absolute; z-index: 6; right: 14px; top: 12px; border: 1px solid #ddd; background: rgba(0,0,0,.6); color: #eee;
+      padding: 7px 12px; font: 400 15px/1 'Limelight', Georgia, serif; letter-spacing: 1px; cursor: pointer; }
+    .cg-hint { position: absolute; z-index: 3; left: 0; right: 0; bottom: 5%; text-align: center; color: #f2f2f2; pointer-events: none;
+      font: 400 17px/1.3 'Limelight', Georgia, serif; letter-spacing: 2px; text-shadow: 0 0 8px #000; transition: opacity .8s; }
+    .cg-hint.gone { opacity: 0; }
+
+    /* silent-film title card */
+    .cg-card { position: absolute; inset: 0; z-index: 4; display: none; align-items: center; justify-content: center; padding: 24px;
+      background-color: #050505; cursor: pointer; }
+    .cg-card.on { display: flex; animation: cgCardIn .25s steps(3) both; }
+    @keyframes cgCardIn { from { opacity: 0; } to { opacity: 1; } }
+    .cg-card:after { content: ""; position: absolute; inset: 0; pointer-events: none; background-image: var(--grain); opacity: .1;
+      animation: cgGrain .35s steps(4) infinite; }
+    @keyframes cgGrain { 0% { background-position: 0 0; } 25% { background-position: -60px 40px; } 50% { background-position: 30px -70px; } 75% { background-position: -90px -20px; } }
+    .cg-inner { position: relative; width: min(440px, 100%); padding: 34px 26px 30px; text-align: center; color: #f1efe8;
+      border: 3px double #e8e4da; outline: 1px solid #e8e4da; outline-offset: 7px; animation: cgWeave .5s steps(2) infinite; }
+    @keyframes cgWeave { 50% { transform: translate(1px, -1px); } }
+    .cg-inner:before, .cg-inner:after { content: "❦"; position: absolute; left: 50%; transform: translateX(-50%); font-size: 22px; color: #e8e4da;
+      background: #050505; padding: 0 10px; line-height: 1; }
+    .cg-inner:before { top: -13px; } .cg-inner:after { bottom: -13px; transform: translateX(-50%) rotate(180deg); }
+    .cg-kicker { font: italic 18px/1.2 'IM Fell English', Georgia, serif; color: #cfcac0; margin-bottom: 10px; }
+    .cg-inner h2 { margin: 0 0 14px; font: 400 clamp(36px, 11vw, 54px)/1 'Limelight', Georgia, serif; letter-spacing: 1px; }
+    .cg-inner p { margin: 0 auto; max-width: 340px; font: 21px/1.35 'IM Fell English', Georgia, serif; color: #e9e5dc; }
+    .cg-tap { margin-top: 22px; font: italic 16px/1 'IM Fell English', Georgia, serif; color: #a9a49a; animation: cgBlink 1.2s steps(2) infinite; }
+    @keyframes cgBlink { 50% { opacity: .35; } }
+
+    /* end buttons + iris close */
+    .cg-end { position: absolute; z-index: 7; left: 0; right: 0; bottom: 9%; display: none; flex-direction: column; align-items: center; gap: 14px; }
+    .cg-end.on { display: flex; }
+    .cg-end button { min-width: 230px; padding: 13px 20px; cursor: pointer; background: #050505; color: #f1efe8; border: 3px double #e8e4da;
+      font: 400 19px/1 'Limelight', Georgia, serif; letter-spacing: 1.5px; }
+    .cg-iris { position: absolute; inset: 0; z-index: 5; pointer-events: none; display: none;
+      background: radial-gradient(circle at 50% 45%, transparent 0 var(--r), #000 calc(var(--r) + 1px)); }
+    .cg-iris.on { display: block; }
+    .cg-shake { animation: cgShake .4s linear; }
+    @keyframes cgShake { 20% { transform: translate(-7px, 3px); } 40% { transform: translate(6px, -4px); } 60% { transform: translate(-4px, 2px); } 80% { transform: translate(3px, 1px); } }
 </style>
 </head>
 
@@ -940,6 +985,19 @@
   </div>
   <div id="mbFlash"></div>
 
+  <!-- CHAPLIN GAME: DON'T GET CAUGHT! -->
+  <div id="chaplinGame" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Don't get caught, a Chaplin game">
+    <canvas id="cgCanvas"></canvas>
+    <div class="cg-hud"><span id="cgTime">0.0s</span><small id="cgBest"></small></div>
+    <button id="cgClose">✕ EXIT</button>
+    <div class="cg-hint" id="cgHint">HOLD TO WADDLE<br>LET GO WHEN THE MUSIC STOPS</div>
+    <div class="cg-card" id="cgCard"><div class="cg-inner">
+      <div class="cg-kicker" id="cgKicker"></div><h2 id="cgTitle"></h2><p id="cgText"></p><div class="cg-tap" id="cgTap"></div>
+    </div></div>
+    <div class="cg-iris" id="cgIris"></div>
+    <div class="cg-end" id="cgEnd"><button id="cgAgain">PLAY AGAIN</button><button id="cgBack">BACK TO THE POSTER</button></div>
+  </div>
+
   <!-- AR SCENE -->
 
   <a-scene
@@ -988,6 +1046,15 @@
           material="shader: flat; color: white; transparent: true; opacity: 0.001; depthWrite: false">
         </a-sphere>
 
+        <!-- CHAPLIN: Seema in disguise (bottom-left glow) -->
+        <a-sphere
+          id="chaplinHitbox"
+          radius="1"
+          position="-0.35 -0.235 0.05"
+          scale="0.115 0.175 0.1"
+          material="shader: flat; color: white; transparent: true; opacity: 0.001; depthWrite: false">
+        </a-sphere>
+
         <!-- ANIL (centre face) -->
         <a-sphere
           id="anilHitbox"
@@ -1010,6 +1077,7 @@
     const sridevi = document.getElementById("srideviHitbox");
     const anil = document.getElementById("anilHitbox");
     const mogambo = document.getElementById("mogamboHitbox");
+    const chaplin = document.getElementById("chaplinHitbox");
     const message = document.getElementById("message");
     const target = document.querySelector("[mindar-image-target]");
 
@@ -1060,7 +1128,7 @@
     // CAMERA SWITCH
 
     cameraSwitch.addEventListener("click", async () => {
-      if (switchingCamera || menuOpen || videoOpen || anilProfileOpen || boothOpen) return;
+      if (switchingCamera || menuOpen || videoOpen || anilProfileOpen || boothOpen || cgOpen) return;
 
       switchingCamera = true;
       cameraSwitch.disabled = true;
@@ -1965,7 +2033,7 @@
     }
 
     function openMogamboBooth() {
-      if (boothOpen || videoOpen || menuOpen || anilProfileOpen || switchingCamera) return;
+      if (boothOpen || cgOpen || videoOpen || menuOpen || anilProfileOpen || switchingCamera) return;
       boothOpen = true;
       message.style.display = "none";
       document.getElementById("mbError").style.display = "none";
@@ -2197,6 +2265,396 @@
     }
     document.getElementById("mbClose").addEventListener("click", closeMogamboBooth);
 
+    // CHAPLIN GAME: "DON'T GET CAUGHT!"
+    // Seema, disguised as Charlie Chaplin, sneaks into Mogambo's casino. Hold to waddle while the piano
+    // plays; when it stops the guard turns round: let go and freeze. Reach the door to win.
+    // File next to this page: chaplin-seema.png (her cutout). The music is made in code.
+    const chaplinGame = document.getElementById("chaplinGame");
+    const cgCanvas = document.getElementById("cgCanvas");
+    const cgCtx = cgCanvas.getContext("2d");
+    const cgCard = document.getElementById("cgCard");
+    const cgHint = document.getElementById("cgHint");
+    const cgEnd = document.getElementById("cgEnd");
+    const cgIris = document.getElementById("cgIris");
+    const cgSeema = new Image(); cgSeema.src = "./chaplin-seema.png";
+    const CG_START = 1.3, CG_DOOR = 3.78, CG_BACK = 4, CG_SPEED = 0.36;   // depth along the hallway
+    let cgOpen = false, cg = null, cgRaf = 0, cgScene = null, cgGrainTile = null, cgVig = null, cgW = 0, cgH = 0, cgDpr = 1;
+
+    // film grain tile (also used behind the title cards)
+    (function makeGrain() {
+      const c = document.createElement("canvas"); c.width = c.height = 220; const x = c.getContext("2d");
+      const im = x.createImageData(220, 220);
+      for (let i = 0; i < im.data.length; i += 4) { const v = Math.random() * 255; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; }
+      x.putImageData(im, 0, 0); cgGrainTile = c;
+      chaplinGame.style.setProperty("--grain", "url(" + c.toDataURL("image/png") + ")");
+    })();
+
+    // ---------- the hallway (drawn once per screen size) ----------
+    const cgHorizon = () => cgH * 0.36;
+    const cgUnit = d => (cgH * 0.267) / d;                 // pixels per world unit at depth d
+    const cgFloorY = d => cgHorizon() + cgH * 0.64 / d;
+    const cgX = (X, d) => cgW / 2 + X * cgUnit(d);
+    const cgY = (Y, d) => cgFloorY(d) - Y * cgUnit(d);     // Y = height above the floor
+
+    function cgDrawScene() {
+      const c = document.createElement("canvas"); c.width = cgW * cgDpr; c.height = cgH * cgDpr;
+      const x = c.getContext("2d"); x.scale(cgDpr, cgDpr);
+      const HW = 2.2, CEIL = 4, D0 = 0.55;
+      x.fillStyle = "#141414"; x.fillRect(0, 0, cgW, cgH);
+      const quad = (pts, fill) => { x.beginPath(); pts.forEach(([a, b], i) => i ? x.lineTo(a, b) : x.moveTo(a, b)); x.closePath(); x.fillStyle = fill; x.fill(); };
+      // ceiling
+      quad([[cgX(-HW, D0), cgY(CEIL, D0)], [cgX(HW, D0), cgY(CEIL, D0)], [cgX(HW, CG_BACK), cgY(CEIL, CG_BACK)], [cgX(-HW, CG_BACK), cgY(CEIL, CG_BACK)]], "#1d1d1d");
+      // side walls with panels
+      for (const s of [-1, 1]) {
+        quad([[cgX(s * HW, D0), cgY(0, D0)], [cgX(s * HW, D0), cgY(CEIL, D0)], [cgX(s * HW, CG_BACK), cgY(CEIL, CG_BACK)], [cgX(s * HW, CG_BACK), cgY(0, CG_BACK)]], "#5c5c5c");
+        x.strokeStyle = "#3a3a3a"; x.lineWidth = 2;
+        for (let d = 1; d < CG_BACK; d += 0.5) {
+          x.beginPath(); x.moveTo(cgX(s * HW, d), cgY(0, d)); x.lineTo(cgX(s * HW, d), cgY(CEIL, d)); x.stroke();
+          // wall lamp
+          const lx = cgX(s * HW, d + 0.25), ly = cgY(2.6, d + 0.25), r = cgUnit(d + 0.25) * 0.22;
+          const g = x.createRadialGradient(lx, ly, 0, lx, ly, r * 4); g.addColorStop(0, "rgba(255,255,255,.55)"); g.addColorStop(1, "rgba(255,255,255,0)");
+          x.fillStyle = g; x.beginPath(); x.arc(lx, ly, r * 4, 0, 6.283); x.fill();
+          x.fillStyle = "#e8e8e8"; x.beginPath(); x.arc(lx, ly, r * .55, 0, 6.283); x.fill();
+        }
+        // dado rail
+        x.strokeStyle = "#7a7a7a"; x.lineWidth = 3;
+        x.beginPath(); x.moveTo(cgX(s * HW, D0), cgY(1.1, D0)); x.lineTo(cgX(s * HW, CG_BACK), cgY(1.1, CG_BACK)); x.stroke();
+      }
+      // checkerboard floor
+      const rows = [D0, 0.8, 1, 1.2, 1.45, 1.75, 2.1, 2.5, 3, 3.5, 4];
+      for (let r = 0; r < rows.length - 1; r++) for (let k = 0; k < 8; k++) {
+        const X0 = -HW + k * (2 * HW / 8), X1 = X0 + 2 * HW / 8, d0 = rows[r], d1 = rows[r + 1];
+        quad([[cgX(X0, d0), cgFloorY(d0)], [cgX(X1, d0), cgFloorY(d0)], [cgX(X1, d1), cgFloorY(d1)], [cgX(X0, d1), cgFloorY(d1)]], (r + k) % 2 ? "#e2e2e2" : "#202020");
+      }
+      // back wall
+      const bx0 = cgX(-HW, CG_BACK), bx1 = cgX(HW, CG_BACK), by0 = cgY(CEIL, CG_BACK), by1 = cgY(0, CG_BACK);
+      x.fillStyle = "#8c8c8c"; x.fillRect(bx0, by0, bx1 - bx0, by1 - by0);
+      x.strokeStyle = "#6b6b6b"; x.lineWidth = 1.5;
+      for (let X = -HW; X <= HW; X += 0.4) { x.beginPath(); x.moveTo(cgX(X, CG_BACK), by0); x.lineTo(cgX(X, CG_BACK), by1); x.stroke(); }
+      // casino door with sign
+      const dx0 = cgX(-0.7, CG_BACK), dx1 = cgX(0.7, CG_BACK), dy0 = cgY(2.5, CG_BACK);
+      const glow = x.createRadialGradient(cgW / 2, dy0, 0, cgW / 2, dy0, (dx1 - dx0) * 1.3);
+      glow.addColorStop(0, "rgba(255,255,255,.5)"); glow.addColorStop(1, "rgba(255,255,255,0)");
+      x.fillStyle = glow; x.fillRect(dx0 - 80, dy0 - 80, dx1 - dx0 + 160, by1 - dy0 + 80);
+      x.fillStyle = "#1a1a1a"; x.fillRect(dx0 - 5, dy0 - 5, dx1 - dx0 + 10, by1 - dy0 + 5);
+      x.fillStyle = "#2e2e2e"; x.fillRect(dx0, dy0, dx1 - dx0, by1 - dy0);
+      x.strokeStyle = "#9a9a9a"; x.lineWidth = 2; x.beginPath(); x.moveTo(cgW / 2, dy0); x.lineTo(cgW / 2, by1); x.stroke();
+      for (const s of [-1, 1]) { x.fillStyle = "#cfcfcf"; x.beginPath(); x.arc(cgX(s * 0.35, CG_BACK), cgY(1.7, CG_BACK), cgUnit(CG_BACK) * .17, 0, 6.283); x.fill(); }
+      x.fillStyle = "#f2f2f2"; x.textAlign = "center"; x.font = Math.round(cgUnit(CG_BACK) * 0.5) + "px Limelight, Georgia, serif";
+      x.fillText("CASINO", cgW / 2, cgY(2.75, CG_BACK));
+      // soft dark corners
+      const vg = x.createRadialGradient(cgW / 2, cgH * .5, cgH * .25, cgW / 2, cgH * .5, cgH * .8);
+      vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(0,0,0,.78)");
+      cgVig = vg;
+      return c;
+    }
+
+    // ---------- the guard (a generic henchman, drawn in code) ----------
+    function cgDrawGuard(turn) {
+      const d = 3.85, X = 1.15, u = cgUnit(d), cx = cgX(X, d), fy = cgFloorY(d);
+      const front = turn > 0.5, sx = Math.max(0.08, Math.abs(Math.cos(turn * Math.PI)));
+      const x = cgCtx; x.save(); x.translate(cx, fy); x.scale(sx, 1);
+      x.fillStyle = "rgba(0,0,0,.35)"; x.beginPath(); x.ellipse(0, 0, u * .45, u * .09, 0, 0, 6.283); x.fill();
+      x.fillStyle = "#0e0e0e";                                       // shoes
+      x.beginPath(); x.ellipse(-u * .15, -u * .03, u * .14, u * .05, 0, 0, 6.283); x.ellipse(u * .15, -u * .03, u * .14, u * .05, 0, 0, 6.283); x.fill();
+      x.fillStyle = "#181818";                                       // trousers, slightly tapered
+      x.beginPath(); x.moveTo(-u * .3, -u * .95); x.lineTo(-u * .03, -u * .95); x.lineTo(-u * .06, -u * .05); x.lineTo(-u * .25, -u * .05); x.closePath(); x.fill();
+      x.beginPath(); x.moveTo(u * .03, -u * .95); x.lineTo(u * .3, -u * .95); x.lineTo(u * .25, -u * .05); x.lineTo(u * .06, -u * .05); x.closePath(); x.fill();
+      x.fillStyle = "#2c2c2c";                                       // jacket with rounded shoulders
+      x.beginPath(); x.moveTo(-u * .36, -u * .82);
+      x.lineTo(-u * .4, -u * 1.42); x.quadraticCurveTo(-u * .42, -u * 1.56, -u * .26, -u * 1.58);
+      x.lineTo(u * .26, -u * 1.58); x.quadraticCurveTo(u * .42, -u * 1.56, u * .4, -u * 1.42);
+      x.lineTo(u * .36, -u * .82); x.closePath(); x.fill();
+      x.fillStyle = "#262626";                                       // arms
+      x.beginPath(); x.moveTo(-u * .4, -u * 1.46); x.quadraticCurveTo(-u * .56, -u * 1.2, -u * .5, -u * .92); x.lineTo(-u * .38, -u * .92); x.lineTo(-u * .33, -u * 1.36); x.closePath(); x.fill();
+      x.beginPath(); x.moveTo(u * .4, -u * 1.46); x.quadraticCurveTo(u * .56, -u * 1.2, u * .5, -u * .92); x.lineTo(u * .38, -u * .92); x.lineTo(u * .33, -u * 1.36); x.closePath(); x.fill();
+      x.fillStyle = "#a9a9a9";                                       // hands
+      x.beginPath(); x.arc(-u * .45, -u * .88, u * .06, 0, 6.283); x.arc(u * .45, -u * .88, u * .06, 0, 6.283); x.fill();
+      if (front) {
+        x.fillStyle = "#e6e6e6"; x.beginPath(); x.moveTo(-u * .1, -u * 1.58); x.lineTo(u * .1, -u * 1.58); x.lineTo(0, -u * 1.28); x.fill();
+        x.fillStyle = "#0d0d0d"; x.beginPath(); x.moveTo(-u * .03, -u * 1.55); x.lineTo(u * .03, -u * 1.55); x.lineTo(u * .045, -u * 1.3); x.lineTo(0, -u * 1.25); x.lineTo(-u * .045, -u * 1.3); x.fill();
+        x.strokeStyle = "#555"; x.lineWidth = Math.max(1, u * .015); x.beginPath(); x.moveTo(0, -u * 1.25); x.lineTo(0, -u * .85); x.stroke();
+      } else {
+        x.strokeStyle = "#202020"; x.lineWidth = Math.max(1, u * .02); x.beginPath(); x.moveTo(0, -u * 1.56); x.lineTo(0, -u * .84); x.stroke();   // back seam
+      }
+      x.fillStyle = front ? "#bdbdbd" : "#1c1c1c";                   // head (face or back of the head)
+      x.beginPath(); x.ellipse(0, -u * 1.74, u * .16, u * .19, 0, 0, 6.283); x.fill();
+      x.fillStyle = front ? "#bdbdbd" : "#1c1c1c"; x.fillRect(-u * .06, -u * 1.6, u * .12, u * .05);   // neck
+      if (front) {
+        x.fillStyle = "#0a0a0a";
+        x.beginPath(); x.ellipse(-u * .065, -u * 1.75, u * .055, u * .033, 0, 0, 6.283); x.ellipse(u * .065, -u * 1.75, u * .055, u * .033, 0, 0, 6.283); x.fill();   // dark glasses
+        x.fillRect(-u * .01, -u * 1.76, u * .02, u * .012);
+        x.beginPath(); x.moveTo(-u * .07, -u * 1.64); x.quadraticCurveTo(0, -u * 1.68, u * .07, -u * 1.64); x.lineTo(u * .05, -u * 1.62); x.quadraticCurveTo(0, -u * 1.65, -u * .05, -u * 1.62); x.fill();   // moustache
+      }
+      x.fillStyle = "#0e0e0e";                                       // fedora
+      x.beginPath(); x.ellipse(0, -u * 1.88, u * .27, u * .045, 0, 0, 6.283); x.fill();
+      x.beginPath(); x.moveTo(-u * .15, -u * 1.89); x.lineTo(-u * .13, -u * 2.04); x.quadraticCurveTo(0, -u * 2.0, u * .13, -u * 2.04); x.lineTo(u * .15, -u * 1.89); x.closePath(); x.fill();
+      x.fillStyle = "#3a3a3a"; x.fillRect(-u * .15, -u * 1.93, u * .3, u * .035);   // hat band
+      x.restore();
+      if (cg && (cg.phase === "watch" || cg.phase === "turn" && turn > .6)) {   // he's looking
+        x.save(); x.fillStyle = "#fff"; x.font = Math.round(u * .55) + "px Limelight, Georgia, serif"; x.textAlign = "center";
+        x.fillText("!", cx, fy - u * 2.15); x.restore();
+      }
+    }
+
+    // ---------- Seema ----------
+    function cgDrawSeema() {
+      const d = cg.d, u = cgUnit(d), h = u * 1.75, cx = cgX(-0.1, d), fy = cgFloorY(d);
+      const x = cgCtx;
+      x.save(); x.fillStyle = "rgba(0,0,0,.4)"; x.beginPath(); x.ellipse(cx, fy, h * .2, h * .035, 0, 0, 6.283); x.fill(); x.restore();
+      x.save(); x.translate(cx, fy - cg.bob); x.rotate(cg.tilt);
+      if (cg.caught) x.rotate(Math.sin(performance.now() / 60) * .03);
+      if (cgSeema.complete && cgSeema.naturalWidth) {
+        const w = h * cgSeema.naturalWidth / cgSeema.naturalHeight;
+        x.drawImage(cgSeema, -w / 2, -h, w, h);
+      } else {                                                   // fallback silhouette if the picture is missing
+        x.fillStyle = "#0c0c0c"; x.fillRect(-h * .14, -h * .88, h * .28, h * .88);
+        x.beginPath(); x.arc(0, -h * .92, h * .08, 0, 6.283); x.fill(); x.fillRect(-h * .14, -h * 1.03, h * .28, h * .05);
+      }
+      x.restore();
+    }
+
+    // ---------- ragtime piano, made in code ----------
+    const cgMusic = (() => {
+      let ac = null, master = null, music = null, step = 0, nextT = 0, playing = false, timer = 0;
+      const STEP = 60 / 184 / 2;                  // eighth notes
+      const mf = m => 440 * Math.pow(2, (m - 69) / 12);
+      // 8 bars × 4 eighths. melody (null = rest), bass on 1 and 3, chord on 2 and 4
+      const MEL = [76, 79, null, 76, 84, null, 79, 76, 77, 81, null, 77, 76, 79, 76, 72,
+                   74, 77, null, 71, 72, 76, 79, null, 78, 81, 79, 77, 76, null, 72, null];
+      const BARS = [["C", 48, 43], ["C", 48, 43], ["F", 41, 48], ["C", 48, 43], ["G7", 43, 50], ["C", 48, 43], ["D7", 50, 43], ["C", 48, 36]];
+      const CH = { C: [60, 64, 67], F: [60, 65, 69], G7: [59, 62, 65], D7: [57, 60, 66] };
+      function note(m, t, len, vol, dest) {
+        for (const [type, mult, v, det] of [["triangle", 1, 1, 0], ["sine", 2, .25, 6], ["square", 1, .04, -7]]) {
+          const o = ac.createOscillator(), g = ac.createGain();
+          o.type = type; o.frequency.value = mf(m) * mult; o.detune.value = det + (Math.random() * 6 - 3);
+          g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol * v, t + .006); g.gain.exponentialRampToValueAtTime(.0005, t + len);
+          o.connect(g); g.connect(dest); o.start(t); o.stop(t + len + .05);
+        }
+      }
+      function schedule() {
+        while (playing && nextT < ac.currentTime + .12) {
+          const k = step % 32, bar = BARS[k >> 2], pos = k & 3;
+          if (pos === 0) note(bar[1], nextT, .5, .2, music);
+          if (pos === 2) note(bar[2], nextT, .5, .18, music);
+          if (pos === 1 || pos === 3) { const ch = k >= 26 && k < 28 ? CH.G7 : CH[bar[0]]; ch.forEach(m => note(m, nextT, .22, .07, music)); }
+          if (MEL[k] != null) note(MEL[k], nextT, .34, .17, music);
+          step++; nextT += STEP;
+        }
+      }
+      function init() {
+        if (ac) { if (ac.state === "suspended") ac.resume(); return; }
+        ac = new (window.AudioContext || window.webkitAudioContext)();
+        const lp = ac.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 3400;     // old-record warmth
+        const comp = ac.createDynamicsCompressor();
+        master = ac.createGain(); master.gain.value = .9;
+        music = ac.createGain(); music.gain.value = 1;
+        music.connect(lp); lp.connect(comp); comp.connect(master); master.connect(ac.destination);
+        // projector crackle, always running quietly
+        const len = ac.sampleRate * 2, buf = ac.createBuffer(1, len, ac.sampleRate), d = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * .012 + (Math.random() < .0006 ? (Math.random() * 2 - 1) * .5 : 0);
+        const src = ac.createBufferSource(); src.buffer = buf; src.loop = true;
+        const cg2 = ac.createGain(); cg2.gain.value = .5; src.connect(cg2); cg2.connect(master); src.start();
+        timer = setInterval(schedule, 30);
+      }
+      return {
+        init,
+        start() { if (!ac || playing) return; playing = true; music.gain.cancelScheduledValues(ac.currentTime); music.gain.setValueAtTime(1, ac.currentTime); nextT = ac.currentTime + .03; },
+        stop() { if (!ac || !playing) return; playing = false; music.gain.setTargetAtTime(0, ac.currentTime, .012); },
+        reset() { step = 0; },
+        sting(kind) {      // short sounds: "caught" thud or "win" flourish
+          if (!ac) return; const t = ac.currentTime + .02;
+          if (kind === "caught") [36, 37, 42, 43].forEach(m => note(m, t, 1.1, .2, master));
+          if (kind === "win") [60, 64, 67, 72, 76, 79, 84].forEach((m, i) => note(m, t + i * .07, .6, .16, master));
+          if (kind === "click") { const b = ac.createBuffer(1, 1800, ac.sampleRate), dd = b.getChannelData(0); for (let i = 0; i < 1800; i++) dd[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / 1800, 4) * .6; const s = ac.createBufferSource(); s.buffer = b; s.connect(master); s.start(t); }
+        },
+        pauseAll() { if (ac) { this.stop(); ac.suspend(); } },
+        resumeAll() { if (ac) ac.resume(); }
+      };
+    })();
+
+    // ---------- title cards ----------
+    let cgCardAction = null;
+    function cgShowCard(kicker, title, text, tap, action) {
+      document.getElementById("cgKicker").textContent = kicker;
+      document.getElementById("cgTitle").textContent = title;
+      document.getElementById("cgText").textContent = text;
+      document.getElementById("cgTap").textContent = tap;
+      cgCard.classList.remove("on"); void cgCard.offsetWidth; cgCard.classList.add("on");
+      cgCardAction = action;
+    }
+    cgCard.addEventListener("click", () => {
+      if (!cgCardAction) return;
+      const a = cgCardAction; cgCardAction = null;
+      cgMusic.init(); cgMusic.sting("click");
+      cgCard.classList.remove("on");
+      a();
+    });
+
+    const CG_STORY = [
+      ["The true story", "A Disguise", "To get into Mogambo's casino, Seema had to dress up as a man."],
+      ["The true story", "Why Not Chaplin?", "Director Shekhar Kapur thought: why not Charlie Chaplin?"],
+      ["The true story", "One Gag After Another", "It was meant to be a small scene. Sridevi was so good, he kept adding gags."]
+    ];
+
+    // ---------- game state ----------
+    const cgRand = (a, b) => a + Math.random() * (b - a);
+    function cgNewRound() {
+      cg = { state: "play", d: CG_START, t: 0, phase: "back", pt: 0, pdur: cgRand(1.6, 2.8), turn: 0, holding: false,
+             tilt: 0, bob: 0, walk: 0, caught: false, fake: false };
+      cgMusic.reset(); cgMusic.start();
+      cgHint.classList.remove("gone");
+      setTimeout(() => cgHint.classList.add("gone"), 4200);
+    }
+    function cgProgress() { return Math.min(1, (cg.d - CG_START) / (CG_DOOR - CG_START)); }
+
+    function cgUpdate(dt) {
+      if (!cg || cg.state !== "play") return;
+      cg.t += dt; cg.pt += dt;
+      const p = cgProgress();
+      // the guard's routine
+      if (cg.phase === "back" && cg.pt >= cg.pdur) {
+        cg.pt = 0;
+        if (p > 0.2 && Math.random() < 0.28) { cg.phase = "fake"; cg.pdur = 0.4; cgMusic.stop(); }
+        else { cg.phase = "turn"; cg.pdur = 0.46 - 0.16 * p; cgMusic.stop(); }
+      } else if (cg.phase === "fake") {
+        cg.turn = Math.sin(Math.min(1, cg.pt / cg.pdur) * Math.PI) * 0.22;    // a twitch, not a turn
+        if (cg.pt >= cg.pdur) { cg.phase = "back"; cg.pt = 0; cg.turn = 0; cg.pdur = cgRand(0.6, 1.6); cgMusic.start(); }
+      } else if (cg.phase === "turn") {
+        cg.turn = Math.min(1, cg.pt / cg.pdur);
+        if (cg.turn >= 1) { cg.phase = "watch"; cg.pt = 0; cg.pdur = cgRand(1.0, 2.0); if (cg.holding) return cgCaught(); }
+      } else if (cg.phase === "watch") {
+        if (cg.holding) return cgCaught();
+        if (cg.pt >= cg.pdur) { cg.phase = "unturn"; cg.pt = 0; cg.pdur = 0.3; }
+      } else if (cg.phase === "unturn") {
+        cg.turn = 1 - Math.min(1, cg.pt / cg.pdur);
+        if (cg.pt >= cg.pdur) { cg.phase = "back"; cg.pt = 0; cg.turn = 0; cg.pdur = cgRand(1.2 - 0.5 * p, 3.0 - 1.3 * p); cgMusic.start(); }
+      }
+      // Seema: waddles while you hold, freezes mid-step when you let go
+      if (cg.holding) {
+        cg.d = Math.min(CG_DOOR, cg.d + CG_SPEED * dt);
+        cg.walk += dt * 10;
+        cg.tilt = Math.sin(cg.walk) * 0.1;
+        cg.bob = Math.abs(Math.sin(cg.walk)) * cgUnit(cg.d) * 0.05;
+      }
+      document.getElementById("cgTime").textContent = cg.t.toFixed(1) + "s";
+      if (cg.d >= CG_DOOR) cgWin();
+    }
+
+    function cgCaught() {
+      cg.state = "caught"; cg.caught = true; cg.holding = false;
+      cgMusic.stop(); cgMusic.sting("caught");
+      chaplinGame.classList.remove("cg-shake"); void chaplinGame.offsetWidth; chaplinGame.classList.add("cg-shake");
+      if (navigator.vibrate) navigator.vibrate(160);
+      setTimeout(() => cgShowCard("Mogambo's guard", "CAUGHT!", "He saw you move. Freeze faster next time!", "tap to try again", () => cgNewRound()), 700);
+    }
+
+    function cgWin() {
+      cg.state = "won"; cg.holding = false;
+      cgMusic.stop(); cgMusic.sting("win");
+      let best = null;
+      try { best = parseFloat(localStorage.getItem("mrindia-chaplin-best")); if (!best || cg.t < best) { localStorage.setItem("mrindia-chaplin-best", cg.t.toFixed(1)); best = cg.t; } } catch (e) {}
+      cgShowBest();
+      setTimeout(() => cgShowCard("Mr. India · 1987", "SHE MADE IT IN!", "Into Mogambo's casino in " + cg.t.toFixed(1) + " seconds.", "tap for the true story", () => cgStory(0)), 600);
+    }
+
+    function cgStory(i) {
+      if (i < CG_STORY.length) { const [k, t, p] = CG_STORY[i]; cgShowCard(k, t, p, "tap", () => cgStory(i + 1)); return; }
+      cgShowCard("", "THE END", "", "", null);
+      // iris closes on the end card, then the buttons appear
+      cgIris.classList.add("on");
+      const start = performance.now(), R = Math.hypot(cgW, cgH);
+      (function iris(now) {
+        const t = Math.min(1, (now - start) / 1600);
+        cgIris.style.setProperty("--r", (R * (1 - t * t) * 0.9 + 0) + "px");
+        if (t < 1) requestAnimationFrame(iris); else cgEnd.classList.add("on");
+      })(start);
+    }
+
+    function cgShowBest() {
+      let best = null; try { best = localStorage.getItem("mrindia-chaplin-best"); } catch (e) {}
+      document.getElementById("cgBest").textContent = best ? "best: " + best + "s" : "";
+    }
+
+    // ---------- drawing loop with the old-film look ----------
+    let cgLast = 0, cgScratch = [];
+    function cgFrame(now) {
+      const dt = cgLast ? Math.min(0.05, (now - cgLast) / 1000) : 0; cgLast = now;
+      cgUpdate(dt);
+      const x = cgCtx;
+      x.setTransform(cgDpr, 0, 0, cgDpr, 0, 0);
+      x.save();
+      x.translate((Math.random() - .5) * 1.6, (Math.random() - .5) * 1.6);     // gate weave
+      if (cgScene) x.drawImage(cgScene, 0, 0, cgW, cgH);
+      cgDrawGuard(cg ? cg.turn : 0);
+      if (cg) cgDrawSeema();
+      x.restore();
+      // flicker, grain, scratches, dust, vignette
+      x.fillStyle = "rgba(0,0,0," + (0.03 + Math.random() * 0.09) + ")"; x.fillRect(0, 0, cgW, cgH);
+      x.globalAlpha = 0.13; const ox = Math.random() * 220, oy = Math.random() * 220;
+      for (let gx = -ox; gx < cgW; gx += 220) for (let gy = -oy; gy < cgH; gy += 220) x.drawImage(cgGrainTile, gx, gy);
+      x.globalAlpha = 1;
+      if (Math.random() < 0.06) cgScratch.push({ x: Math.random() * cgW, life: 4 + Math.random() * 10 });
+      cgScratch = cgScratch.filter(s => s.life-- > 0);
+      x.strokeStyle = "rgba(230,230,230,.35)"; x.lineWidth = 1;
+      cgScratch.forEach(s => { x.beginPath(); x.moveTo(s.x, 0); x.lineTo(s.x + (Math.random() - .5) * 3, cgH); x.stroke(); });
+      for (let i = 0; i < 3; i++) if (Math.random() < .4) { x.fillStyle = Math.random() < .5 ? "rgba(0,0,0,.6)" : "rgba(255,255,255,.5)"; x.beginPath(); x.arc(Math.random() * cgW, Math.random() * cgH, Math.random() * 2.2, 0, 6.283); x.fill(); }
+      if (cgVig) { x.fillStyle = cgVig; x.fillRect(0, 0, cgW, cgH); }
+      cgRaf = requestAnimationFrame(cgFrame);
+    }
+
+    function cgResize() {
+      cgDpr = Math.min(window.devicePixelRatio || 1, 2);
+      cgW = chaplinGame.clientWidth; cgH = chaplinGame.clientHeight;
+      cgCanvas.width = cgW * cgDpr; cgCanvas.height = cgH * cgDpr;
+      cgScene = cgDrawScene();
+    }
+    window.addEventListener("resize", () => { if (cgOpen) cgResize(); });
+
+    // hold anywhere to waddle
+    const cgDown = e => { if (cg && cg.state === "play") { cg.holding = true; e.preventDefault(); } };
+    const cgUp = () => { if (cg) cg.holding = false; };
+    cgCanvas.addEventListener("pointerdown", cgDown);
+    window.addEventListener("pointerup", cgUp);
+    window.addEventListener("pointercancel", cgUp);
+    cgCanvas.addEventListener("contextmenu", e => e.preventDefault());
+
+    async function openChaplinGame() {
+      if (cgOpen || boothOpen || videoOpen || menuOpen || anilProfileOpen || switchingCamera) return;
+      cgOpen = true;
+      message.style.display = "none";
+      chaplinGame.classList.add("active");
+      chaplinGame.setAttribute("aria-hidden", "false");
+      cgEnd.classList.remove("on"); cgIris.classList.remove("on");
+      try { await document.fonts.load("40px Limelight"); } catch (e) {}
+      cgResize(); cgShowBest();
+      cg = { state: "intro", d: CG_START, t: 0, phase: "back", turn: 0, tilt: 0, bob: 0, holding: false };
+      cgLast = 0; cancelAnimationFrame(cgRaf); cgRaf = requestAnimationFrame(cgFrame);
+      cgHint.classList.add("gone");
+      cgShowCard("Mr. India presents", "DON'T GET CAUGHT!",
+        "Seema must sneak into Mogambo's casino. Hold to waddle. When the music stops, freeze!", "tap to begin",
+        () => { cgMusic.init(); cgNewRound(); });
+    }
+
+    function closeChaplinGame() {
+      if (!cgOpen) return;
+      cgOpen = false;
+      cancelAnimationFrame(cgRaf);
+      cgMusic.pauseAll();
+      cg = null; cgCardAction = null;
+      cgCard.classList.remove("on"); cgEnd.classList.remove("on"); cgIris.classList.remove("on");
+      chaplinGame.classList.remove("active");
+      chaplinGame.setAttribute("aria-hidden", "true");
+      message.style.display = "block";
+      message.textContent = targetVisible ? "CHOOSE A CHARACTER" : "SCAN THE MR. INDIA POSTER";
+    }
+    document.getElementById("cgClose").addEventListener("click", closeChaplinGame);
+    document.getElementById("cgBack").addEventListener("click", closeChaplinGame);
+    document.getElementById("cgAgain").addEventListener("click", () => {
+      cgEnd.classList.remove("on"); cgIris.classList.remove("on");
+      cgMusic.resumeAll(); cgMusic.sting("click"); cgNewRound();
+    });
+
     // POSTER CLICK DETECTION (raycast against the invisible hitboxes)
 
     function installDirectClickDetection() {
@@ -2215,7 +2673,8 @@
         const srideviMesh = sridevi.getObject3D("mesh");
         const anilMesh = anil.getObject3D("mesh");
         const mogamboMesh = mogambo.getObject3D("mesh");
-        if (!srideviMesh || !anilMesh || !mogamboMesh) {
+        const chaplinMesh = chaplin.getObject3D("mesh");
+        if (!srideviMesh || !anilMesh || !mogamboMesh || !chaplinMesh) {
           requestAnimationFrame(tryInstall);
           return;
         }
@@ -2235,7 +2694,7 @@
         };
 
         const onTap = event => {
-          if (menuOpen || videoOpen || anilProfileOpen || boothOpen || switchingCamera || !targetVisible) return;
+          if (menuOpen || videoOpen || anilProfileOpen || boothOpen || cgOpen || switchingCamera || !targetVisible) return;
 
           // Ignore taps on buttons / links
           if (event.target && event.target.closest &&
@@ -2254,12 +2713,14 @@
           srideviMesh.updateMatrixWorld(true);
           anilMesh.updateMatrixWorld(true);
           mogamboMesh.updateMatrixWorld(true);
+          chaplinMesh.updateMatrixWorld(true);
           raycaster.setFromCamera(pointer, scene.camera);
 
           const hits = [
             { hit: raycaster.intersectObject(srideviMesh, true)[0], open: openSridevi },
             { hit: raycaster.intersectObject(anilMesh, true)[0], open: selectAnil },   // his story starts straight away
-            { hit: raycaster.intersectObject(mogamboMesh, true)[0], open: openMogamboBooth }
+            { hit: raycaster.intersectObject(mogamboMesh, true)[0], open: openMogamboBooth },
+            { hit: raycaster.intersectObject(chaplinMesh, true)[0], open: openChaplinGame }
           ].filter(h => h.hit).sort((a, b) => a.hit.distance - b.hit.distance);
           if (!hits.length) return;
 
