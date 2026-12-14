@@ -2,13 +2,14 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
   <title>Mr. India AR Experience</title>
 
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Baskervville:ital,wght@0,400;0,600;1,400&family=Archivo+Narrow:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Baskervville:ital,wght@0,400;0,600;1,400&family=Archivo+Narrow:wght@400;600&family=Anton&display=swap" rel="stylesheet">
 
   <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
@@ -16,6 +17,7 @@
   <script>
     window.mrIndiaFacingMode = "environment";
 
+    if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
     const originalGetUserMedia =
       navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
 
@@ -28,10 +30,11 @@
       }
       return originalGetUserMedia(constraints);
     };
+    }
   </script>
 
   <style>
-    * { box-sizing: border-box; }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     body {
       margin: 0;
@@ -324,7 +327,7 @@
     .mag-page:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.16;background-image:radial-gradient(#ff8bc9 0.7px,transparent .7px);background-size:5px 5px;mix-blend-mode:screen}
     .mag-page .eyebrow{position:absolute;top:22px;left:25px;font-size:11px;letter-spacing:3px;color:#ff83c5;text-transform:uppercase;z-index:2}
     .mag-page .page-no{position:absolute;right:25px;bottom:18px;font-size:11px;letter-spacing:2px;color:#ff83c5;z-index:2}
-    .mag-page h2{font-family:Impact,'Arial Black',sans-serif;text-transform:uppercase;line-height:.84;letter-spacing:-2px;margin:0;color:#fff;font-size:clamp(48px,8vw,104px);text-shadow:4px 4px 0 #f04aa5;position:relative;z-index:2}
+    .mag-page h2{font-family:Impact,'Anton','Arial Black',sans-serif;text-transform:uppercase;line-height:.84;letter-spacing:-2px;margin:0;color:#fff;font-size:clamp(48px,8vw,104px);text-shadow:4px 4px 0 #f04aa5;position:relative;z-index:2}
     .mag-page p{font-size:clamp(12px,1.5vw,16px);line-height:1.35;max-width:260px;color:#f5dce9;position:relative;z-index:2}
     .mag-page img{display:block;object-fit:contain;object-position:center;background:#160b12;filter:none;cursor:zoom-in;transition:filter .25s,transform .25s}
     .mag-page img:hover{filter:none;transform:scale(1.025)}
@@ -385,7 +388,7 @@
     .spread-three .mag-inline-video{right:5%;bottom:20%;width:47%;height:29%}
     .film-buttons{right:5%;bottom:7%;max-width:50%;}
     .film-buttons button{font-size:12px;padding:12px 14px}
-    .quiz-launch{position:absolute;left:6%;bottom:8%;z-index:6;background:#ff35a6;color:#080008;border:0;padding:16px 22px;font-family:Impact,'Arial Black',sans-serif;font-size:clamp(20px,3vw,32px);letter-spacing:1px;box-shadow:6px 6px 0 #fff;cursor:pointer;transform:rotate(-3deg)}
+    .quiz-launch{position:absolute;left:6%;bottom:8%;z-index:6;background:#ff35a6;color:#080008;border:0;padding:16px 22px;font-family:Impact,'Anton','Arial Black',sans-serif;font-size:clamp(20px,3vw,32px);letter-spacing:1px;box-shadow:6px 6px 0 #fff;cursor:pointer;transform:rotate(-3deg)}
     .quiz-launch:hover{transform:rotate(0) scale(1.06)}
     #magQuiz{position:absolute;inset:0;z-index:8;background:#050505f5;display:none;align-items:center;justify-content:center;padding:25px}
     .mag-quiz-card{width:min(760px,94%);min-height:68%;display:flex;flex-direction:column;justify-content:center;text-align:left;border:5px solid #ff35a6;padding:clamp(24px,5vw,60px);background:radial-gradient(circle at 85% 15%,#541039,#10070e 55%);box-shadow:14px 14px 0 #fff}
@@ -400,10 +403,10 @@
     .mag-quiz-card{width:min(980px,98%);min-height:min(610px,88%);display:grid;grid-template-columns:44% 56%;overflow:hidden;border:4px solid #ff35a6;background:#10070e;box-shadow:12px 12px 0 #fff;text-align:left}
     .quiz-visual{position:relative;min-height:390px;background:#25101e;overflow:hidden}
     .quiz-visual img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;object-position:center;filter:none}
-    .quiz-visual:after{content:'SRI DEVI ARCHIVE';position:absolute;left:14px;bottom:14px;background:#ff35a6;color:#080008;padding:8px 11px;font:900 13px Impact,'Arial Black',sans-serif;letter-spacing:2px;transform:rotate(-4deg)}
+    .quiz-visual:after{content:'SRI DEVI ARCHIVE';position:absolute;left:14px;bottom:14px;background:#ff35a6;color:#080008;padding:8px 11px;font:900 13px Impact,'Anton','Arial Black',sans-serif;letter-spacing:2px;transform:rotate(-4deg)}
     .quiz-content{padding:clamp(18px,3vw,38px);display:flex;flex-direction:column;justify-content:center;min-width:0}
     .quiz-progress{color:#ff83c5;font:900 13px Arial,sans-serif;letter-spacing:2px;margin-bottom:12px}
-    .mag-quiz-card h3{font-family:Impact,'Arial Black',sans-serif;font-size:clamp(36px,5vw,64px);line-height:.9;margin:0 0 18px;color:#ff83c5;text-shadow:3px 3px #fff}
+    .mag-quiz-card h3{font-family:Impact,'Anton','Arial Black',sans-serif;font-size:clamp(36px,5vw,64px);line-height:.9;margin:0 0 18px;color:#ff83c5;text-shadow:3px 3px #fff}
     .mag-quiz-card p{font:900 clamp(20px,2.4vw,30px)/1.15 Arial,sans-serif;margin:0 0 18px;color:#fff}
     .mag-quiz-card button{display:block;width:100%;margin:6px 0;padding:13px 15px;background:#ff83c5;color:#090509;border:0;font-weight:900;font-size:clamp(14px,1.5vw,18px);text-align:left;cursor:pointer;transition:.15s}
     .mag-quiz-card button:hover{background:#fff;transform:translateX(5px)}
@@ -483,6 +486,21 @@
       .mag-hint{display:none!important;}
     }
 
+
+    /* ANDROID / CHROME FIXES */
+    #srideviMagazine{touch-action:pan-y;height:100vh;height:100dvh}
+    .mag-page img:hover{filter:none;transform:none}
+    @media (hover:hover){.mag-page img:hover{transform:scale(1.025)}}
+    .mag-page .mag-action:hover,.quiz-launch:hover,.mag-quiz-card button:hover{transform:none}
+    @media (hover:hover){
+      .mag-page .mag-action:hover{transform:translateY(-2px)}
+      .quiz-launch:hover{transform:rotate(0) scale(1.06)}
+      .mag-quiz-card button:hover{transform:translateX(5px)}
+    }
+    .mag-book{height:min(690px,82dvh)}
+    @media(max-width:650px){.mag-book{height:76dvh!important}}
+    #srideviMenu,#anilProfile,#blackfaceContextPanel{-webkit-backdrop-filter:blur(7px)}
+    .mag-inline-video video{background:#000}
 </style>
 </head>
 
@@ -528,14 +546,14 @@
         <h2>THE<br>FIRST<br>FRAME.</h2><p class="story-copy">Sridevi began acting as a child artist in 1967, at just four years old. She worked across Tamil, Telugu, Malayalam and Kannada cinema before becoming a leading star. Her screen journey started long before Bollywood knew her name.</p>
         <div class="mag-photo small-photo"><img src="https://static.abplive.com/wp-content/uploads/2018/12/08085153/5c0b8629a416fsrii.jpg?impolicy=abp_cdn&imwidth=380" alt="Sridevi early career" data-caption="From child artist to leading performer." onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg,#171017,#f04aa5)'"></div>
         <span class="mag-caption" style="left:5%;bottom:8%">ARCHIVE / 01</span>
-        <div class="mag-inline-video" data-inline-player><video preload="metadata" playsinline src="./sridevi-story-clip1.mp4"></video><span class="inline-label">EARLY YEARS · VIDEO</span><button class="inline-play" aria-label="Play video">▶</button><div class="inline-progress"><span></span></div></div><div class="page-no">01</div>
+        <div class="mag-inline-video" data-inline-player><video preload="auto" playsinline src="./sridevi-story-clip1.mp4#t=0.1"></video><span class="inline-label">EARLY YEARS · VIDEO</span><button class="inline-play" aria-label="Play video">▶&#xFE0E;</button><div class="inline-progress"><span></span></div></div><div class="page-no">01</div>
       </article>
       <article class="mag-page spread-two" data-page="2">
         <div class="eyebrow">02 / THE RISE</div>
         <h2>TOO<br>BIG TO<br>IGNORE.</h2><p class="story-copy rise-copy">By the late 1970s and early 1980s, Sridevi had become a major star in South Indian cinema. Her expressive performances and range made her stand out — from intense drama to comedy, dance and romance.</p>
         <div class="mag-photo big-photo"><img src="https://2.bp.blogspot.com/-jUlHW4rrbdk/Wripwkd28AI/AAAAAAAA7EM/XV536tcTW1EJojIzeJeIoNQWJ3OEtwmtgCLcBGAs/s1600/tumblr_p608rn2KnM1uqguqmo1_1280.jpg" alt="Sridevi in her rising years" data-caption="A screen presence that could not be ignored." onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg,#171017,#f04aa5)'"></div>
         <div class="mag-photo small-photo"><img src="https://cf-img-a-in.tosshub.com/sites/visualstory/wp/2025/08/Hawa-HawaiITG-1755071309878.png?size=%2A%3A900" alt="Sridevi dance performance" data-caption="The expressions. The movement. The star power." onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg,#171017,#f04aa5)'"></div>
-        <div class="mag-inline-video" data-inline-player style="left:6%;right:auto"><video preload="metadata" playsinline src="./sridevi-story-clip2.mp4"></video><span class="inline-label">THE RISE · VIDEO</span><button class="inline-play" aria-label="Play video">▶</button><div class="inline-progress"><span></span></div></div><div class="page-no">02</div>
+        <div class="mag-inline-video" data-inline-player style="left:6%;right:auto"><video preload="auto" playsinline src="./sridevi-story-clip2.mp4#t=0.1"></video><span class="inline-label">THE RISE · VIDEO</span><button class="inline-play" aria-label="Play video">▶&#xFE0E;</button><div class="inline-progress"><span></span></div></div><div class="page-no">02</div>
       </article>
       <article class="mag-page spread-three" data-page="3">
         <div class="eyebrow">03 / THE ICON</div>
@@ -549,7 +567,7 @@
         <h2>NEW<br>CHAPTER.<br>SAME<br>MAGIC.</h2><p class="story-copy comeback-copy">After a break from films, she returned with English Vinglish (2012), winning hearts as Shashi. In Mom (2017), she delivered another powerful performance and received the National Film Award for Best Actress.</p>
         <div class="mag-photo big-photo"><img src="https://thefederal.com/h-upload/2024/03/29/437469-englishvinglish1.jpg" alt="Sridevi in English Vinglish" data-caption="English Vinglish — a return that moved a new generation." onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg,#171017,#f04aa5)'"></div>
         <div class="mag-photo small-photo"><img src="https://images.indianexpress.com/2017/07/sridevi-mom-759.jpg" alt="Sridevi in Mom" data-caption="Mom — a powerful later performance." onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg,#171017,#f04aa5)'"></div>
-        <div class="mag-inline-video" data-inline-player style="left:5%;right:auto"><video preload="metadata" playsinline src="./sridevi-comeback-clip.mp4"></video><span class="inline-label">THE COMEBACK · VIDEO</span><button class="inline-play" aria-label="Play video">▶</button><div class="inline-progress"><span></span></div></div><div class="page-no">04</div>
+        <div class="mag-inline-video" data-inline-player style="left:5%;right:auto"><video preload="auto" playsinline src="./sridevi-comeback-clip.mp4#t=0.1"></video><span class="inline-label">THE COMEBACK · VIDEO</span><button class="inline-play" aria-label="Play video">▶&#xFE0E;</button><div class="inline-progress"><span></span></div></div><div class="page-no">04</div>
       </article>
       <article class="mag-page spread-five" data-page="5">
         <div class="eyebrow">05 / THE LEGACY</div>
@@ -574,7 +592,7 @@
         <h1 class="anil-title" id="anilProfileTitle">ARUN</h1>
         <p class="anil-subtitle">Anil Kapoor · Mr. India (1987)</p>
         <p class="anil-description">A warm-hearted, resourceful man who secretly uses an extraordinary invisibility device to protect a group of orphaned children. Arun's courage, humour, and compassion turn an ordinary life into an unforgettable fight against Mogambo.</p>
-        <button id="playAnilExperience">▶ &nbsp; ENTER ARUN'S STORY</button>
+        <button id="playAnilExperience">▶&#xFE0E; &nbsp; ENTER ARUN'S STORY</button>
       </div>
     </section>
   </div>
@@ -848,6 +866,7 @@
       if (Math.abs(dx) > 65) renderMagPage(magPage + (dx < 0 ? 1 : -1));
       dragStartX = null;
     });
+    magazine.addEventListener("pointercancel", () => { dragStartX = null; });
     function closeMagMedia() {
       magMediaModal.classList.remove("active");
       magModalVideo.pause(); magModalVideo.removeAttribute("src"); magModalVideo.load();
@@ -876,7 +895,7 @@
         } else { clip.pause(); }
       });
       clip.addEventListener("play", () => { player.classList.add("playing"); playButton.textContent = "Ⅱ"; });
-      clip.addEventListener("pause", () => { player.classList.remove("playing"); playButton.textContent = "▶"; });
+      clip.addEventListener("pause", () => { player.classList.remove("playing"); playButton.textContent = "▶\uFE0E"; });
       clip.addEventListener("ended", () => { player.classList.remove("playing"); playButton.textContent = "↻"; });
       clip.addEventListener("timeupdate", () => { progress.style.width = clip.duration ? (clip.currentTime / clip.duration * 100) + "%" : "0%"; });
       playButton.addEventListener("click", () => { if (clip.ended) { clip.currentTime = 0; clip.play().catch(() => {}); } });
@@ -886,7 +905,7 @@
       const clip = player.querySelector("video");
       clip.pause(); clip.src = button.dataset.filmSrc; clip.load();
       player.querySelector(".inline-label").textContent = button.textContent + " · PLAY";
-      player.querySelector(".inline-play").textContent = "▶";
+      player.querySelector(".inline-play").textContent = "▶\uFE0E";
       player.classList.remove("playing");
     }));
     document.getElementById("openMagQuiz").addEventListener("click", () => document.getElementById("magQuiz").classList.add("active"));
@@ -927,10 +946,12 @@
         const next = document.getElementById("quizNext"); next.textContent = quizIndex === quizQuestions.length-1 ? "SEE MY SCORE ✦" : "NEXT QUESTION →"; next.style.display="block";
       }));
     }
-    document.getElementById("openMagQuiz").addEventListener("click",()=>{quizIndex=0;quizScore=0;quizRoot.classList.add("active");renderQuizQuestion();});
+    document.getElementById("openMagQuiz").addEventListener("click",()=>{quizFinished=false;quizIndex=0;quizScore=0;quizRoot.classList.add("active");renderQuizQuestion();});
+    let quizFinished = false;
     document.getElementById("quizNext").addEventListener("click",()=>{
+      if(quizFinished){quizFinished=false;quizIndex=0;quizScore=0;renderQuizQuestion();return;}
       if(quizIndex < quizQuestions.length-1){quizIndex++;renderQuizQuestion();}
-      else {document.getElementById("quizProgress").textContent=`FINAL SCORE · ${quizScore} / ${quizQuestions.length}`;document.getElementById("quizQuestion").textContent=quizScore===5?"A TRUE SRIDEVI SUPERFAN!":"YOU KNOW YOUR SRIDEVI — GO AGAIN?";document.getElementById("quizAnswers").innerHTML="";document.getElementById("magQuizResult").textContent="THANKS FOR PLAYING ✦";document.getElementById("quizNext").textContent="PLAY AGAIN ↻";document.getElementById("quizNext").onclick=()=>{quizIndex=0;quizScore=0;renderQuizQuestion();};}
+      else {document.getElementById("quizProgress").textContent=`FINAL SCORE · ${quizScore} / ${quizQuestions.length}`;document.getElementById("quizQuestion").textContent=quizScore===5?"A TRUE SRIDEVI SUPERFAN!":"YOU KNOW YOUR SRIDEVI — GO AGAIN?";document.getElementById("quizAnswers").innerHTML="";document.getElementById("magQuizResult").textContent="THANKS FOR PLAYING ✦";document.getElementById("quizNext").textContent="PLAY AGAIN ↻";quizFinished=true;}
     });
     document.getElementById("closeMagQuiz").addEventListener("click",()=>quizRoot.classList.remove("active"));
     document.getElementById("magNext").addEventListener("dblclick", () => document.getElementById("magQuiz").classList.add("active"));
@@ -1057,7 +1078,7 @@
 
     video.addEventListener("pause", () => {
       if (currentExperience === "sridevi" && videoOpen && !video.ended && !blackfaceContextOpen) {
-        pauseSrideviVideo.textContent = "▶ RESUME";
+        pauseSrideviVideo.textContent = "▶\uFE0E RESUME";
         pauseSrideviVideo.classList.add("paused");
         showRandomSrideviFact();
       }
@@ -1206,7 +1227,18 @@
         }
 
         canvas.style.pointerEvents = "auto";
-        canvas.style.touchAction = "manipulation";
+        canvas.style.touchAction = "none";
+
+        // Swallow the follow-up click Android sends after a pointerup tap
+        const swallowGhostClick = () => {
+          const until = performance.now() + 650;
+          const handler = e => {
+            if (performance.now() < until) { e.stopPropagation(); e.preventDefault(); }
+            document.removeEventListener("click", handler, true);
+          };
+          document.addEventListener("click", handler, true);
+          setTimeout(() => document.removeEventListener("click", handler, true), 700);
+        };
 
         const onTap = event => {
           if (menuOpen || videoOpen || anilProfileOpen || switchingCamera || !targetVisible) return;
@@ -1233,6 +1265,7 @@
           const hitA = raycaster.intersectObject(anilMesh, true)[0];
           if (!hitS && !hitA) return;
 
+          swallowGhostClick();
           if (hitS && (!hitA || hitS.distance <= hitA.distance)) openSridevi();
           else openAnilProfile();
         };
