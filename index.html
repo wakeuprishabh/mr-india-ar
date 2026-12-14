@@ -9,7 +9,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Baskervville:ital,wght@0,400;0,600;1,400&family=Archivo+Narrow:wght@400;600&family=Anton&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Baskervville:ital,wght@0,400;0,600;1,400&family=Archivo+Narrow:wght@400;600&family=Anton&family=Bangers&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
 
   <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
@@ -597,72 +597,113 @@
     #adBackToFilm { display: block; margin: 16px auto 0; border: 0; cursor: pointer; background: #ff3b4a; color: #090304;
       padding: 12px 18px; font: 400 16px/1 'Anton', Impact, sans-serif; letter-spacing: 1.5px; box-shadow: 4px 4px 0 #fff; }
 
-    /* MOGAMBO'S PHOTOBOOTH — same print style as the magazine, in blue and black */
+    /* MOGAMBO'S PHOTOBOOTH — scrapbook style: navy-black, cream stars, felt stickers, paper labels */
     #mogamboBooth {
       position: fixed; inset: 0; z-index: 140; display: none; overflow-x: hidden; overflow-y: auto;
-      background: radial-gradient(ellipse at 50% 35%, #0b1a44 0%, #050a1c 50%, #020308 100%);
-      color: #fff; font-family: 'Archivo Narrow', Arial, sans-serif; -webkit-overflow-scrolling: touch;
+      background-color: #070b1a;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cpath fill='%23f4e9cf' fill-opacity='.55' d='M30 18l3.1 6.6 7.2.8-5.4 4.9 1.5 7.1L30 33.8l-6.4 3.6 1.5-7.1-5.4-4.9 7.2-.8z'/%3E%3Cpath fill='%23f4e9cf' fill-opacity='.35' d='M90 78l2.2 4.6 5 .6-3.7 3.4 1 5L90 89l-4.5 2.6 1-5-3.7-3.4 5-.6z'/%3E%3C/svg%3E");
+      color: #f4e9cf; font-family: 'Caveat', 'Comic Sans MS', cursive; -webkit-overflow-scrolling: touch;
     }
     #mogamboBooth.active { display: block; }
-    #mogamboBooth:before { content: ""; position: fixed; inset: 0; pointer-events: none; opacity: .16;
-      background-image: radial-gradient(#5b8cff 0.7px, transparent .7px); background-size: 5px 5px; }
-    .mb-top { position: relative; z-index: 3; display: flex; justify-content: space-between; align-items: center;
-      padding: 14px 18px 0; font-size: 11px; letter-spacing: 2px; color: #8fb0ff; }
-    #mbClose { border: 1px solid #2f6bff; background: #05070f; color: #9dbbff; padding: 8px 13px;
-      letter-spacing: 1px; cursor: pointer; font-family: 'Archivo Narrow', Arial, sans-serif; font-size: 12px; }
-    .mb-screen { position: relative; z-index: 2; display: none; width: min(480px, 100%); margin: 0 auto; padding: 10px 22px 26px; }
+    .mb-top { position: relative; z-index: 5; display: flex; justify-content: flex-end; padding: 14px 16px 0; }
+    #mbClose { border: 0; background: #f4e9cf; color: #070b1a; padding: 7px 12px; cursor: pointer; transform: rotate(2deg);
+      font: 700 18px/1 'Caveat', cursive; box-shadow: 0 2px 6px rgba(0,0,0,.4); }
+    .mb-screen { position: relative; z-index: 2; display: none; width: min(460px, 100%); margin: 0 auto; padding: 0 22px 30px; }
     .mb-screen.on { display: block; }
-    .mb-btn { display: block; border: 0; cursor: pointer; background: #2f6bff; color: #fff; padding: 14px 20px;
-      font: 400 19px/1 'Anton', Impact, 'Arial Black', sans-serif; letter-spacing: 1.5px; box-shadow: 5px 5px 0 #fff;
-      touch-action: manipulation; }
-    .mb-btn.ghost { background: #05070f; color: #9dbbff; border: 1px solid #2f6bff; box-shadow: none; font-size: 15px; }
-    .mb-btn:disabled { opacity: .45; cursor: default; }
+    .mb-stk { position: absolute; z-index: 4; pointer-events: none; }
+
+    /* paper-label buttons */
+    .mb-btn { position: relative; display: block; border: 0; cursor: pointer; touch-action: manipulation;
+      background: #f4e9cf; color: #070b1a; padding: 14px 22px; font: 400 26px/1 'Bangers', Impact, sans-serif; letter-spacing: 1.5px;
+      box-shadow: 0 3px 10px rgba(0,0,0,.45); transform: rotate(-1.2deg); }
+    .mb-btn:after { content: ""; position: absolute; width: 58px; height: 18px; right: -14px; top: -8px; transform: rotate(28deg);
+      background: rgba(176,222,168,.85); }
+    .mb-btn.alt { background: #4f7fc4; color: #fff; transform: rotate(1deg); }
+    .mb-btn.alt:after { background: rgba(255,210,63,.8); left: -14px; right: auto; transform: rotate(-24deg); }
+    .mb-btn.small { font-size: 20px; padding: 11px 16px; }
+    .mb-btn:disabled { opacity: .5; cursor: default; }
+    .mb-btn:active { transform: rotate(-1.2deg) scale(.96); }
 
     /* intro */
-    .mb-title { margin: 26px 0 8px; font: 400 clamp(48px, 15vw, 84px)/.9 'Anton', Impact, sans-serif; text-transform: uppercase;
-      letter-spacing: .5px; text-shadow: 4px 4px 0 #2f6bff; }
-    .mb-sub { margin: 0 0 22px; padding: 9px 11px; background: #060c20e8; border-left: 3px solid #2f6bff;
-      font: 15px/1.4 Arial, sans-serif; color: #dbe5ff; }
-    .mb-thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 30px; }
-    .mb-thumbs div { aspect-ratio: 1; overflow: hidden; border: 2px solid #2f6bff; box-shadow: 4px 4px 0 #1b3fd1; }
-    .mb-thumbs div:nth-child(1) { transform: rotate(-3deg); }
-    .mb-thumbs div:nth-child(3) { transform: rotate(3deg); }
-    .mb-thumbs img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block; }
-    #mbStart { width: 100%; font-size: 24px; padding: 17px 20px; }
-    #mbError { display: none; margin-top: 16px; color: #ffb3b3; font: 14px/1.4 Arial, sans-serif; }
+    .mb-title { position: relative; margin: 34px 0 4px; font: 400 clamp(58px, 17vw, 88px)/.9 'Bangers', Impact, sans-serif;
+      letter-spacing: 2px; color: #f4e9cf; transform: rotate(-2deg); }
+    .mb-title span { color: #ffd23f; }
+    .mb-note { margin: 10px 0 26px; font: 700 26px/1.15 'Caveat', cursive; color: #ffd23f; transform: rotate(-1deg); }
+    .mb-thumbs { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 34px; }
+    .mb-thumbs img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: center 25%; display: block; }
+    #mbStart { width: 100%; font-size: 32px; padding: 18px; }
+    #mbError { display: none; margin-top: 18px; font: 700 21px/1.2 'Caveat', cursive; color: #ffb3a8; }
 
-    /* shooting: Mogambo on top, you underneath */
-    .mb-cell { position: relative; width: min(100%, 36dvh); aspect-ratio: 1; margin: 0 auto; overflow: hidden;
-      border: 2px solid #2f6bff; box-shadow: 6px 6px 0 #1b3fd1; background: #0a1230; }
+    /* shooting */
+    .mb-cell { position: relative; width: min(100%, 35dvh); aspect-ratio: 1; margin: 0 auto; overflow: hidden; background: #0d1430; }
     .mb-cell img, .mb-cell video, .mb-cell canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-    .mb-cell img { object-position: center 20%; }
+    .mb-cell img { object-position: center 25%; }
     #mbVideo { transform: scaleX(-1); }
-    #mbFreeze { display: none; }
-    #mbFreeze.on { display: block; }
-    .mb-tag { position: absolute; z-index: 3; left: 0; top: 10px; background: #2f6bff; color: #fff;
-      padding: 4px 7px; font: 700 10px/1 Arial, sans-serif; letter-spacing: 1px; }
-    .mb-prompt { margin: 16px auto 14px; width: min(100%, 36dvh); text-align: center;
-      font: 400 clamp(20px, 6vw, 26px)/1.05 'Anton', Impact, sans-serif; text-transform: uppercase; letter-spacing: .5px;
-      text-shadow: 2px 2px 0 #2f6bff; }
+    #mbFreeze { display: none; } #mbFreeze.on { display: block; }
+    .mb-who { position: absolute; z-index: 3; left: 8px; top: 6px; font: 700 22px/1 'Caveat', cursive; color: #fff; text-shadow: 0 1px 4px rgba(0,0,0,.8); }
+    .mb-prompt { position: relative; width: fit-content; max-width: min(100%, 35dvh); margin: 14px auto 14px; padding: 6px 14px;
+      background: #f4e9cf; color: #070b1a; font: 700 24px/1.1 'Caveat', cursive; text-align: center; transform: rotate(-1.5deg);
+      box-shadow: 0 2px 8px rgba(0,0,0,.4); }
     #mbCount { position: absolute; inset: 0; z-index: 4; display: grid; place-items: center; pointer-events: none;
-      font: 400 120px/1 'Anton', Impact, sans-serif; color: #fff; text-shadow: 5px 5px 0 #2f6bff; }
+      font: 400 140px/1 'Bangers', Impact, sans-serif; color: #ffd23f; -webkit-text-stroke: 3px #070b1a; }
     #mbCount.pop { animation: mbPop .9s ease both; }
-    @keyframes mbPop { 0% { transform: scale(1.5); opacity: 0; } 25% { transform: scale(1); opacity: 1; } 80% { opacity: 1; } 100% { opacity: 0; } }
+    @keyframes mbPop { 0% { transform: scale(1.6) rotate(-8deg); opacity: 0; } 25% { transform: scale(1) rotate(0); opacity: 1; } 80% { opacity: 1; } 100% { opacity: 0; } }
     #mbFlash { position: fixed; inset: 0; z-index: 150; background: #fff; opacity: 0; pointer-events: none; }
     #mbFlash.on { animation: mbFlash .45s ease-out both; }
     @keyframes mbFlash { 0% { opacity: .95; } 100% { opacity: 0; } }
-    .mb-shotbar { display: flex; align-items: center; justify-content: space-between; gap: 14px; width: min(100%, 36dvh); margin: 20px auto 0; }
-    #mbShotNo { font: 400 22px/1 'Anton', Impact, sans-serif; letter-spacing: 1px; color: #9dbbff; }
-    #mbSnap { flex: 1; font-size: 20px; }
+    .mb-shotbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: min(100%, 35dvh); margin: 18px auto 0; }
+    #mbShotNo { font: 700 28px/1 'Caveat', cursive; color: #ffd23f; }
+    #mbSnap { flex: 1; }
 
-    /* the printed strip */
-    .mb-slot { position: relative; height: 10px; margin: 8px 6% 0; background: #000; border: 1px solid #2f6bff; z-index: 3; }
-    .mb-stripwrap { position: relative; overflow: hidden; margin: -5px 9% 0; padding-bottom: 12px; }
-    #mbStrip { display: block; width: 100%; height: auto; box-shadow: 0 10px 30px rgba(0,0,0,.6); transform: translateY(-102%); }
-    #mbStrip.print { animation: mbPrint 2.4s steps(24) forwards; }
+    /* pick his line */
+    .mb-pickhead { margin: 30px 0 2px; font: 400 52px/.95 'Bangers', Impact, sans-serif; letter-spacing: 2px; transform: rotate(-2deg); }
+    .mb-cards { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 26px 4px 22px; margin: 0 -22px; padding-left: 22px; padding-right: 22px;
+      scrollbar-width: none; }
+    .mb-cards::-webkit-scrollbar { display: none; }
+    .mb-line { position: relative; flex: 0 0 82%; scroll-snap-align: center; border: 0; padding: 0; background: none; cursor: pointer; text-align: center; color: #141414; }
+    .mb-line .bub { position: relative; display: grid; place-items: center; min-height: 170px; padding: 26px 26px; border-radius: 50%;
+      background: #ffd23f; border: 5px solid #141414; font: 400 30px/1.02 'Bangers', Impact, sans-serif; letter-spacing: 1px;
+      box-shadow: 0 6px 14px rgba(0,0,0,.45); }
+    .mb-line .bub:after { content: ""; position: absolute; left: 22%; top: -26px; width: 0; height: 0;
+      border-left: 14px solid transparent; border-right: 18px solid transparent; border-bottom: 32px solid #141414; }
+    .mb-line .from { display: block; margin-top: 12px; font: 700 21px/1.1 'Caveat', cursive; color: #f4e9cf; }
+    .mb-line .pick { position: absolute; right: -6px; top: -14px; width: 70px; opacity: 0; transform: scale(.5) rotate(-20deg); transition: .25s; }
+    .mb-line.sel .pick { opacity: 1; transform: none; }
+    .mb-line.sel .bub { outline: 4px dashed #f4e9cf; outline-offset: 6px; }
+    #mbPrintBtn { width: 100%; margin-top: 8px; font-size: 30px; padding: 17px; }
+
+    /* result: printed strip that flips */
+    .mb-slot { position: relative; height: 12px; margin: 26px 4% 0; background: #000; border-radius: 6px; box-shadow: inset 0 2px 4px rgba(255,255,255,.12); z-index: 3; }
+    .mb-stripwrap { position: relative; overflow: hidden; margin: -6px 9% 0; padding: 0 0 16px; perspective: 1400px; }
+    .mb-stripwrap.done { overflow: visible; }
+    .mb-print { transform: translateY(-102%); }
+    .mb-print.go { animation: mbPrint 2.4s steps(24) forwards; }
     @keyframes mbPrint { to { transform: none; } }
-    .mb-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; }
-    #mbShare { grid-column: 1 / -1; font-size: 22px; padding: 16px; }
+    .mb-flip { position: relative; transform-style: preserve-3d; transition: transform .8s cubic-bezier(.4,.2,.2,1); cursor: pointer; }
+    .mb-flip.flipped { transform: rotateY(180deg); }
+    .mb-face { -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+    .mb-front { position: relative; box-shadow: 0 12px 30px rgba(0,0,0,.6); }
+    #mbStrip { display: block; width: 100%; height: auto; }
+    #mbKhush { position: absolute; left: 4.63%; top: 85.42%; width: 55.56%; opacity: 0; pointer-events: none; }
+    #mbKhush.slap { animation: mbSlap .55s cubic-bezier(.2,1.6,.4,1) forwards; }
+    @keyframes mbSlap { 0% { opacity: 0; transform: scale(2.4) rotate(-14deg); } 60% { opacity: 1; } 100% { opacity: 1; transform: none; } }
+    .mb-back { position: absolute; inset: 0; transform: rotateY(180deg); overflow-y: auto; padding: 22px 18px;
+      background: #efe6d2 repeating-linear-gradient(0deg, transparent 0 27px, rgba(80,110,170,.18) 27px 28px);
+      color: #13204a; box-shadow: 0 12px 30px rgba(0,0,0,.6); font: 700 clamp(14px, 4vw, 17px)/1.18 'Caveat', cursive; }
+    .mb-back .stamp { display: inline-block; margin: 6px 0 10px; padding: 4px 9px; border: 3px solid #2f5bd1; color: #2f5bd1;
+      font: 400 17px/1 'Bangers', Impact, sans-serif; letter-spacing: 1.5px; transform: rotate(-4deg); opacity: .9; }
+    .mb-back h3 { margin: 0; font: 400 clamp(26px, 8vw, 34px)/1 'Bangers', Impact, sans-serif; letter-spacing: 1.5px; color: #070b1a; }
+    .mb-back .yrs { margin: 0 0 6px; font-size: 1.1em; color: #6a1b22; }
+    .mb-back ul { margin: 0 0 8px; padding-left: 16px; }
+    .mb-back li { margin: 1px 0; }
+    .mb-back .lines div { margin-bottom: 3px; }
+    .mb-back .lines b { font-family: 'Bangers', Impact, sans-serif; font-weight: 400; letter-spacing: .5px; font-size: .85em; }
+    .mb-back .fun { margin-top: 8px; color: #6a1b22; }
+    .mb-back .stk { position: absolute; pointer-events: none; }
+    .mb-fliphint { margin: 6px 0 0; text-align: center; font: 700 22px/1 'Caveat', cursive; color: #ffd23f; opacity: 0; transition: opacity .4s; }
+    .mb-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 20px; opacity: 0; pointer-events: none; transition: opacity .4s; }
+    #mbResult.ready .mb-actions, #mbResult.ready .mb-fliphint { opacity: 1; pointer-events: auto; }
+    #mbShare { grid-column: 1 / -1; font-size: 30px; padding: 17px; }
 </style>
 </head>
 
@@ -817,41 +858,83 @@
     </div>
   </div>
 
-  <!-- MOGAMBO'S PHOTOBOOTH -->
+  <!-- MOGAMBO'S PHOTOBOOTH (scrapbook style) -->
   <div id="mogamboBooth" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Mogambo's photobooth">
-    <div class="mb-top"><span>MR. INDIA · PHOTOBOOTH</span><button id="mbClose">✕ CLOSE</button></div>
+    <div class="mb-top"><button id="mbClose">✕ close</button></div>
 
     <section class="mb-screen" id="mbIntro">
-      <h2 class="mb-title">Mogambo's<br>Photobooth</h2>
-      <p class="mb-sub">Copy Mogambo. 3 shots, one strip, straight to WhatsApp.</p>
+      <img class="mb-stk" data-stk="redstar" data-size="200" style="width:96px;right:-6px;top:6px" alt="">
+      <img class="mb-stk" data-stk="sparkle" data-size="80" style="width:30px;left:46%;top:-6px" alt="">
+      <h2 class="mb-title">Mogambo's<br><span>Photobooth</span></h2>
+      <p class="mb-note">copy his 3 poses → get your strip ✶</p>
       <div class="mb-thumbs">
-        <div><img src="./mogambo-1.jpg" alt="Mogambo glaring"></div>
-        <div><img src="./mogambo-2.jpg" alt="Mogambo winking and pointing"></div>
-        <div><img src="./mogambo-3.jpg" alt="Mogambo with his hand on his chin"></div>
+        <img src="./mogambo-1.jpg" alt="Mogambo glaring">
+        <img src="./mogambo-2.jpg" alt="Mogambo winking and pointing">
+        <img src="./mogambo-3.jpg" alt="Mogambo with his hand on his chin">
+        <img class="mb-stk" data-stk="bluestar" data-size="200" style="width:64px;right:-16px;bottom:-26px" alt="">
       </div>
-      <button class="mb-btn" id="mbStart">START ▶&#xFE0E;</button>
-      <p id="mbError">The camera is blocked. Allow camera access for this site in your browser settings, then try again.</p>
+      <button class="mb-btn" id="mbStart">START!</button>
+      <p id="mbError">the camera is blocked :( allow camera for this site in your browser settings, then try again</p>
     </section>
 
     <section class="mb-screen" id="mbShoot">
-      <div class="mb-cell"><img id="mbMogambo" alt="Mogambo"><span class="mb-tag">MOGAMBO</span></div>
+      <div class="mb-cell"><img id="mbMogambo" alt="Mogambo"><span class="mb-who">mogambo</span></div>
       <div class="mb-prompt" id="mbPrompt"></div>
       <div class="mb-cell">
         <video id="mbVideo" playsinline webkit-playsinline muted autoplay></video>
         <canvas id="mbFreeze"></canvas>
-        <span class="mb-tag">YOU</span>
+        <span class="mb-who">you</span>
         <div id="mbCount"></div>
       </div>
-      <div class="mb-shotbar"><span id="mbShotNo">1 / 3</span><button class="mb-btn" id="mbSnap">I'M READY</button></div>
+      <div class="mb-shotbar"><span id="mbShotNo">1 / 3</span><button class="mb-btn small" id="mbSnap">I'M READY</button></div>
+    </section>
+
+    <section class="mb-screen" id="mbPick">
+      <img class="mb-stk" data-stk="bluestar" data-size="200" style="width:80px;right:0;top:14px" alt="">
+      <h2 class="mb-pickhead">Pick his line</h2>
+      <p class="mb-note" style="margin:4px 0 0">swipe → tap the one Mogambo says on your strip</p>
+      <div class="mb-cards" id="mbCards"></div>
+      <button class="mb-btn" id="mbPrintBtn">PRINT MY STRIP!</button>
     </section>
 
     <section class="mb-screen" id="mbResult">
       <div class="mb-slot"></div>
-      <div class="mb-stripwrap"><img id="mbStrip" alt="Your photobooth strip with Mogambo"></div>
+      <div class="mb-stripwrap" id="mbWrap">
+        <div class="mb-print" id="mbPrint">
+          <div class="mb-flip" id="mbFlip" aria-label="Tap to flip the strip">
+            <div class="mb-face mb-front">
+              <img id="mbStrip" alt="Your photobooth strip with Mogambo">
+              <img id="mbKhush" alt="Mogambo khush hua sticker">
+            </div>
+            <div class="mb-face mb-back">
+              <img class="stk" data-stk="tape" data-size="200" style="width:110px;right:-24px;top:-30px" alt="">
+              <img class="stk" data-stk="redstar" data-size="200" style="width:58px;right:6px;top:52px" alt="">
+              <div class="stamp">THE MAN BEHIND MOGAMBO</div>
+              <h3>AMRISH PURI</h3>
+              <p class="yrs">22 June 1932 – 2005</p>
+              <ul>
+                <li>born in Punjab</li>
+                <li>years on stage first; films from his early forties</li>
+                <li>450+ films, 1967–2005</li>
+                <li>Mola Ram in <i>Indiana Jones and the Temple of Doom</i> (1984)</li>
+                <li>3 Filmfare awards for Best Supporting Actor</li>
+              </ul>
+              <div class="lines">
+                <div><b>"MOGAMBO KHUSH HUA!"</b> — Mr. India, 1987</div>
+                <div><b>"JA SIMRAN JA…"</b> — DDLJ, 1995</div>
+                <div><b>"DONG KABHI WRONG NAHI HOTA"</b> — Tahalka, 1992</div>
+                <div><b>"AAO KABHI HAVELI PE"</b> — he never actually said it!</div>
+              </div>
+              <p class="fun">fun fact: his elder brothers Chaman Puri &amp; Madan Puri were actors too ✶</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="mb-fliphint">tap the strip to flip it ↻</p>
       <div class="mb-actions">
-        <button class="mb-btn" id="mbShare">SHARE ON WHATSAPP</button>
-        <button class="mb-btn ghost" id="mbRetake">↻ RETAKE</button>
-        <button class="mb-btn ghost" id="mbSave">↓ SAVE</button>
+        <button class="mb-btn" id="mbShare">SHARE</button>
+        <button class="mb-btn alt small" id="mbRetake">RETAKE</button>
+        <button class="mb-btn small" id="mbSave">SAVE</button>
       </div>
     </section>
   </div>
@@ -1667,13 +1750,181 @@
     document.getElementById("closeAnilDial").addEventListener("click", () => closeAnilDial());
     document.getElementById("adBackToFilm").addEventListener("click", () => closeAnilDial());
 
+    // SCRAPBOOK STICKERS: drawn by hand in canvas, used on the booth screens and on the strip
+    const mbArt = (() => {
+      const CREAM = "#f4e9cf", NAVY = "#070b1a", YELLOW = "#ffd23f";
+      let seed = 7;
+      const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+
+      function starPath(ctx, x, y, r, inner = 0.46, pts = 5, rot = -Math.PI / 2) {
+        ctx.beginPath();
+        for (let i = 0; i < pts * 2; i++) {
+          const rr = i % 2 ? r * inner : r, a = rot + i * Math.PI / pts;
+          // rounded felt points
+          i ? ctx.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr) : ctx.moveTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr);
+        }
+        ctx.closePath();
+      }
+
+      // stitched felt / denim star
+      function feltStar(ctx, x, y, r, kind = "red", tilt = 0) {
+        ctx.save(); ctx.translate(x, y); ctx.rotate(tilt);
+        ctx.shadowColor = "rgba(0,0,0,.5)"; ctx.shadowBlur = r * .18; ctx.shadowOffsetY = r * .06;
+        starPath(ctx, 0, 0, r); ctx.lineJoin = "round";
+        ctx.fillStyle = kind === "red" ? "#b3202c" : "#4f7fc4"; ctx.fill();
+        ctx.lineWidth = r * .08; ctx.strokeStyle = kind === "red" ? "#8e1620" : "#3a64a3"; ctx.stroke();
+        ctx.shadowColor = "transparent";
+        // texture
+        ctx.save(); starPath(ctx, 0, 0, r); ctx.clip();
+        if (kind === "red") {
+          for (let i = 0; i < r * 9; i++) { ctx.fillStyle = rnd() < .5 ? "rgba(255,255,255,.07)" : "rgba(0,0,0,.09)"; ctx.fillRect(-r + rnd() * 2 * r, -r + rnd() * 2 * r, 2, 2); }
+        } else {
+          ctx.strokeStyle = "rgba(255,255,255,.13)"; ctx.lineWidth = 1.4;
+          for (let d = -2 * r; d < 2 * r; d += 4) { ctx.beginPath(); ctx.moveTo(d, -r); ctx.lineTo(d + 2 * r, r); ctx.stroke(); }
+          for (let i = 0; i < r * 5; i++) { ctx.fillStyle = "rgba(10,25,60,.18)"; ctx.fillRect(-r + rnd() * 2 * r, -r + rnd() * 2 * r, 3, 1.5); }
+        }
+        ctx.restore();
+        // stitches
+        starPath(ctx, 0, 0, r * .8, .46);
+        ctx.setLineDash([r * .11, r * .075]); ctx.lineWidth = r * .045; ctx.strokeStyle = "rgba(255,248,235,.9)"; ctx.stroke(); ctx.setLineDash([]);
+        ctx.restore();
+      }
+
+      function gingham(ctx) {
+        const p = document.createElement("canvas"); p.width = p.height = 20;
+        const g = p.getContext("2d");
+        g.fillStyle = "#fbf6ee"; g.fillRect(0, 0, 20, 20);
+        g.fillStyle = "rgba(196,30,42,.55)"; g.fillRect(0, 0, 10, 20); g.fillRect(0, 0, 20, 10);
+        return ctx.createPattern(p, "repeat");
+      }
+
+      // red-and-white gingham bow
+      function bow(ctx, x, y, s, tilt = 0) {
+        ctx.save(); ctx.translate(x, y); ctx.rotate(tilt); ctx.scale(s, s);
+        ctx.shadowColor = "rgba(0,0,0,.45)"; ctx.shadowBlur = 8; ctx.shadowOffsetY = 3;
+        const pat = gingham(ctx);
+        const shape = (fn) => { ctx.beginPath(); fn(); ctx.closePath(); ctx.fillStyle = pat; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = "#9b1c26"; ctx.stroke(); };
+        // tails
+        shape(() => { ctx.moveTo(-6, 6); ctx.lineTo(-30, 62); ctx.lineTo(-18, 58); ctx.lineTo(-10, 70); ctx.lineTo(6, 8); });
+        shape(() => { ctx.moveTo(6, 6); ctx.lineTo(32, 60); ctx.lineTo(20, 58); ctx.lineTo(14, 70); ctx.lineTo(-4, 8); });
+        // loops
+        shape(() => { ctx.moveTo(0, 0); ctx.bezierCurveTo(-30, -44, -78, -26, -66, 6); ctx.bezierCurveTo(-58, 30, -20, 18, 0, 0); });
+        shape(() => { ctx.moveTo(0, 0); ctx.bezierCurveTo(30, -44, 78, -26, 66, 6); ctx.bezierCurveTo(58, 30, 20, 18, 0, 0); });
+        ctx.shadowColor = "transparent";
+        shape(() => { ctx.ellipse(0, 1, 12, 14, 0, 0, Math.PI * 2); });
+        ctx.restore();
+      }
+
+      // torn washi tape
+      function tape(ctx, x, y, w, h, tilt = 0, color = "rgba(176,222,168,.88)") {
+        ctx.save(); ctx.translate(x, y); ctx.rotate(tilt);
+        ctx.beginPath(); ctx.moveTo(-w / 2, -h / 2);
+        ctx.lineTo(w / 2, -h / 2);
+        for (let t = 0; t <= 6; t++) ctx.lineTo(w / 2 + (t % 2 ? -7 : 0), -h / 2 + h * t / 6);
+        ctx.lineTo(-w / 2, h / 2);
+        for (let t = 6; t >= 0; t--) ctx.lineTo(-w / 2 + (t % 2 ? 7 : 0), -h / 2 + h * t / 6);
+        ctx.closePath();
+        ctx.shadowColor = "rgba(0,0,0,.25)"; ctx.shadowBlur = 6; ctx.fillStyle = color; ctx.fill(); ctx.shadowColor = "transparent";
+        ctx.save(); ctx.clip();
+        ctx.fillStyle = "rgba(255,255,255,.18)"; ctx.fillRect(-w / 2, -h / 2, w, h * .28);
+        ctx.strokeStyle = "rgba(0,0,0,.05)"; for (let i = -w; i < w; i += 9) { ctx.beginPath(); ctx.moveTo(i, -h); ctx.lineTo(i + h, h); ctx.stroke(); }
+        ctx.restore(); ctx.restore();
+      }
+
+      function squiggle(ctx, x, y, len, amp = 10, color = YELLOW, width = 7) {
+        ctx.save(); ctx.beginPath();
+        for (let i = 0; i <= len; i += 4) { const yy = y + Math.sin(i / 16) * amp; i ? ctx.lineTo(x + i, yy) : ctx.moveTo(x + i, yy); }
+        ctx.lineCap = "round"; ctx.lineWidth = width; ctx.strokeStyle = color; ctx.stroke(); ctx.restore();
+      }
+
+      function sparkle(ctx, x, y, r, color = YELLOW) {
+        ctx.save(); ctx.beginPath();
+        for (let i = 0; i < 8; i++) { const rr = i % 2 ? r * .22 : r, a = -Math.PI / 2 + i * Math.PI / 4; i ? ctx.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr) : ctx.moveTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); }
+        ctx.closePath(); ctx.fillStyle = color; ctx.fill(); ctx.restore();
+      }
+
+      function creamStar(ctx, x, y, r) { starPath(ctx, x, y, r, .45); ctx.fillStyle = CREAM; ctx.fill(); }
+
+      // wrap text into lines that fit a width
+      function wrap(ctx, text, maxW) {
+        const words = text.split(" "), lines = []; let line = "";
+        for (const w of words) { const t = line ? line + " " + w : w; if (ctx.measureText(t).width > maxW && line) { lines.push(line); line = w; } else line = t; }
+        if (line) lines.push(line); return lines;
+      }
+
+      // yellow comic speech bubble with a tail pointing at (tx, ty)
+      function bubble(ctx, x, y, w, h, tx, ty, text, credit) {
+        ctx.save();
+        const cx = x + w / 2, cy = y + h / 2;
+        ctx.beginPath(); ctx.ellipse(cx, cy, w / 2, h / 2, 0, 0, Math.PI * 2);
+        const bx = x + w * .2, by = y + h * .12;     // tail base on the upper left of the bubble
+        ctx.moveTo(bx - 28, by + 10); ctx.lineTo(tx, ty); ctx.lineTo(bx + 34, by + 4);
+        ctx.shadowColor = "rgba(0,0,0,.45)"; ctx.shadowBlur = 14; ctx.shadowOffsetY = 5;
+        ctx.fillStyle = YELLOW; ctx.fill();
+        ctx.shadowColor = "transparent"; ctx.lineWidth = 7; ctx.lineJoin = "round"; ctx.strokeStyle = "#141414"; ctx.stroke();
+        ctx.beginPath(); ctx.ellipse(cx, cy, w / 2 - 4, h / 2 - 4, 0, 0, Math.PI * 2); ctx.fillStyle = YELLOW; ctx.fill();
+        // text, shrinking until it fits
+        ctx.textAlign = "center"; ctx.fillStyle = "#141414";
+        let size = 74, lines;
+        do { ctx.font = size + "px Bangers, Impact, sans-serif"; lines = wrap(ctx, text, w * .74); size -= 3; } while ((lines.length * size * 1.02 > h * .58) && size > 30);
+        size += 3;
+        const lh = size * 1.0, top = cy - (lines.length * lh) / 2 + lh * .78 - (credit ? 14 : 0);
+        lines.forEach((l, i) => ctx.fillText(l, cx, top + i * lh));
+        if (credit) { ctx.font = "700 34px Caveat, cursive"; ctx.fillStyle = "#6a1b22"; ctx.fillText(credit, cx, top + lines.length * lh + 6); }
+        ctx.restore();
+      }
+
+      // die-cut glitter sticker: "MOGAMBO / KHUSH HUA!"
+      function khushSticker() {
+        const c = document.createElement("canvas"); c.width = 640; c.height = 300;
+        const ctx = c.getContext("2d");
+        ctx.translate(320, 150); ctx.rotate(-0.09); ctx.translate(-320, -150);
+        ctx.textAlign = "center"; ctx.lineJoin = "round";
+        const lines = [["MOGAMBO", 112, 128], ["KHUSH HUA!", 112, 236]];
+        // white die-cut border with shadow
+        ctx.shadowColor = "rgba(0,0,0,.5)"; ctx.shadowBlur = 16; ctx.shadowOffsetY = 6;
+        lines.forEach(([t, s, y]) => { ctx.font = s + "px Bangers, Impact, sans-serif"; ctx.lineWidth = 30; ctx.strokeStyle = "#fffaf0"; ctx.strokeText(t, 320, y); });
+        ctx.shadowColor = "transparent";
+        lines.forEach(([t, s, y]) => { ctx.font = s + "px Bangers, Impact, sans-serif"; ctx.fillStyle = "#fffaf0"; ctx.fillText(t, 320, y); });
+        // glitter fill inside the letters
+        const g = document.createElement("canvas"); g.width = 640; g.height = 300; const gx = g.getContext("2d");
+        gx.translate(320, 150); gx.rotate(-0.09); gx.translate(-320, -150); gx.textAlign = "center";
+        lines.forEach(([t, s, y]) => { gx.font = s + "px Bangers, Impact, sans-serif"; gx.fillStyle = "#000"; gx.fillText(t, 320, y); });
+        gx.setTransform(1, 0, 0, 1, 0, 0); gx.globalCompositeOperation = "source-in";
+        const grad = gx.createLinearGradient(0, 40, 0, 260); grad.addColorStop(0, "#2a5bd7"); grad.addColorStop(.5, "#5f8ff0"); grad.addColorStop(1, "#1d3f9e");
+        gx.fillStyle = grad; gx.fillRect(0, 0, 640, 300);
+        gx.globalCompositeOperation = "source-atop";   // glitter only inside the letters
+        for (let i = 0; i < 5200; i++) { const v = rnd(); gx.fillStyle = v < .33 ? "rgba(255,255,255,.85)" : v < .6 ? "rgba(255,226,140,.8)" : "rgba(10,20,70,.45)"; gx.fillRect(rnd() * 640, rnd() * 300, 2.2, 2.2); }
+        ctx.drawImage(g, 0, 0);
+        return c;
+      }
+
+      // a single sticker as an image, for the booth screens
+      function sticker(kind, size) {
+        const c = document.createElement("canvas"); c.width = c.height = size; const ctx = c.getContext("2d");
+        if (kind === "redstar") feltStar(ctx, size / 2, size / 2 + size * .03, size * .42, "red", .12);
+        if (kind === "bluestar") feltStar(ctx, size / 2, size / 2 + size * .03, size * .42, "blue", -.18);
+        if (kind === "bow") bow(ctx, size / 2, size * .42, size / 170, -.15);
+        if (kind === "tape") tape(ctx, size / 2, size / 2, size * .8, size * .22, -.3);
+        if (kind === "sparkle") sparkle(ctx, size / 2, size / 2, size * .45);
+        return c.toDataURL("image/png");
+      }
+
+      return { feltStar, bow, tape, squiggle, sparkle, creamStar, bubble, khushSticker, sticker, CREAM, NAVY, YELLOW };
+    })();
+
     // MOGAMBO'S PHOTOBOOTH
-    // Tap Mogambo → copy his 3 poses with the front camera → a printed strip to share on WhatsApp.
-    // His frames: mogambo-1.jpg, mogambo-2.jpg, mogambo-3.jpg next to this page.
+    // Tap Mogambo → copy his 3 poses → pick his line for the speech bubble → the strip prints →
+    // the "MOGAMBO KHUSH HUA!" sticker slaps on (with mogambo-khush-hua.mp3) → share / flip for his story.
     const mbShots = [
-      { img: "./mogambo-1.jpg", prompt: "Give the camera your Mogambo glare" },
-      { img: "./mogambo-2.jpg", prompt: "Wink and point at the camera" },
-      { img: "./mogambo-3.jpg", prompt: "Hand on chin. Think like a villain" }
+      { img: "./mogambo-1.jpg", prompt: "give the camera your Mogambo glare" },
+      { img: "./mogambo-2.jpg", prompt: "wink + point at the camera" },
+      { img: "./mogambo-3.jpg", prompt: "hand on chin. think like a villain" }
+    ];
+    const mbLines = [
+      { text: "JA SIMRAN JA, JEE LE APNI ZINDAGI!", from: "DDLJ · 1995 · as Chaudhary Baldev Singh", short: "— DDLJ, 1995" },
+      { text: "AAO KABHI HAVELI PE!", from: "the internet's favourite · he never actually said it!", short: "— the meme legend" },
+      { text: "UPAR WALA WRONG HO SAKTA HAI, LEKIN DONG KABHI WRONG NAHI HOTA!", from: "Tahalka · 1992 · as General Dong", short: "— Tahalka, 1992" }
     ];
     const mogamboBooth = document.getElementById("mogamboBooth");
     const mbVideo = document.getElementById("mbVideo");
@@ -1681,14 +1932,39 @@
     const mbSnap = document.getElementById("mbSnap");
     const mbCount = document.getElementById("mbCount");
     const mbStrip = document.getElementById("mbStrip");
-    let boothOpen = false, mbStream = null, mbShot = 0, mbPhotos = [], mbBusy = false, mbBlob = null, mbArStopped = false;
+    const mbKhush = document.getElementById("mbKhush");
+    const mbFlip = document.getElementById("mbFlip");
+    const mbResult = document.getElementById("mbResult");
+    const mbAudio = new Audio("./mogambo-khush-hua.mp3");
+    mbAudio.preload = "auto";
+    let boothOpen = false, mbStream = null, mbShot = 0, mbPhotos = [], mbBusy = false, mbBlob = null, mbArStopped = false, mbLine = 0, mbTimers = [];
+
+    // hand-made stickers on the booth screens
+    document.querySelectorAll("#mogamboBooth [data-stk]").forEach(img => { img.src = mbArt.sticker(img.dataset.stk, Number(img.dataset.size) || 200); });
+
+    // dialogue cards
+    const mbCards = document.getElementById("mbCards");
+    const mbPickStar = mbArt.sticker("redstar", 160);
+    mbLines.forEach((l, i) => {
+      const b = document.createElement("button");
+      b.className = "mb-line" + (i === 0 ? " sel" : "");
+      b.innerHTML = '<span class="bub"></span><span class="from"></span><img class="pick" alt="" src="' + mbPickStar + '">';
+      b.querySelector(".bub").textContent = l.text;
+      b.querySelector(".from").textContent = l.from;
+      b.addEventListener("click", () => {
+        mbLine = i;
+        mbCards.querySelectorAll(".mb-line").forEach((c, n) => c.classList.toggle("sel", n === i));
+        b.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+      });
+      mbCards.appendChild(b);
+    });
 
     function mbShow(id) {
-      ["mbIntro", "mbShoot", "mbResult"].forEach(s => document.getElementById(s).classList.toggle("on", s === id));
+      ["mbIntro", "mbShoot", "mbPick", "mbResult"].forEach(s => document.getElementById(s).classList.toggle("on", s === id));
       mogamboBooth.scrollTop = 0;
     }
 
-    async function openMogamboBooth() {
+    function openMogamboBooth() {
       if (boothOpen || videoOpen || menuOpen || anilProfileOpen || switchingCamera) return;
       boothOpen = true;
       message.style.display = "none";
@@ -1699,7 +1975,7 @@
     }
 
     async function mbStartCamera() {
-      // The phone can only run one camera at a time: pause the AR scanner first.
+      // the phone runs one camera at a time: pause the AR scanner first
       const arSystem = scene.systems && scene.systems["mindar-image-system"];
       if (!mbArStopped && arSystem) {
         try { await arSystem.stop(); } catch (e) { console.warn("AR STOP:", e); }
@@ -1732,7 +2008,7 @@
       mbSnap.textContent = "I'M READY";
     }
 
-    function mbClick() {   // a little shutter sound
+    function mbClick() {   // shutter sound
       try {
         const ac = new (window.AudioContext || window.webkitAudioContext)();
         const len = ac.sampleRate * 0.08, buf = ac.createBuffer(1, len, ac.sampleRate), d = buf.getChannelData(0);
@@ -1773,84 +2049,109 @@
       await mbWait(1100);
       mbBusy = false;
       if (mbShot < mbShots.length - 1) mbLoadShot(mbShot + 1);
-      else await mbFinish();
+      else { mbStopCamera(); mbShow("mbPick"); }
     });
 
     function mbLoadImage(src) {
       return new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = src; });
     }
 
-    async function mbBuildStrip() {
+    // THE STRIP: 1080 × 1920, three split photos, his line in a speech bubble, stickers
+    const MB_KHUSH = { x: 50, y: 1640, w: 600 };    // where the khush sticker lands (also used by the CSS)
+    async function mbBuildStrip(lineIdx) {
       const W = 1080, H = 1920, c = document.createElement("canvas");
       c.width = W; c.height = H;
       const ctx = c.getContext("2d");
-      try { await document.fonts.load("100px Anton"); } catch (e) {}
-      // background + halftone
-      const bg = ctx.createRadialGradient(W / 2, H * .35, 0, W / 2, H * .35, H * .8);
-      bg.addColorStop(0, "#0b1a44"); bg.addColorStop(.55, "#050a1c"); bg.addColorStop(1, "#020308");
-      ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
-      ctx.fillStyle = "rgba(91,140,255,.16)";
-      for (let y = 0; y < H; y += 10) for (let x = (y / 10) % 2 ? 5 : 0; x < W; x += 10) { ctx.beginPath(); ctx.arc(x, y, 1.3, 0, 6.283); ctx.fill(); }
-      // header
-      ctx.textBaseline = "alphabetic"; ctx.textAlign = "center";
-      ctx.font = "400 150px Anton, Impact, sans-serif";
-      ctx.fillStyle = "#2f6bff"; ctx.fillText("MOGAMBO × YOU", W / 2 + 7, 215);
-      ctx.fillStyle = "#ffffff"; ctx.fillText("MOGAMBO × YOU", W / 2, 208);
-      // three rows: Mogambo left, you right
-      const cell = 440, gap = 50, left = (W - cell * 2 - gap) / 2, top0 = 290, rowGap = 56;
-      for (let i = 0; i < mbShots.length; i++) {
-        const y = top0 + i * (cell + rowGap);
+      try { await Promise.all([document.fonts.load("80px Bangers"), document.fonts.load("700 40px Caveat")]); } catch (e) {}
+      ctx.fillStyle = "#070b1a"; ctx.fillRect(0, 0, W, H);
+
+      // cream stars down both sides
+      for (let y = 60; y < H; y += 104) { mbArt.creamStar(ctx, 44, y, 15); mbArt.creamStar(ctx, W - 44, y + 52, 15); }
+
+      // three photos: Mogambo on the left, you on the right
+      const X = 92, PW = 896, HALF = 445, SEAM = 6, ROWS = [70, 640, 1350], RH = 470;
+      for (let i = 0; i < 3; i++) {
+        const y = ROWS[i];
         const mog = await mbLoadImage(mbShots[i].img);
-        const ms = Math.min(mog.naturalWidth, mog.naturalHeight);
-        const cells = [
-          { x: left, draw: () => ctx.drawImage(mog, (mog.naturalWidth - ms) / 2, 0, ms, ms, left, y, cell, cell), tag: "MOGAMBO", tilt: -0.025 },
-          { x: left + cell + gap, draw: () => ctx.drawImage(mbPhotos[i], 0, 0, 1080, 1080, left + cell + gap, y, cell, cell), tag: "YOU", tilt: 0.025 }
-        ];
-        for (const cl of cells) {
-          ctx.save();
-          ctx.translate(cl.x + cell / 2, y + cell / 2); ctx.rotate(cl.tilt); ctx.translate(-(cl.x + cell / 2), -(y + cell / 2));
-          ctx.fillStyle = "#1b3fd1"; ctx.fillRect(cl.x + 12, y + 12, cell, cell);       // hard offset shadow
-          cl.draw();
-          ctx.lineWidth = 5; ctx.strokeStyle = "#2f6bff"; ctx.strokeRect(cl.x, y, cell, cell);
-          ctx.font = "700 24px Arial, sans-serif"; ctx.textAlign = "left";
-          const tw = ctx.measureText(cl.tag).width;
-          ctx.fillStyle = "#2f6bff"; ctx.fillRect(cl.x, y + 22, tw + 24, 40);
-          ctx.fillStyle = "#ffffff"; ctx.fillText(cl.tag, cl.x + 12, y + 51);
-          ctx.restore();
-        }
+        const mw = mog.naturalHeight * (HALF / RH);
+        ctx.drawImage(mog, (mog.naturalWidth - mw) / 2, 0, mw, mog.naturalHeight, X, y, HALF, RH);
+        const uw = 1080 * (HALF / RH);
+        ctx.drawImage(mbPhotos[i], (1080 - uw) / 2, 0, uw, 1080, X + HALF + SEAM, y, PW - HALF - SEAM, RH);
       }
-      // footer
-      const d = new Date(), dd = String(d.getDate()).padStart(2, "0"), mm = String(d.getMonth() + 1).padStart(2, "0");
-      ctx.textAlign = "center"; ctx.fillStyle = "#9dbbff";
-      ctx.font = "700 30px Arial, sans-serif";
-      ctx.fillText("MR. INDIA AR  ·  " + dd + "." + mm + "." + d.getFullYear(), W / 2, H - 60);
+
+      // between row 1 and 2: a squiggle and a row of stars
+      mbArt.squiggle(ctx, 120, 592, 360, 11);
+      for (let x = 560; x < 980; x += 70) mbArt.creamStar(ctx, x, 590, 12);
+
+      // his line, said from his side of the middle photo
+      const line = mbLines[lineIdx];
+      mbArt.bubble(ctx, 150, 1118, 860, 214, 300, 1050, line.text, line.short);
+
+      // stickers
+      mbArt.tape(ctx, 190, 74, 230, 58, -0.42);
+      mbArt.feltStar(ctx, 985, 505, 96, "red", 0.18);
+      mbArt.feltStar(ctx, 100, 620, 52, "blue", -0.25);
+      mbArt.bow(ctx, 985, 660, 1.05, 0.2);
+      mbArt.feltStar(ctx, 1000, 1352, 44, "blue", 0.3);
+      mbArt.sparkle(ctx, 112, 1105, 22);
+      mbArt.sparkle(ctx, 960, 1300, 16, "#f4e9cf");
+
+      // footer, handwritten
+      const d = new Date(), dd = String(d.getDate()).padStart(2, "0"), mm = String(d.getMonth() + 1).padStart(2, "0"), yy = String(d.getFullYear()).slice(2);
+      ctx.save(); ctx.translate(1000, 1880); ctx.rotate(-0.03);
+      ctx.textAlign = "right"; ctx.fillStyle = "#f4e9cf"; ctx.font = "700 46px Caveat, cursive";
+      ctx.fillText("mr. india AR · " + dd + "." + mm + "." + yy, 0, 0);
+      ctx.restore();
       return c;
     }
 
     async function mbFinish() {
-      mbStopCamera();
-      const strip = await mbBuildStrip();
-      mbBlob = await new Promise(r => strip.toBlob(r, "image/jpeg", 0.9));
-      if (mbStrip.dataset.url) URL.revokeObjectURL(mbStrip.dataset.url);
-      mbStrip.dataset.url = URL.createObjectURL(mbBlob);
-      mbStrip.src = mbStrip.dataset.url;
-      mbStrip.classList.remove("print");
+      const base = await mbBuildStrip(mbLine);
+      mbStrip.src = base.toDataURL("image/jpeg", 0.9);           // shown while printing
+      const khush = mbArt.khushSticker();
+      mbKhush.src = khush.toDataURL("image/png");
+      const kh = MB_KHUSH.w * khush.height / khush.width;
+      base.getContext("2d").drawImage(khush, MB_KHUSH.x, MB_KHUSH.y, MB_KHUSH.w, kh);   // the saved strip includes the sticker
+      mbBlob = await new Promise(r => base.toBlob(r, "image/jpeg", 0.9));
+
+      // print → pause → sticker slaps on with the audio
+      mbTimers.forEach(clearTimeout); mbTimers = [];
+      const wrap = document.getElementById("mbWrap"), print = document.getElementById("mbPrint");
+      wrap.classList.remove("done"); print.classList.remove("go"); mbKhush.classList.remove("slap");
+      mbFlip.classList.remove("flipped"); mbResult.classList.remove("ready");
       mbShow("mbResult");
-      requestAnimationFrame(() => requestAnimationFrame(() => mbStrip.classList.add("print")));
+      requestAnimationFrame(() => requestAnimationFrame(() => print.classList.add("go")));
+      mbTimers.push(setTimeout(() => {
+        wrap.classList.add("done");
+        mbKhush.classList.add("slap");
+        try { mbAudio.currentTime = 0; mbAudio.play().catch(() => {}); } catch (e) {}
+        if (navigator.vibrate) navigator.vibrate([20, 40, 20]);
+      }, 3000));
+      mbTimers.push(setTimeout(() => mbResult.classList.add("ready"), 3700));
     }
+
+    document.getElementById("mbPrintBtn").addEventListener("click", () => {
+      // unlock the audio inside this tap so the phone lets it play when the sticker lands
+      mbAudio.muted = true;
+      mbAudio.play().then(() => { mbAudio.pause(); mbAudio.currentTime = 0; mbAudio.muted = false; }).catch(() => { mbAudio.muted = false; });
+      mbFinish();
+    });
+
+    mbFlip.addEventListener("click", () => { if (mbResult.classList.contains("ready")) mbFlip.classList.toggle("flipped"); });
 
     function mbDownload() {
       if (!mbBlob) return;
-      const a = document.createElement("a");
-      a.href = mbStrip.dataset.url; a.download = "mogambo-x-you.jpg";
+      const url = URL.createObjectURL(mbBlob), a = document.createElement("a");
+      a.href = url; a.download = "mogambo-x-you.jpg";
       document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
     }
 
     document.getElementById("mbShare").addEventListener("click", async () => {
       if (!mbBlob) return;
       const file = new File([mbBlob], "mogambo-x-you.jpg", { type: "image/jpeg" });
       if (navigator.canShare && navigator.canShare({ files: [file] })) {
-        try { await navigator.share({ files: [file], text: "Me × Mogambo · Mr. India AR" }); }
+        try { await navigator.share({ files: [file], text: "Mogambo khush hua! · Mr. India AR" }); }
         catch (e) { if (e.name !== "AbortError") mbDownload(); }
       } else {
         mbDownload();   // phones that can't share files: save it, then send from the gallery
@@ -1858,9 +2159,7 @@
     });
     document.getElementById("mbSave").addEventListener("click", mbDownload);
 
-    document.getElementById("mbStart").addEventListener("click", async () => {
-      const btn = document.getElementById("mbStart");
-      btn.disabled = true;
+    async function mbBeginShots() {
       try {
         await mbStartCamera();
         mbPhotos = [];
@@ -1868,25 +2167,21 @@
         mbShow("mbShoot");
       } catch (e) {
         console.error("PHOTOBOOTH CAMERA ERROR:", e);
-        document.getElementById("mbError").style.display = "block";
-      }
-      btn.disabled = false;
-    });
-
-    document.getElementById("mbRetake").addEventListener("click", async () => {
-      try {
-        await mbStartCamera();
-        mbPhotos = [];
-        mbLoadShot(0);
-        mbShow("mbShoot");
-      } catch (e) {
         mbShow("mbIntro");
         document.getElementById("mbError").style.display = "block";
       }
+    }
+    document.getElementById("mbStart").addEventListener("click", async e => {
+      e.currentTarget.disabled = true;
+      await mbBeginShots();
+      document.getElementById("mbStart").disabled = false;
     });
+    document.getElementById("mbRetake").addEventListener("click", () => { mbTimers.forEach(clearTimeout); mbAudio.pause(); mbBeginShots(); });
 
     async function closeMogamboBooth() {
       if (!boothOpen) return;
+      mbTimers.forEach(clearTimeout); mbTimers = [];
+      mbAudio.pause();
       mbStopCamera();
       mbBusy = false;
       mogamboBooth.classList.remove("active");
