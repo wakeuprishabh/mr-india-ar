@@ -392,7 +392,7 @@
       <img src="./ticket1.png" alt="Ticket to Hawa Hawai">
     </button>
 
-    <button class="ticket" id="ticketStory" aria-label="Her story - the life and the legend">
+    <button class="ticket" id="ticketStory" aria-label="Her story - the life and the legend" onclick="document.getElementById('srideviMenu').classList.remove('active'); document.getElementById('srideviMenu').setAttribute('aria-hidden','true'); document.getElementById('srideviStory').style.display='block'; document.getElementById('srideviStory').classList.add('active'); document.getElementById('srideviStory').setAttribute('aria-hidden','false'); document.getElementById('message').style.display='none';">
       <img src="./ticket2.png" alt="Ticket to Her Story">
     </button>
   </div>
@@ -771,7 +771,11 @@
     }
 
     function openSrideviStory() {
-      closeSrideviMenu();
+      menuOpen = false;
+      srideviMenu.classList.remove("active");
+      srideviMenu.setAttribute("aria-hidden", "true");
+      srideviStory.style.display = "block";
+      srideviStory.style.zIndex = "9999";
       srideviStory.classList.add("active");
       srideviStory.setAttribute("aria-hidden", "false");
       message.style.display = "none";
