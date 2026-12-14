@@ -142,6 +142,47 @@
     }
     #videoScreen.active #exitSrideviExperience { display: block; }
 
+
+    /* HAWA HAWAI BEAT GAME: tap the falling stars on the beat */
+    #popFacts { display: none !important; }
+    #beatGame { --sans: -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif; position: absolute; inset: 0; z-index: 105; pointer-events: none; display: none; font-family: var(--sans); }
+    #videoScreen.active:not(.anil-mode) #beatGame { display: block; }
+    .bg-lanes { position: absolute; left: 50%; top: 64px; bottom: 100px; width: min(360px, 92vw); transform: translateX(-50%); display: flex; pointer-events: auto; touch-action: manipulation; }
+    .bg-lane { position: relative; flex: 1; border-left: 1px solid rgba(253,248,227,.08); }
+    .bg-lane:last-child { border-right: 1px solid rgba(253,248,227,.08); }
+    .bg-lane.hit { background: linear-gradient(to top, rgba(243,182,208,.22), transparent 45%); }
+    .bg-target { position: absolute; left: 50%; bottom: 40px; width: 58px; height: 58px; margin-left: -29px; opacity: .9; }
+    .bg-target svg { width: 100%; height: 100%; fill: rgba(58,17,80,.45); stroke: #fdf8e3; stroke-width: 1.2; }
+    .bg-lane.hit .bg-target { transform: scale(1.12); transition: transform .06s; }
+    .bg-star { position: absolute; left: 50%; top: 0; width: 46px; height: 46px; margin: -23px 0 0 -23px; will-change: transform; }
+    .bg-star svg { width: 100%; height: 100%; fill: #fdf8e3; stroke: #3a1150; stroke-width: 1.4; filter: drop-shadow(0 0 8px rgba(243,182,208,.75)); }
+    .bg-star.done { transition: transform .25s ease-out, opacity .25s; opacity: 0; }
+    .bg-star.miss { opacity: .25; }
+    .bg-hud { position: absolute; left: 0; right: 0; top: 14px; display: flex; justify-content: center; gap: 10px; pointer-events: none; }
+    .bg-pill { padding: 8px 13px; border-radius: 999px; background: rgba(14,12,11,.62); color: #fdf8e3; font: 600 13px/1 var(--sans); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+    .bg-pill b { font-weight: 800; color: #f3b6d0; }
+    .bg-judge { position: absolute; left: 50%; bottom: 190px; transform: translateX(-50%); font: 800 26px/1 var(--sans); letter-spacing: -.8px; color: #fdf8e3; text-shadow: 0 2px 12px rgba(0,0,0,.6); opacity: 0; pointer-events: none; }
+    .bg-judge.show { animation: bgJudge .55s ease-out both; }
+    .bg-judge.good { color: #f3b6d0; } .bg-judge.miss { color: #a99d91; font-size: 20px; }
+    @keyframes bgJudge { 0% { opacity: 0; transform: translate(-50%, 8px) scale(.8); } 25% { opacity: 1; transform: translate(-50%, 0) scale(1.05); } 100% { opacity: 0; transform: translate(-50%, -14px) scale(1); } }
+    .bg-hint { position: absolute; left: 0; right: 0; top: 46%; text-align: center; font: 800 24px/1.1 var(--sans); letter-spacing: -.6px; color: #fdf8e3; text-shadow: 0 2px 14px rgba(0,0,0,.7); pointer-events: none; transition: opacity .4s; }
+    .bg-hint small { display: block; margin-top: 6px; font: 500 14px/1.2 var(--sans); letter-spacing: 0; opacity: .85; }
+    .bg-hint.gone { opacity: 0; }
+    .bg-result { position: absolute; inset: 0; display: none; place-items: center; background: rgba(10,6,12,.72); pointer-events: auto; z-index: 3; }
+    .bg-result.show { display: grid; }
+    .bg-card { width: min(320px, 86vw); padding: 26px 24px 22px; border-radius: 20px; background: #fdf8e3; border: 4px solid #3a1150; color: #3a1150; text-align: center;
+      box-shadow: 0 20px 50px rgba(0,0,0,.5); animation: bgCard .45s cubic-bezier(.2,1.3,.4,1) both; }
+    @keyframes bgCard { from { transform: translateY(30px) scale(.94); opacity: 0; } to { transform: none; opacity: 1; } }
+    .bg-card small { display: block; font: 700 11px/1 var(--sans); letter-spacing: 1.2px; color: #8b6f97; }
+    .bg-card h3 { margin: 8px 0 4px; font: 800 38px/1 var(--sans); letter-spacing: -1.4px; }
+    .bg-card .stars { margin: 6px 0 10px; font-size: 22px; letter-spacing: 4px; }
+    .bg-card .stars i { font-style: normal; opacity: .2; } .bg-card .stars i.on { opacity: 1; }
+    .bg-card p { margin: 0 0 4px; font: 500 14px/1.4 var(--sans); }
+    .bg-card .row { display: flex; justify-content: center; gap: 14px; margin: 12px 0 18px; font: 600 12px/1 var(--sans); color: #6b4a7e; }
+    .bg-card .row b { display: block; margin-bottom: 4px; font: 800 18px/1 var(--sans); color: #3a1150; }
+    .bg-card button { display: block; width: 100%; margin-top: 8px; padding: 13px; border-radius: 999px; border: 2px solid #3a1150; cursor: pointer; font: 600 14.5px/1 var(--sans); }
+    .bg-card .again { background: #3a1150; color: #fdf8e3; } .bg-card .leave { background: transparent; color: #3a1150; }
+
     /* HAWA HAWAI POP-UP FACTS (replaces the red light) */
     #redLight, #redLightHint, #redLightReveal { display: none !important; }
     #popFacts { position: absolute; inset: 0; z-index: 112; pointer-events: none; }
@@ -612,6 +653,83 @@
     #afCount { color: #fff; }
     #adBackToFilm { display: block; margin: 16px auto 0; border: 0; cursor: pointer; background: #ff3b4a; color: #090304;
       padding: 12px 18px; font: 400 16px/1 'Anton', Impact, sans-serif; letter-spacing: 1.5px; box-shadow: 4px 4px 0 #fff; }
+
+
+    /* ===== WHO IS ANIL? RESTYLE: same layout + text; darkroom print look, cream paper, ink + one red ===== */
+    #whoIsAnil { background: rgba(14,12,11,.72) !important; color: #f4ede2 !important; box-shadow: none !important;
+      border: 1px solid rgba(244,237,226,.35) !important; border-radius: 999px; padding: 12px 18px !important;
+      font: 600 14px/1 -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif !important; letter-spacing: .2px !important;
+      -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+    #anilDial { --ink: #171311; --paper: #f2ebdf; --red: #c9372a; --mute: #8b8178; --sans: -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
+      background: var(--paper) !important; color: var(--ink) !important; font-family: var(--sans) !important; }
+    #anilDial:before { opacity: .5 !important; background-image: radial-gradient(rgba(70,50,30,.10) 1px, transparent 1.2px) !important; background-size: 4px 4px !important; }
+    #anilDial .af-top { padding: 18px 20px 0 !important; font: 600 11px/1 var(--sans) !important; letter-spacing: 1.2px !important; color: var(--mute) !important; }
+    #closeAnilDial { border: 1.5px solid var(--ink) !important; background: transparent !important; color: var(--ink) !important; border-radius: 999px;
+      padding: 8px 14px !important; font: 600 12px/1 var(--sans) !important; letter-spacing: .3px !important; }
+
+    #anilDial .af-bigyear { font: italic 400 clamp(92px, 28vw, 156px)/1 'Instrument Serif', Georgia, serif !important; letter-spacing: -3px !important;
+      color: var(--red) !important; -webkit-text-stroke: 0 !important; filter: none !important; top: 0 !important; right: -2px !important;
+      mix-blend-mode: multiply; }
+    #anilDial .af-frame { border: 10px solid #fffdf8 !important; border-bottom-width: 34px !important; background: #2a2421 !important;
+      box-shadow: 0 1px 2px rgba(0,0,0,.12), 0 14px 30px rgba(40,25,15,.22) !important; transform: rotate(-1.6deg) !important; }
+    #anilDial .af-frame .af-missing { font: italic 400 64px/1 'Instrument Serif', Georgia, serif !important; color: rgba(242,235,223,.25) !important; }
+    #anilDial .af-tone { background: #b4442f !important; }
+    #anilDial .af-dots { background-image: radial-gradient(#1b1310 1.1px, transparent 1.3px) !important; }
+    #anilDial .af-chip { background: var(--ink) !important; color: var(--paper) !important; border-radius: 3px; top: 22px !important; left: -4px !important;
+      font: 600 10.5px/1 var(--sans) !important; letter-spacing: .8px !important; padding: 6px 9px !important; }
+    #afSecret { background: var(--red) !important; color: #fff !important; box-shadow: 0 6px 14px rgba(201,55,42,.3) !important; border-radius: 999px;
+      font: 600 11.5px/1 var(--sans) !important; letter-spacing: .3px !important; padding: 8px 12px !important; }
+
+    #anilDial .af-head { font: 800 clamp(34px, 10vw, 56px)/.95 var(--sans) !important; letter-spacing: -1.6px !important; text-transform: none !important;
+      color: var(--ink) !important; text-shadow: none !important; margin: 22px 0 10px !important; }
+    #anilDial .af-line { background: transparent !important; border-left: 2px solid var(--red) !important; padding: 2px 0 2px 12px !important;
+      font: 400 15.5px/1.45 var(--sans) !important; color: #3b332e !important; }
+    #afNote { background: #fffdf8 !important; color: var(--ink) !important; box-shadow: 0 8px 20px rgba(40,25,15,.14) !important; border-radius: 10px;
+      font: 400 14px/1.45 var(--sans) !important; padding: 12px 14px !important; }
+    #afNote b { color: var(--red) !important; font: 700 10.5px/1.2 var(--sans) !important; letter-spacing: .8px !important; }
+
+    #anilDial .af-step { border: 1.5px solid var(--ink) !important; background: transparent !important; color: var(--ink) !important; border-radius: 50%; font: 500 17px/1 var(--sans) !important; }
+    #anilDial .af-pointer { border-top-color: var(--red) !important; }
+    #anilDial .af-disc { background: radial-gradient(circle, #fffdf8 0 55%, #f6f0e5 100%) !important; border: 1.5px solid var(--ink) !important;
+      box-shadow: 0 1px 0 #fff inset, 0 12px 26px rgba(40,25,15,.18) !important; }
+    #anilDial .af-tick { background: #b9ada0 !important; width: 1.5px !important; }
+    #anilDial .af-label { font: 600 15px/20px var(--sans) !important; letter-spacing: -.2px !important; color: #a99d91 !important; }
+    #anilDial .af-label.on { color: var(--red) !important; }
+    #anilDial .af-hub { background: var(--ink) !important; color: var(--paper) !important; font: 700 11px/1.1 var(--sans) !important; letter-spacing: 1.5px !important;
+      box-shadow: 0 0 0 6px #fffdf8, 0 0 0 7px rgba(23,19,17,.12); }
+    #anilDial .af-foot { font: 600 11px/1 var(--sans) !important; letter-spacing: 1.2px !important; color: var(--mute) !important; }
+    #anilDial #afCount { color: var(--ink) !important; }
+    #adBackToFilm { background: var(--ink) !important; color: var(--paper) !important; box-shadow: none !important; border-radius: 999px;
+      font: 600 15px/1 var(--sans) !important; letter-spacing: .2px !important; padding: 14px 22px !important; }
+
+
+    /* FIND MR. INDIA: he's invisible, the red light shows him */
+    #anilBtns { position: absolute; right: 16px; bottom: 24px; z-index: 118; display: none; gap: 8px; align-items: center; }
+    #videoScreen.active.anil-mode #anilBtns { display: flex; }
+    #anilBtns #whoIsAnil { position: static !important; transform: none !important; left: auto !important; right: auto !important; bottom: auto !important; }
+    #findMrIndia { border: 0; border-radius: 999px; padding: 12px 16px; cursor: pointer; white-space: nowrap; touch-action: manipulation;
+      background: #c9372a; color: #fff; font: 600 14px/1 -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif; box-shadow: 0 6px 18px rgba(201,55,42,.4); }
+    @media (max-width: 420px) { #anilBtns { right: 12px; gap: 6px; } #anilBtns #whoIsAnil, #findMrIndia { padding: 11px 11px !important; font-size: 12px !important; letter-spacing: 0 !important; } }
+    #fmiGame { --sans: -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif; position: fixed; inset: 0; z-index: 131; display: none; background: #070505; font-family: var(--sans); color: #f2ebdf;
+      touch-action: none; -webkit-user-select: none; user-select: none; }
+    #fmiGame.active { display: block; }
+    #fmiCanvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    .fmi-hud { position: absolute; left: 14px; right: 14px; top: 14px; display: flex; gap: 8px; align-items: center; pointer-events: none; }
+    .fmi-pill { padding: 8px 13px; border-radius: 999px; background: rgba(242,235,223,.1); border: 1px solid rgba(242,235,223,.18); font: 600 13px/1 var(--sans); }
+    .fmi-pill b { font-weight: 800; color: #ff6b5e; }
+    #fmiClose { margin-left: auto; pointer-events: auto; width: 38px; height: 38px; border-radius: 50%; border: 1.5px solid rgba(242,235,223,.5); background: rgba(7,5,5,.5); color: #f2ebdf; font: 600 15px/1 var(--sans); cursor: pointer; }
+    .fmi-flash { position: absolute; left: 0; right: 0; top: 40%; text-align: center; font: 800 44px/1 var(--sans); letter-spacing: -1.6px; color: #fff; text-shadow: 0 4px 24px rgba(201,55,42,.9); opacity: 0; pointer-events: none; }
+    .fmi-flash.show { animation: fmiFlash 1.1s ease-out both; }
+    @keyframes fmiFlash { 0% { opacity: 0; transform: scale(.7); } 20% { opacity: 1; transform: scale(1.06); } 70% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(1); } }
+    .fmi-card { position: absolute; inset: 0; display: none; place-items: center; background: rgba(7,5,5,.6); }
+    .fmi-card.show { display: grid; }
+    .fmi-card > div { width: min(320px, 86vw); padding: 26px 24px 22px; border-radius: 20px; background: #f2ebdf; color: #171311; text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,.6);
+      animation: bgCard .45s cubic-bezier(.2,1.3,.4,1) both; }
+    .fmi-card small { display: block; font: 700 11px/1 var(--sans); letter-spacing: 1.2px; color: #c9372a; }
+    .fmi-card h3 { margin: 8px 0 8px; font: 800 36px/1 var(--sans); letter-spacing: -1.4px; }
+    .fmi-card p { margin: 0 0 18px; font: 400 15px/1.45 var(--sans); color: #3b332e; }
+    .fmi-card button { display: block; width: 100%; margin-top: 8px; padding: 13px; border-radius: 999px; border: 2px solid #171311; cursor: pointer; font: 600 14.5px/1 var(--sans); }
+    .fmi-card .go { background: #c9372a; border-color: #c9372a; color: #fff; } .fmi-card .ghost { background: transparent; color: #171311; }
 
     /* MOGAMBO'S PHOTOBOOTH — scrapbook style: navy-black, cream stars, felt stickers, paper labels */
     #mogamboBooth {
@@ -1234,6 +1352,25 @@
       <div class="rl-dark"></div><div class="rl-glow"></div><div class="rl-ring"></div>
     </div>
     <div id="popFacts" aria-live="polite"></div>
+    <div id="beatGame">
+      <div class="bg-hud"><span class="bg-pill">score <b id="bgScore">0</b></span><span class="bg-pill">combo <b id="bgCombo">0</b></span></div>
+      <div class="bg-lanes" id="bgLanes">
+        <div class="bg-lane" data-l="0"><div class="bg-target"><svg viewBox="0 0 24 24"><path d="M12 1.8l3 6.8 7.4.7-5.6 4.9 1.7 7.3L12 17.7l-6.5 3.8 1.7-7.3-5.6-4.9 7.4-.7z"/></svg></div></div>
+        <div class="bg-lane" data-l="1"><div class="bg-target"><svg viewBox="0 0 24 24"><path d="M12 1.8l3 6.8 7.4.7-5.6 4.9 1.7 7.3L12 17.7l-6.5 3.8 1.7-7.3-5.6-4.9 7.4-.7z"/></svg></div></div>
+        <div class="bg-lane" data-l="2"><div class="bg-target"><svg viewBox="0 0 24 24"><path d="M12 1.8l3 6.8 7.4.7-5.6 4.9 1.7 7.3L12 17.7l-6.5 3.8 1.7-7.3-5.6-4.9 7.4-.7z"/></svg></div></div>
+      </div>
+      <div class="bg-hint" id="bgHint">tap the stars on the beat<small>when they land on the outlines</small></div>
+      <div class="bg-judge" id="bgJudge"></div>
+      <div class="bg-result" id="bgResult"><div class="bg-card">
+        <small>HAWA HAWAI LEVEL</small><h3 id="bgLevel"></h3>
+        <div class="stars" id="bgStars"><i>★</i><i>★</i><i>★</i></div>
+        <p id="bgLine"></p>
+        <div class="row"><span><b id="bgP">0</b>perfect</span><span><b id="bgG">0</b>good</span><span><b id="bgM">0</b>missed</span></div>
+        <button class="again" id="bgAgain">play again ↺</button>
+        <button class="leave" id="bgLeave">back to the poster</button>
+      </div></div>
+    </div>
+
     <div id="redLightHint">Shine the red light on a dancer</div>
     <div id="redLightReveal" role="dialog" aria-live="polite" aria-labelledby="redLightTitle">
       <h2 class="rr-title" id="redLightTitle">Painted in.</h2>
@@ -1247,7 +1384,7 @@
     </button>
     <button id="exitSrideviExperience" aria-label="Exit video and return to poster">✕ EXIT</button>
     <button id="anilContinue" aria-label="Continue scene">✦</button>
-    <button id="whoIsAnil">WHO IS ANIL? ✦</button>
+    <div id="anilBtns"><button id="whoIsAnil">WHO IS ANIL? ✦</button><button id="findMrIndia">FIND MR. INDIA</button></div>
   </div>
 
   <!-- ANIL KAPOOR · THE FILE: spin the dial, the photo develops -->
@@ -1282,6 +1419,24 @@
       <div class="af-foot"><span>SPIN THE DIAL</span><span id="afCount">01 / 05</span></div>
       <button id="adBackToFilm">▶&#xFE0E; BACK TO THE FILM</button>
     </div>
+  </div>
+
+
+  <!-- FIND MR. INDIA: drag the red light to catch the invisible man -->
+  <div id="fmiGame" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Find Mr. India game">
+    <canvas id="fmiCanvas"></canvas>
+    <div class="fmi-hud"><span class="fmi-pill">caught <b id="fmiCaught">0</b> / 3</span><span class="fmi-pill"><b id="fmiTime">30</b>s</span><button id="fmiClose" aria-label="Close">✕</button></div>
+    <div class="fmi-flash" id="fmiFlash">caught!</div>
+    <div class="fmi-card show" id="fmiIntro"><div>
+      <small>MR. INDIA IS IN THE ROOM</small><h3>Find Mr. India</h3>
+      <p>He's invisible. Only the red light shows him. Drag your finger to search, and watch for footprints.</p>
+      <button class="go" id="fmiStart">start ✦</button>
+    </div></div>
+    <div class="fmi-card" id="fmiEnd"><div>
+      <small id="fmiEndTag"></small><h3 id="fmiEndHead"></h3><p id="fmiEndLine"></p>
+      <button class="go" id="fmiAgain">play again ↺</button>
+      <button class="ghost" id="fmiBack">back to the film</button>
+    </div></div>
   </div>
 
   <!-- MOGAMBO'S PHOTOBOOTH (scrapbook style) -->
@@ -2130,8 +2285,83 @@
     function popReset() {
       popTimers.forEach(clearTimeout); popTimers = []; popShown = new Set(); popSide = 0; popBox.innerHTML = "";
     }
-    video.addEventListener("timeupdate", popTick);
     video.addEventListener("seeked", () => { popBox.innerHTML = ""; });
+
+
+    // HAWA HAWAI BEAT GAME: stars fall on the song's beats (timings measured from sridevivideo.mp4)
+    const BG_CHART = [[2.345,0],[2.74,2],[3.158,2],[3.553,1],[3.947,0],[4.365,1],[4.83,2],[5.271,0],[5.735,0],[6.153,2],[6.594,2],[7.012,1],[7.477,0],[7.895,0],[8.359,1],[8.777,2],[9.218,2],[9.66,1],[10.124,0],[10.542,1],[10.983,2],[11.401,2],[11.865,1],[12.307,0],[12.748,2],[13.166,1],[13.584,0],[14.002,1],[14.443,1],[14.954,2],[15.395,0],[15.836,0],[16.277,2],[16.718,2],[17.16,1],[17.554,1],[17.972,0],[18.413,1],[18.831,0],[19.226,0],[19.644,2],[20.085,1],[20.503,0],[20.968,1],[21.409,0],[21.827,1],[22.245,0],[22.709,0],[23.127,2],[23.568,2],[23.986,1],[24.451,2],[24.892,0],[25.333,1],[25.751,2],[26.192,0],[26.633,0],[27.074,1],[27.492,1],[27.934,2],[28.375,2],[28.816,1],[29.257,2],[29.698,0],[30.116,1],[30.557,0],[30.999,1],[31.463,0],[31.881,2],[32.299,2],[32.717,1],[33.158,0],[33.599,0],[34.04,0],[34.505,2],[34.992,0],[35.434,2],[35.828,2],[36.223,1],[36.664,0],[37.129,1],[37.547,0],[37.965,0],[38.429,2],[38.87,2],[39.288,1],[39.706,1],[40.147,0],[40.588,1],[41.03,0],[41.448,1],[41.889,2],[42.33,1]];   // [seconds, lane]
+    const BG_FALL = 1.5, BG_PERFECT = .09, BG_GOOD = .19;
+    const bgLanes = document.getElementById("bgLanes"), bgLaneEls = [...bgLanes.querySelectorAll(".bg-lane")];
+    const bgJudge = document.getElementById("bgJudge"), bgHint = document.getElementById("bgHint"), bgResult = document.getElementById("bgResult");
+    let bg = null, bgRaf = 0, bgCtx = null;
+    const BG_STAR_SVG = '<svg viewBox="0 0 24 24"><path d="M12 1.8l3 6.8 7.4.7-5.6 4.9 1.7 7.3L12 17.7l-6.5 3.8 1.7-7.3-5.6-4.9 7.4-.7z"/></svg>';
+    function bgNew() { return { notes: BG_CHART.map(([t, l]) => ({ t, l, el: null, state: 0 })), score: 0, combo: 0, best: 0, p: 0, g: 0, m: 0, over: false }; }
+    function bgStart() {
+      bgStop(); bg = bgNew();
+      document.getElementById("bgScore").textContent = "0"; document.getElementById("bgCombo").textContent = "0";
+      bgHint.classList.remove("gone"); bgResult.classList.remove("show");
+      bgRaf = requestAnimationFrame(bgLoop);
+    }
+    function bgStop() {
+      cancelAnimationFrame(bgRaf); bgRaf = 0;
+      bgLanes.querySelectorAll(".bg-star").forEach(e => e.remove());
+      bgResult.classList.remove("show"); bg = null;
+    }
+    function bgLoop() {
+      bgRaf = requestAnimationFrame(bgLoop);
+      if (!bg || currentExperience !== "sridevi" || !videoOpen) return;
+      const now = video.currentTime, H = bgLanes.clientHeight, hitY = H - 40 - 29;
+      if (now > 1.6) bgHint.classList.add("gone");
+      for (const n of bg.notes) {
+        if (n.state === 2) continue;
+        const dt = n.t - now;
+        if (dt > BG_FALL) break;
+        if (!n.el) { n.el = document.createElement("div"); n.el.className = "bg-star"; n.el.innerHTML = BG_STAR_SVG; bgLaneEls[n.l].appendChild(n.el); }
+        const y = hitY - (dt / BG_FALL) * hitY;
+        n.el.style.transform = "translateY(" + y + "px)";
+        if (n.state === 0 && dt < -BG_GOOD) { n.state = 2; n.el.classList.add("miss"); const e = n.el; setTimeout(() => e.remove(), 400); bgMark("miss"); }
+      }
+    }
+    function bgMark(kind) {
+      if (kind === "miss") { bg.m++; bg.combo = 0; }
+      else { bg.combo++; bg.best = Math.max(bg.best, bg.combo); if (kind === "perfect") { bg.p++; bg.score += 100 + Math.min(bg.combo, 20) * 5; } else { bg.g++; bg.score += 50 + Math.min(bg.combo, 20) * 2; } }
+      document.getElementById("bgScore").textContent = bg.score; document.getElementById("bgCombo").textContent = bg.combo;
+      bgJudge.className = "bg-judge " + kind; bgJudge.textContent = kind === "perfect" ? "perfect ✦" : kind === "good" ? "good" : "miss";
+      void bgJudge.offsetWidth; bgJudge.classList.add("show");
+    }
+    function bgTick() {
+      try {
+        if (!bgCtx) bgCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const t = bgCtx.currentTime, o = bgCtx.createOscillator(), g = bgCtx.createGain();
+        o.type = "triangle"; o.frequency.setValueAtTime(1320, t); g.gain.setValueAtTime(.05, t); g.gain.exponentialRampToValueAtTime(.0001, t + .08);
+        o.connect(g); g.connect(bgCtx.destination); o.start(t); o.stop(t + .09);
+      } catch (e) {}
+    }
+    bgLanes.addEventListener("pointerdown", e => {
+      if (!bg || video.paused) return;
+      const lane = e.target.closest(".bg-lane"); if (!lane) return;
+      const l = +lane.dataset.l, now = video.currentTime;
+      lane.classList.add("hit"); setTimeout(() => lane.classList.remove("hit"), 110);
+      let best = null;
+      for (const n of bg.notes) { if (n.state || n.l !== l) continue; const d = Math.abs(n.t - now); if (d <= BG_GOOD && (!best || d < Math.abs(best.t - now))) best = n; if (n.t - now > BG_GOOD) break; }
+      if (!best) return;
+      best.state = 2; bgMark(Math.abs(best.t - now) <= BG_PERFECT ? "perfect" : "good"); bgTick();
+      if (navigator.vibrate) navigator.vibrate(10);
+      if (best.el) { const el = best.el; el.style.transform += " scale(1.8)"; el.classList.add("done"); setTimeout(() => el.remove(), 260); }
+    });
+    function bgFinish() {
+      if (!bg || bg.over) return; bg.over = true;
+      bg.notes.forEach(n => { if (n.state === 0) { n.state = 2; bg.m++; } });
+      const acc = (bg.p + bg.g * .6) / bg.notes.length;
+      const lv = acc >= .85 ? ["Superstar", 3, "Sridevi would be proud."] : acc >= .65 ? ["Star", 2, "Hawa Hawai is in your feet."] : acc >= .4 ? ["Rising star", 1, "Nearly there. One more go?"] : ["Background dancer", 0, "Everyone starts somewhere. Try again!"];
+      document.getElementById("bgLevel").textContent = lv[0];
+      document.querySelectorAll("#bgStars i").forEach((s, i) => s.classList.toggle("on", i < lv[1]));
+      document.getElementById("bgLine").textContent = lv[2] + " Score " + bg.score + " · best combo " + bg.best + ".";
+      document.getElementById("bgP").textContent = bg.p; document.getElementById("bgG").textContent = bg.g; document.getElementById("bgM").textContent = bg.m;
+      bgResult.classList.add("show");
+    }
+    document.getElementById("bgAgain").addEventListener("click", () => { video.currentTime = 0; bgStart(); video.play().catch(() => {}); });
+    document.getElementById("bgLeave").addEventListener("click", () => closeExperience());
 
     function videoRect() {
       // the visible picture inside the letterboxed <video>
@@ -2192,7 +2422,7 @@
       redLightReveal.classList.add("visible");
     }
     function resetRedLight() {
-      popReset(); return;
+      popReset(); bgStart(); return;
       cancelAnimationFrame(rl.raf);
       rl = { x: .5, y: .5, dwell: 0, last: 0, revealed: false, touched: false, guiding: false, raf: 0 };
       redLight.classList.remove("revealing", "lights-on");
@@ -2204,7 +2434,7 @@
       rl.raf = requestAnimationFrame(rlLoop);
     }
     function stopRedLight() {
-      popReset(); return;
+      popReset(); bgStop(); return;
       cancelAnimationFrame(rl.raf);
       screen.classList.remove("revealing");
       redLight.classList.remove("revealing", "lights-on");
@@ -2270,6 +2500,7 @@
         else closeExperience();
         return;
       }
+      if (currentExperience === "sridevi" && bg) { bgFinish(); return; }
       closeExperience();
     });
 
@@ -2283,6 +2514,7 @@
       screen.classList.remove("active", "zooming", "anil-mode");
       anilContinue.classList.remove("visible");
       closeAnilDial(false);
+      closeFindMrIndia(false);
       anilPart = 0;
       anilRetryPart = -1;
       setPauseButton(false);
@@ -2554,6 +2786,143 @@
       }
       adResume = false;
     }
+
+
+    // FIND MR. INDIA: he walks around a dark room, invisible. The red light shows him.
+    // Photo: ./mrindia-reveal.png (cut out from the user's picture); a plain silhouette if it is missing.
+    const fmi = document.getElementById("fmiGame"), fmiCv = document.getElementById("fmiCanvas"), fmiX = fmiCv.getContext("2d");
+    const fmiImg = new Image(); let fmiImgOk = false, fmiAsp = .52; fmiImg.onload = () => { fmiImgOk = true; fmiAsp = fmiImg.naturalWidth / fmiImg.naturalHeight; }; fmiImg.src = "./mrindia-reveal.png";
+    const FMI_TIME = 30, FMI_NEED = 3, FMI_HOLD = .45;
+    let f = null, fmiRaf = 0, fmiResume = false, fmiAC = null;
+    function fmiSize() { const d = Math.min(2, window.devicePixelRatio || 1); fmiCv.width = innerWidth * d; fmiCv.height = innerHeight * d; fmiX.setTransform(d, 0, 0, d, 0, 0); }
+    function fmiNewSpot(g) {
+      const W = innerWidth, H = innerHeight, h = g.figH, w = h * .52;
+      g.x = w / 2 + 10 + Math.random() * (W - w - 20); g.y = H * .5 + Math.random() * (H * .86 - H * .5);   // y = feet
+      fmiNewTarget(g); g.vis = 0; g.hold = 0;
+    }
+    function fmiNewTarget(g) { const W = innerWidth, H = innerHeight, w = g.figH * fmiAsp; g.tx = w / 2 + 10 + Math.random() * (W - w - 20); g.ty = H * .5 + Math.random() * (H * .86 - H * .5); }
+    function fmiBeep(freq, len, type) {
+      try { if (!fmiAC) fmiAC = new (window.AudioContext || window.webkitAudioContext)();
+        const t = fmiAC.currentTime, o = fmiAC.createOscillator(), g = fmiAC.createGain(); o.type = type || "sine";
+        o.frequency.setValueAtTime(freq, t); o.frequency.exponentialRampToValueAtTime(freq * 1.6, t + len);
+        g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.12, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + len);
+        o.connect(g); g.connect(fmiAC.destination); o.start(t); o.stop(t + len + .02); } catch (e) {}
+    }
+    function fmiStart() {
+      const H = innerHeight;
+      f = { t0: performance.now(), last: performance.now(), left: FMI_TIME, caught: 0, figH: Math.min(H * .34, 300), lx: innerWidth / 2, ly: H * .62, steps: [], stepT: 0, foot: 0, pause: 0, over: false, speed: 55 };
+      fmiNewSpot(f);
+      document.getElementById("fmiCaught").textContent = "0"; document.getElementById("fmiTime").textContent = FMI_TIME;
+      document.getElementById("fmiIntro").classList.remove("show"); document.getElementById("fmiEnd").classList.remove("show");
+    }
+    function fmiRoom(W, H) {
+      const hz = H * .44;
+      let g = fmiX.createLinearGradient(0, 0, 0, hz); g.addColorStop(0, "#3a1d1a"); g.addColorStop(1, "#5a2c25");
+      fmiX.fillStyle = g; fmiX.fillRect(0, 0, W, hz);
+      fmiX.strokeStyle = "rgba(255,220,200,.10)"; fmiX.lineWidth = 2;                       // wall panels
+      for (let x = W * .06; x < W; x += W * .22) fmiX.strokeRect(x, hz * .28, W * .16, hz * .6);
+      fmiX.fillStyle = "rgba(255,230,190,.16)"; fmiX.fillRect(W * .62, hz * .12, W * .2, hz * .4);   // window
+      g = fmiX.createLinearGradient(0, hz, 0, H); g.addColorStop(0, "#2e1814"); g.addColorStop(1, "#4a261e");
+      fmiX.fillStyle = g; fmiX.fillRect(0, hz, W, H - hz);
+      fmiX.strokeStyle = "rgba(0,0,0,.35)"; fmiX.lineWidth = 1.5;                              // floorboards
+      for (let i = -8; i <= 8; i++) { fmiX.beginPath(); fmiX.moveTo(W / 2 + i * W * .06, hz); fmiX.lineTo(W / 2 + i * W * .32, H); fmiX.stroke(); }
+      fmiX.fillStyle = "rgba(0,0,0,.25)"; fmiX.fillRect(0, hz - 3, W, 6);
+    }
+    function fmiFigure(g, alpha) {
+      const h = g.figH, w = h * fmiAsp, x = g.x - w / 2, y = g.y - h;
+      fmiX.save(); fmiX.globalAlpha = alpha;
+      if (fmiImgOk) fmiX.drawImage(fmiImg, x, y, w, h);
+      else {   // simple silhouette: hat, head, coat
+        fmiX.fillStyle = "#e9d6c8"; fmiX.beginPath(); fmiX.arc(g.x, y + h * .13, h * .07, 0, 7); fmiX.fill();
+        fmiX.fillRect(g.x - h * .12, y + h * .03, h * .24, h * .03); fmiX.fillRect(g.x - h * .07, y - h * .01, h * .14, h * .05);
+        fmiX.fillRect(g.x - h * .13, y + h * .22, h * .26, h * .42); fmiX.fillRect(g.x - h * .1, y + h * .64, h * .08, h * .34); fmiX.fillRect(g.x + h * .02, y + h * .64, h * .08, h * .34);
+      }
+      fmiX.restore();
+    }
+    function fmiFrame(now) {
+      fmiRaf = requestAnimationFrame(fmiFrame);
+      const W = innerWidth, H = innerHeight;
+      const R = Math.max(70, Math.min(W, H) * .2);
+      fmiX.clearRect(0, 0, W, H);
+      fmiRoom(W, H);
+      if (f && !f.over) {
+        const dt = Math.min(.05, (now - f.last) / 1000); f.last = now;
+        if (f.pause > 0) f.pause -= dt;
+        else {
+          f.left -= dt; document.getElementById("fmiTime").textContent = Math.max(0, Math.ceil(f.left));
+          // walk toward a target, pick a new one on arrival
+          const dx = f.tx - f.x, dy = f.ty - f.y, d = Math.hypot(dx, dy);
+          if (d < 6) fmiNewTarget(f); else { f.x += dx / d * f.speed * dt; f.y += dy / d * f.speed * dt * .7; }
+          f.stepT += dt;
+          if (f.stepT > .42) { f.stepT = 0; f.foot ^= 1; f.steps.push({ x: f.x + (f.foot ? 7 : -7), y: f.y - 3, a: 1 }); if (f.steps.length > 14) f.steps.shift(); }
+          // is the light on him?
+          const w = f.figH * fmiAsp, on = Math.abs(f.lx - f.x) < w * .45 + R * .25 && f.ly > f.y - f.figH && f.ly < f.y + R * .2;
+          f.hold = on ? f.hold + dt : Math.max(0, f.hold - dt * 2);
+          if (f.hold >= FMI_HOLD) {
+            f.caught++; document.getElementById("fmiCaught").textContent = f.caught;
+            const fl = document.getElementById("fmiFlash"); fl.textContent = f.caught >= FMI_NEED ? "got him!" : "caught!";
+            fl.classList.remove("show"); void fl.offsetWidth; fl.classList.add("show");
+            fmiBeep(520, .25, "triangle"); if (navigator.vibrate) navigator.vibrate([20, 40, 20]);
+            f.revealed = 1.1; f.rx = f.x; f.ry = f.y; f.pause = 1.1;
+            if (f.caught >= FMI_NEED) { setTimeout(() => fmiEnd(true), 1100); f.over = true; }
+            else { f.speed += 28; setTimeout(() => { if (f && !f.over) { fmiNewSpot(f); f.steps = []; } }, 1100); }
+          }
+          if (f.left <= 0) { f.over = true; fmiEnd(false); }
+        }
+        // footprints
+        for (const s of f.steps) { s.a -= dt * .35; if (s.a <= 0) continue; fmiX.fillStyle = "rgba(242,220,200," + (s.a * .35) + ")"; fmiX.beginPath(); fmiX.ellipse(s.x, s.y, 4, 7, 0, 0, 7); fmiX.fill(); }
+      }
+      // darkness with a hole where the red light is
+      fmiX.save();
+      const lg = fmiX.createRadialGradient(f ? f.lx : W / 2, f ? f.ly : H * .62, R * .2, f ? f.lx : W / 2, f ? f.ly : H * .62, R);
+      lg.addColorStop(0, "rgba(5,2,2,0)"); lg.addColorStop(1, "rgba(5,2,2,.84)");
+      fmiX.fillStyle = lg; fmiX.fillRect(0, 0, W, H);
+      fmiX.restore();
+      if (f) {
+        // the man: only inside the light (fully when caught)
+        if (f.revealed > 0) { f.revealed -= 1 / 60; fmiFigure({ x: f.rx, y: f.ry, figH: f.figH }, Math.min(1, f.revealed * 2)); }
+        else if (!f.over) {
+          fmiX.save(); fmiX.beginPath(); fmiX.arc(f.lx, f.ly, R, 0, 7); fmiX.clip();
+          fmiFigure(f, .35 + Math.min(.6, f.hold / FMI_HOLD * .6)); fmiX.restore();
+        }
+        // red light tint
+        fmiX.save(); fmiX.globalCompositeOperation = "multiply";
+        const rg = fmiX.createRadialGradient(f.lx, f.ly, 0, f.lx, f.ly, R); rg.addColorStop(0, "#ff5a4a"); rg.addColorStop(1, "#7a1810");
+        fmiX.fillStyle = rg; fmiX.beginPath(); fmiX.arc(f.lx, f.ly, R, 0, 7); fmiX.fill(); fmiX.restore();
+        fmiX.strokeStyle = "rgba(255,110,95,.55)"; fmiX.lineWidth = 2; fmiX.beginPath(); fmiX.arc(f.lx, f.ly, R, 0, 7); fmiX.stroke();
+      }
+    }
+    function fmiEnd(win) {
+      const used = Math.round(FMI_TIME - Math.max(0, f.left));
+      document.getElementById("fmiEndTag").textContent = win ? "CAUGHT RED-HANDED" : "TIME'S UP";
+      document.getElementById("fmiEndHead").textContent = win ? "You found Mr. India!" : "He got away!";
+      document.getElementById("fmiEndLine").textContent = win ? "All 3 catches in " + used + " seconds. Even the red light was impressed."
+        : "You caught him " + f.caught + " of 3 times. Look for the footprints and try again.";
+      document.getElementById("fmiEnd").classList.add("show");
+    }
+    function fmiMove(e) { if (!f || f.over) return; f.lx = e.clientX; f.ly = e.clientY - Math.min(60, innerHeight * .07); }  // light sits just above the finger
+    fmiCv.addEventListener("pointerdown", fmiMove); fmiCv.addEventListener("pointermove", fmiMove);
+    function openFindMrIndia() {
+      if (currentExperience !== "anil" || !videoOpen) return;
+      fmiResume = !video.paused && !video.ended; video.pause();
+      fmi.classList.add("active"); fmi.setAttribute("aria-hidden", "false");
+      fmiSize(); f = null;
+      document.getElementById("fmiIntro").classList.add("show"); document.getElementById("fmiEnd").classList.remove("show");
+      cancelAnimationFrame(fmiRaf); fmiRaf = requestAnimationFrame(fmiFrame);
+    }
+    function closeFindMrIndia(resume = true) {
+      if (!fmi.classList.contains("active")) return;
+      cancelAnimationFrame(fmiRaf); f = null;
+      fmi.classList.remove("active"); fmi.setAttribute("aria-hidden", "true");
+      if (resume && fmiResume && currentExperience === "anil" && videoOpen) video.play().catch(() => {});
+      fmiResume = false;
+    }
+    window.addEventListener("resize", () => { if (fmi.classList.contains("active")) fmiSize(); });
+    document.getElementById("findMrIndia").addEventListener("click", openFindMrIndia);
+    document.getElementById("fmiStart").addEventListener("click", fmiStart);
+    document.getElementById("fmiAgain").addEventListener("click", fmiStart);
+    document.getElementById("fmiBack").addEventListener("click", () => closeFindMrIndia());
+    document.getElementById("fmiClose").addEventListener("click", () => closeFindMrIndia());
 
     document.getElementById("whoIsAnil").addEventListener("click", openAnilDial);
     document.getElementById("closeAnilDial").addEventListener("click", () => closeAnilDial());
