@@ -9,7 +9,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Baskervville:ital,wght@0,400;0,600;1,400&family=Archivo+Narrow:wght@400;600&family=Anton&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Baskervville:ital,wght@0,400;0,600;1,400&family=Archivo+Narrow:wght@400;600&family=Anton&family=VT323&display=swap" rel="stylesheet">
 
   <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
@@ -507,108 +507,148 @@
       .spread-one h2,.spread-two h2,.spread-three h2,.spread-four h2,.spread-five h2{font-size:clamp(32px,9vw,54px)!important}
     }
 
-    /* WHO IS ANIL? button: sits at the bottom while his videos play */
+    /* WHO IS ANIL? chrome pill: sits at the bottom while his videos play */
     #whoIsAnil {
       display: none; position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%); z-index: 118;
-      padding: 12px 20px; border-radius: 25px; cursor: pointer; touch-action: manipulation; white-space: nowrap;
-      background: rgba(0,0,0,.82); color: #FFD447; border: 1px solid #FFD447;
+      padding: 12px 20px; border-radius: 30px; cursor: pointer; touch-action: manipulation; white-space: nowrap;
+      background: linear-gradient(180deg,#ffffff 0%,#d7dde5 42%,#9aa4b1 50%,#e6ebf1 62%,#b5bec9 100%);
+      color: #0c1016; border: 1px solid rgba(255,255,255,.9);
       font-family: 'Archivo Narrow', Arial, sans-serif; font-weight: 600; letter-spacing: 2px; font-size: 13px;
-      box-shadow: 0 0 16px rgba(255,212,71,.25);
+      box-shadow: 0 0 18px rgba(120,220,255,.55), inset 0 1px 0 #fff, inset 0 -2px 4px rgba(0,0,0,.25);
     }
     #videoScreen.active.anil-mode #whoIsAnil { display: block; }
     @media (max-width: 420px) { #whoIsAnil { left: auto; right: 20px; transform: none; } }
 
-    /* ANIL'S TIME DIAL: his life story, told through his watch */
+    /* ANIL: TUNE IN. A Y2K chrome TV you tune by spinning a holographic disc */
     #anilDial {
-      position: fixed; inset: 0; z-index: 130; display: none; overflow-y: auto;
-      background: radial-gradient(circle at 50% 22%, #2a1f08 0, #0b0906 55%, #030303 100%);
-      color: #f5f1e8; -webkit-overflow-scrolling: touch;
+      position: fixed; inset: 0; z-index: 130; display: none; overflow-x: hidden; overflow-y: auto;
+      background:
+        radial-gradient(circle at 15% 12%, rgba(130,90,255,.35) 0, transparent 40%),
+        radial-gradient(circle at 88% 30%, rgba(0,220,255,.28) 0, transparent 38%),
+        radial-gradient(circle at 50% 100%, rgba(255,80,200,.22) 0, transparent 45%),
+        #05060e;
+      color: #eef3ff; -webkit-overflow-scrolling: touch;
     }
     #anilDial.active { display: block; }
-    .ad-wrap { min-height: 100%; display: flex; flex-direction: column; align-items: center;
-      padding: 62px 20px 28px; gap: 18px; }
-    #closeAnilDial {
-      position: absolute; top: 16px; right: 16px; z-index: 3;
-      border: 1px solid #FFD447; border-radius: 24px; padding: 9px 14px;
-      color: #FFD447; background: rgba(0,0,0,.75); cursor: pointer;
-      font-family: 'Archivo Narrow', Arial, sans-serif; font-weight: 600; letter-spacing: 1.5px; font-size: 12px;
+    /* chrome horizon grid */
+    #anilDial:before {
+      content: ""; position: fixed; left: -50%; right: -50%; bottom: -10%; height: 55%; pointer-events: none;
+      background:
+        repeating-linear-gradient(90deg, rgba(120,230,255,.28) 0 1px, transparent 1px 60px),
+        repeating-linear-gradient(0deg, rgba(120,230,255,.28) 0 1px, transparent 1px 60px);
+      transform: perspective(380px) rotateX(62deg); transform-origin: 50% 100%;
+      -webkit-mask-image: linear-gradient(to top, #000 10%, transparent 90%); mask-image: linear-gradient(to top, #000 10%, transparent 90%);
     }
-    @media (max-width: 520px) { .ad-kicker { display: none; } }
-    .ad-kicker { position: absolute; top: 24px; left: 20px; color: #FFD447; letter-spacing: 4px;
-      font-size: 11px; font-weight: 600; font-family: 'Archivo Narrow', Arial, sans-serif; }
+    .y2k-star { position: fixed; pointer-events: none; color: #fff; font-size: var(--s); opacity: .0;
+      text-shadow: 0 0 8px #9fe8ff, 0 0 16px #c79bff; animation: y2kTwinkle var(--t) ease-in-out infinite; animation-delay: var(--d); }
+    @keyframes y2kTwinkle { 0%,100% { opacity: 0; transform: scale(.6) rotate(0); } 50% { opacity: .9; transform: scale(1) rotate(20deg); } }
 
-    /* the dial */
-    .ad-dial { position: relative; width: min(230px, 58vw); aspect-ratio: 1; flex: none; }
-    .ad-bezel { position: absolute; inset: 0; border-radius: 50%;
-      background: conic-gradient(from 20deg,#7a5a14,#f6d77a,#a37a1c,#ffe9a3,#8a6516,#f2cf6b,#7a5a14);
-      box-shadow: 0 14px 34px rgba(0,0,0,.75), 0 0 0 3px #3b2a08, 0 0 50px rgba(255,212,71,.12); }
-    .ad-face { position: absolute; inset: 7%; border-radius: 50%;
-      background: radial-gradient(circle at 38% 30%, #3a3434 0, #121012 45%, #050405 100%);
-      box-shadow: inset 0 0 18px #000; }
-    .ad-face:after { content: ""; position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
-      background: linear-gradient(140deg, rgba(255,255,255,.16) 0, rgba(255,255,255,0) 40%); }
-    .ad-stop { position: absolute; left: 50%; top: 50%; width: 30%; height: 13%; margin: -6.5% -15%;
-      border: 0; background: none; padding: 0; cursor: pointer; z-index: 2;
-      transform: rotate(var(--a)) translateY(-245%) rotate(calc(var(--a) * -1));
-      color: #8d7c55; font-family: 'Archivo Narrow', Arial, sans-serif; font-weight: 600;
-      font-size: clamp(11px, 3vw, 13px); letter-spacing: 1px; transition: color .3s, text-shadow .3s; }
-    .ad-stop.on { color: #ff4050; text-shadow: 0 0 10px rgba(255,40,60,.9); }
-    .ad-hand { position: absolute; left: 50%; top: 50%; width: 3px; height: 21%; margin-left: -1.5px;
-      transform-origin: 50% 0; transform: rotate(180deg); border-radius: 3px; z-index: 1;
-      background: linear-gradient(#ff4050, #ffb3ba); box-shadow: 0 0 10px rgba(255,40,60,.8);
-      transition: transform .8s cubic-bezier(.4,1.4,.5,1); }
-    .ad-pin { position: absolute; left: 50%; top: 50%; width: 16px; height: 16px; margin: -8px; border-radius: 50%; z-index: 1;
-      background: radial-gradient(circle, #ff8a8a 0, #e01020 55%, #5a0008 100%); box-shadow: 0 0 12px rgba(255,20,40,.9); }
-    .ad-crown { position: absolute; right: -5%; top: 50%; width: 7%; height: 15%; transform: translateY(-50%);
-      border-radius: 3px; background: repeating-linear-gradient(0deg,#b88a24 0 3px,#ffe08a 3px 6px); }
+    .ad-wrap { position: relative; min-height: 100%; display: flex; flex-direction: column; align-items: center;
+      padding: 18px 18px 26px; gap: 12px; }
+    .ad-top { width: min(420px, 100%); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .ad-title { line-height: .9; }
+    .ad-title b { display: block; font: italic 400 clamp(40px, 12vw, 58px)/.9 'Anton', Impact, sans-serif; letter-spacing: 1px;
+      background: linear-gradient(180deg,#ffffff 0%,#dfe6ee 38%,#6f7a88 50%,#f4f8fc 58%,#a7b1bd 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      filter: drop-shadow(0 0 10px rgba(120,220,255,.55)) drop-shadow(2px 2px 0 rgba(170,90,255,.7)); }
+    .ad-title span { font: 18px/1 'VT323', 'Courier New', monospace; letter-spacing: 3px; color: #8ff3ff; }
+    .y2k-pill { border-radius: 30px; cursor: pointer; touch-action: manipulation; white-space: nowrap;
+      background: linear-gradient(180deg,#ffffff 0%,#d7dde5 42%,#9aa4b1 50%,#e6ebf1 62%,#b5bec9 100%);
+      color: #0c1016; border: 1px solid rgba(255,255,255,.9);
+      font-family: 'Archivo Narrow', Arial, sans-serif; font-weight: 600; letter-spacing: 1.5px;
+      box-shadow: 0 0 14px rgba(120,220,255,.45), inset 0 1px 0 #fff, inset 0 -2px 4px rgba(0,0,0,.25); }
+    #closeAnilDial { padding: 9px 14px; font-size: 12px; }
 
-    /* the chapter card */
-    .ad-card { width: min(460px, 100%); touch-action: pan-y; }
-    .ad-photo { position: relative; width: 100%; aspect-ratio: 16 / 10; border-radius: 16px; overflow: hidden;
-      border: 1px solid rgba(255,212,71,.55);
-      background: radial-gradient(circle at 70% 30%, #3b2a08 0, #120d05 60%, #070503 100%); }
-    .ad-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
-    .ad-photo img.cutout { object-fit: contain; object-position: center bottom; }
-    .ad-photo-year { position: absolute; right: 16px; bottom: 6px; font: 400 clamp(60px, 18vw, 96px)/1 'Anton', Impact, sans-serif;
-      color: rgba(255,212,71,.13); letter-spacing: 2px; pointer-events: none; }
-    .ad-text { padding: 16px 4px 0; text-align: center; }
-    .ad-year { font: 400 clamp(44px, 12vw, 64px)/1 'Anton', Impact, sans-serif; color: #FFD447; letter-spacing: 2px; }
-    .ad-head { margin: 6px 0 6px; font-family: 'Baskervville', Baskerville, Georgia, serif; font-weight: 400;
-      font-size: clamp(26px, 6.5vw, 34px); }
-    .ad-line { margin: 0; color: #d9d3c6; font-size: 16px; line-height: 1.45; font-family: 'Baskervville', Baskerville, Georgia, serif; }
-    .ad-card.appear .ad-photo, .ad-card.appear .ad-text { animation: adMaterialise .9s ease both; }
-    .ad-card.appear .ad-text { animation-delay: .18s; }
-    @keyframes adMaterialise {
-      0% { opacity: 0; filter: blur(14px); transform: scale(.97); }
-      35% { opacity: .4; filter: blur(7px); }
-      55% { opacity: .15; }
-      100% { opacity: 1; filter: blur(0); transform: none; }
-    }
+    /* the TV */
+    .ad-tv { position: relative; width: min(380px, 100%); padding: 13px 13px 30px; border-radius: 30px;
+      background: linear-gradient(160deg,#f6f9fc 0%,#c3cbd6 30%,#7d8796 52%,#dfe5ec 70%,#9ba5b2 100%);
+      box-shadow: 0 18px 40px rgba(0,0,0,.6), 0 0 34px rgba(120,220,255,.25), inset 0 2px 0 #fff, inset 0 -3px 6px rgba(0,0,0,.35); }
+    .ad-tv:after { content: "ANIL·TV"; position: absolute; left: 22px; bottom: 8px; font: 14px/1 'VT323', monospace;
+      letter-spacing: 3px; color: #3a4350; text-shadow: 0 1px 0 rgba(255,255,255,.7); }
+    .ad-knobs { position: absolute; right: 18px; bottom: 8px; display: flex; gap: 8px; }
+    .ad-knobs i { width: 14px; height: 14px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, #8d96a3 60%, #4b5360);
+      box-shadow: 0 1px 2px rgba(0,0,0,.5); }
+    .ad-knobs i.led { width: 8px; height: 8px; margin-top: 3px; background: #ff2b4a; box-shadow: 0 0 8px #ff2b4a; animation: y2kBlink 1.2s steps(2) infinite; }
+    @keyframes y2kBlink { 50% { opacity: .25; } }
+    .ad-screen { position: relative; aspect-ratio: 16 / 10.5; border-radius: 20px / 24px; overflow: hidden; background: #000;
+      box-shadow: inset 0 0 0 3px #1b2028, inset 0 0 30px rgba(0,0,0,.9); }
+    .ad-screen img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center top;
+      transform: scale(1.04); filter: saturate(1.15) contrast(1.05); }
+    .ad-screen img.cutout { object-fit: contain; object-position: center bottom;
+      background: radial-gradient(circle at 50% 40%, #3a2a6a 0, #0b0a1a 70%); }
+    .ad-screen .ad-fallback { position: absolute; inset: 0; display: grid; place-items: center;
+      font: italic 400 72px/1 'Anton', Impact, sans-serif; color: rgba(160,230,255,.18);
+      background: radial-gradient(circle at 50% 40%, #241a4a 0, #07060f 75%); }
+    #adStatic { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; opacity: 1; mix-blend-mode: screen; }
+    .ad-screen:before { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none;
+      background: repeating-linear-gradient(0deg, rgba(0,0,0,.28) 0 1px, transparent 1px 3px); }
+    .ad-screen:after { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; border-radius: inherit;
+      background: radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(0,0,0,.55) 100%),
+                  linear-gradient(140deg, rgba(255,255,255,.16) 0, transparent 35%); }
+    .ad-osd { position: absolute; z-index: 4; top: 8px; left: 12px; right: 12px; display: flex; justify-content: space-between;
+      font: 20px/1 'VT323', 'Courier New', monospace; color: #b8ff4a; text-shadow: 0 0 6px rgba(184,255,74,.8), 2px 0 0 rgba(255,0,90,.5); }
+    #adBars { letter-spacing: 1px; }
+    .ad-screen.locked img { animation: adTuned .5s steps(4) 1; }
+    @keyframes adTuned { 0% { transform: scale(1.04) translateX(-6px); filter: hue-rotate(90deg) saturate(2); } 50% { transform: scale(1.04) translateX(4px); } 100% { transform: scale(1.04); } }
 
-    /* the hidden Sridevi extra on 1987 */
-    #adSecret { display: none; margin: 14px auto 0; width: 44px; height: 44px; border-radius: 50%; cursor: pointer;
-      border: 1px solid #ff83c5; background: rgba(0,0,0,.6); color: #ff83c5; font-size: 20px;
-      box-shadow: 0 0 14px rgba(255,131,197,.5); animation: hotspotPulse2 1.3s ease-in-out infinite alternate; }
-    @keyframes hotspotPulse2 { to { box-shadow: 0 0 26px rgba(255,131,197,.95); } }
-    #adSecret.show { display: block; }
-    #adSecretNote { display: none; margin: 12px auto 0; max-width: 380px; padding: 12px 14px; border-radius: 12px;
-      border: 1px solid rgba(255,131,197,.6); background: rgba(30,8,20,.85); }
-    #adSecretNote.show { display: block; animation: adMaterialise .8s ease both; }
-    #adSecretNote b { display: block; color: #ff9bd1; font-family: 'Archivo Narrow', Arial, sans-serif; letter-spacing: 2px; font-size: 12px; margin-bottom: 4px; }
-    #adSecretNote span { color: #f5dce9; font-size: 15px; line-height: 1.45; font-family: 'Baskervville', Georgia, serif; }
+    /* hidden 1987 sticker + Y2K note window */
+    #adSticker { position: absolute; z-index: 6; right: -12px; top: -14px; display: none; padding: 9px 12px; border-radius: 14px;
+      transform: rotate(9deg); cursor: pointer; border: 1px solid rgba(255,255,255,.9);
+      background: linear-gradient(120deg,#ffd1f7,#c7f0ff 25%,#d9ffc9 50%,#fff2b8 70%,#ffc9e6);
+      color: #2a0f3a; font: 600 12px/1 'Archivo Narrow', Arial, sans-serif; letter-spacing: 1.5px;
+      box-shadow: 0 6px 16px rgba(0,0,0,.45), 0 0 16px rgba(255,150,230,.6); animation: adWiggle 1.6s ease-in-out infinite; }
+    #adSticker.show { display: block; }
+    @keyframes adWiggle { 50% { transform: rotate(4deg) scale(1.06); } }
+    #adNote { position: absolute; z-index: 7; left: 50%; top: 50%; width: min(300px, 86%); transform: translate(-50%,-50%) scale(.6);
+      opacity: 0; pointer-events: none; transition: opacity .25s, transform .3s cubic-bezier(.3,1.5,.5,1);
+      background: #e9edf3; border: 2px solid #fff; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,.6), 0 0 0 1px #6f7a88; }
+    #adNote.show { opacity: 1; transform: translate(-50%,-50%) scale(1); pointer-events: auto; }
+    #adNote .bar { display: flex; justify-content: space-between; align-items: center; padding: 5px 8px; border-radius: 6px 6px 0 0;
+      background: linear-gradient(90deg,#ff5fc8,#8a6bff,#3fd6ff); color: #fff; font: 16px/1 'VT323', monospace; letter-spacing: 1px; }
+    #adNote .bar button { width: 20px; height: 18px; border: 1px solid #fff; border-radius: 4px; background: #e9edf3; color: #222; font-size: 11px; cursor: pointer; padding: 0; }
+    #adNote p { margin: 0; padding: 10px 12px 12px; color: #1a1f28; font: 15px/1.4 'Archivo Narrow', Arial, sans-serif; }
 
-    /* controls */
-    .ad-controls { display: flex; align-items: center; gap: 16px; margin-top: 4px; }
-    .ad-controls button { width: 50px; height: 50px; border-radius: 50%; cursor: pointer; font-size: 20px;
-      border: 1px solid #FFD447; background: rgba(0,0,0,.6); color: #FFD447; }
-    .ad-controls button:disabled { opacity: .25; cursor: default; }
-    .ad-dots { display: flex; gap: 7px; }
-    .ad-dots span { width: 7px; height: 7px; border-radius: 50%; background: #4a3d20; transition: background .3s; }
-    .ad-dots span.on { background: #FFD447; }
-    #adBackToFilm { display: none; padding: 14px 24px; border: 0; border-radius: 30px; cursor: pointer; color: #fff;
-      background: linear-gradient(180deg, #e8202e, #9a0612); box-shadow: 0 0 22px rgba(255,20,40,.45);
-      font-family: 'Archivo Narrow', Arial, sans-serif; font-weight: 600; letter-spacing: 2px; font-size: 14px; }
-    #adBackToFilm.show { display: block; }
+    /* caption */
+    .ad-caption { text-align: center; min-height: 92px; }
+    .ad-year { font: italic 400 clamp(40px, 11vw, 54px)/1 'Anton', Impact, sans-serif; letter-spacing: 1px;
+      background: linear-gradient(180deg,#ffffff 0%,#dfe6ee 38%,#6f7a88 50%,#f4f8fc 58%,#a7b1bd 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      filter: drop-shadow(0 0 8px rgba(120,220,255,.5)) drop-shadow(2px 2px 0 rgba(255,80,200,.6)); }
+    .ad-head { margin: 2px 0 4px; font: 600 clamp(18px, 5vw, 22px)/1.1 'Archivo Narrow', Arial, sans-serif; letter-spacing: 3px; text-transform: uppercase; color: #fff; }
+    .ad-line { margin: 0 auto; max-width: 330px; color: #b9c6dc; font: 15px/1.4 'Archivo Narrow', Arial, sans-serif; }
+    .ad-caption.glitch .ad-year, .ad-caption.glitch .ad-head { animation: adGlitch .35s steps(3) 1; }
+    @keyframes adGlitch { 0% { transform: translateX(-4px) skewX(-8deg); opacity: .4; } 50% { transform: translateX(3px); } 100% { transform: none; opacity: 1; } }
+
+    /* the holographic disc you spin */
+    .ad-tuner { display: flex; align-items: center; gap: 14px; }
+    .ad-step { width: 44px; height: 44px; padding: 0; font-size: 16px; display: grid; place-items: center; }
+    .ad-wheel { position: relative; width: min(210px, 54vw); aspect-ratio: 1; touch-action: none; cursor: grab; flex: none;
+      -webkit-user-select: none; user-select: none; }
+    .ad-wheel.dragging { cursor: grabbing; }
+    .ad-pointer { position: absolute; left: 50%; top: -14px; z-index: 3; width: 0; height: 0; transform: translateX(-50%);
+      border-left: 10px solid transparent; border-right: 10px solid transparent; border-top: 16px solid #ff2b4a;
+      filter: drop-shadow(0 0 6px #ff2b4a); }
+    .ad-disc { position: absolute; inset: 0; border-radius: 50%; will-change: transform;
+      background:
+        radial-gradient(circle, transparent 0 17%, rgba(255,255,255,.0) 17.5%),
+        repeating-radial-gradient(circle, rgba(255,255,255,.07) 0 1px, transparent 1px 4px),
+        conic-gradient(from 0deg,#ffd1f7,#c7f0ff,#d9ffc9,#fff2b8,#ffc9e6,#c9d4ff,#b9fff4,#ffd1f7);
+      box-shadow: 0 10px 30px rgba(0,0,0,.6), 0 0 30px rgba(170,140,255,.45), inset 0 0 0 4px rgba(255,255,255,.65), inset 0 0 22px rgba(255,255,255,.5); }
+    .ad-disc:after { content: ""; position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
+      background: conic-gradient(from 30deg, transparent 0 20%, rgba(255,255,255,.55) 25%, transparent 30% 70%, rgba(255,255,255,.4) 75%, transparent 80%); mix-blend-mode: overlay; }
+    .ad-label { position: absolute; left: 50%; top: 50%; width: 64px; margin-left: -32px; height: 22px; margin-top: -11px; text-align: center;
+      transform: rotate(var(--a)) translateY(-78px); transform-origin: 50% 50%; cursor: pointer;
+      font: 22px/22px 'VT323', 'Courier New', monospace; color: #2b1d4a; letter-spacing: 1px; text-shadow: 0 1px 0 rgba(255,255,255,.8); }
+    .ad-label.on { color: #ff1f4a; text-shadow: 0 0 6px rgba(255,31,74,.6); }
+    .ad-hub { position: absolute; left: 50%; top: 50%; width: 36%; height: 36%; transform: translate(-50%,-50%); border-radius: 50%; z-index: 2;
+      display: grid; place-items: center; pointer-events: none;
+      background: radial-gradient(circle at 35% 30%, #ffffff 0, #cfd6df 35%, #7d8796 62%, #e9eef3 80%, #9aa4b1 100%);
+      box-shadow: 0 2px 8px rgba(0,0,0,.5), inset 0 0 0 2px rgba(255,255,255,.8); }
+    .ad-hub span { font: 17px/1 'VT323', monospace; letter-spacing: 2px; color: #222a35; text-align: center; }
+    .ad-hint { text-align: center; white-space: nowrap; font: 18px/1 'VT323', 'Courier New', monospace; letter-spacing: 3px; color: #8ff3ff; text-shadow: 0 0 6px rgba(143,243,255,.6);
+      animation: y2kBlink 1.4s steps(2) infinite; }
+    .ad-hint.gone { visibility: hidden; }
+    #adBackToFilm { padding: 13px 22px; font-size: 13px; letter-spacing: 2px; margin-top: 4px; }
 </style>
 </head>
 
@@ -726,40 +766,49 @@
     </button>
     <button id="exitSrideviExperience" aria-label="Exit video and return to poster">✕ EXIT</button>
     <button id="anilContinue" aria-label="Continue scene">✦</button>
-    <button id="whoIsAnil">WHO IS ANIL?</button>
+    <button id="whoIsAnil">✦ WHO IS ANIL?</button>
   </div>
 
-  <!-- ANIL'S TIME DIAL: his life, one year at a time -->
-  <div id="anilDial" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Anil Kapoor's story">
-    <div class="ad-kicker">ANIL KAPOOR · THROUGH THE YEARS</div>
-    <button id="closeAnilDial">✕ BACK TO THE FILM</button>
+  <!-- ANIL: TUNE IN. A Y2K chrome TV you tune by spinning a holographic disc -->
+  <div id="anilDial" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Anil Kapoor through the years">
     <div class="ad-wrap">
-      <div class="ad-dial" id="adDial">
-        <div class="ad-crown"></div>
-        <div class="ad-bezel"></div>
-        <div class="ad-face"></div>
-        <div class="ad-hand" id="adHand"></div>
-        <div class="ad-pin"></div>
+      <div class="ad-top">
+        <div class="ad-title"><b>ANIL</b><span>KAPOOR · TUNE IN</span></div>
+        <button id="closeAnilDial" class="y2k-pill">✕ CLOSE</button>
       </div>
-      <div class="ad-card" id="adCard">
-        <div class="ad-photo">
+
+      <div class="ad-tv">
+        <button id="adSticker" aria-label="Open the hidden note about Seema and Arun">✦ SEEMA × ARUN</button>
+        <div class="ad-screen" id="adScreen">
+          <div class="ad-fallback" id="adFallback"></div>
           <img id="adPhoto" alt="">
-          <div class="ad-photo-year" id="adPhotoYear"></div>
+          <canvas id="adStatic" width="128" height="84"></canvas>
+          <div class="ad-osd"><span id="adChannel">CH 01</span><span id="adBars">▮▯▯▯</span></div>
+          <div id="adNote" role="dialog" aria-label="Seema and Arun">
+            <div class="bar"><span>seema_x_arun.txt</span><button id="adNoteClose" aria-label="Close note">✕</button></div>
+            <p>Co-stars in Mr. India, Lamhe and Judaai. Off screen, family: Sridevi married his elder brother, Boney Kapoor.</p>
+          </div>
         </div>
-        <div class="ad-text">
-          <div class="ad-year" id="adYear"></div>
-          <h2 class="ad-head" id="adHead"></h2>
-          <p class="ad-line" id="adLine"></p>
-          <button id="adSecret" aria-label="A hidden story about Seema and Arun">✦</button>
-          <div id="adSecretNote"><b>SEEMA &amp; ARUN · ON SCREEN AND OFF</b><span>Co-stars in Mr. India, Lamhe and Judaai. Off screen, family: Sridevi married his elder brother, Boney Kapoor.</span></div>
+        <div class="ad-knobs"><i class="led"></i><i></i><i></i></div>
+      </div>
+
+      <div class="ad-caption" id="adCaption" aria-live="polite">
+        <div class="ad-year" id="adYear"></div>
+        <div class="ad-head" id="adHead"></div>
+        <p class="ad-line" id="adLine"></p>
+      </div>
+
+      <div class="ad-tuner">
+        <button class="ad-step y2k-pill" id="adPrev" aria-label="Earlier year">◀</button>
+        <div class="ad-wheel" id="adWheel" aria-label="Spin to change the year">
+          <div class="ad-pointer"></div>
+          <div class="ad-disc" id="adDisc"></div>
+          <div class="ad-hub"><span>SPIN<br>↻</span></div>
         </div>
+        <button class="ad-step y2k-pill" id="adNext" aria-label="Later year">▶</button>
       </div>
-      <div class="ad-controls">
-        <button id="adPrev" aria-label="Earlier">←</button>
-        <div class="ad-dots" id="adDots"></div>
-        <button id="adNext" aria-label="Later">→</button>
-      </div>
-      <button id="adBackToFilm">▶&#xFE0E; &nbsp; BACK TO THE FILM</button>
+      <div class="ad-hint" id="adHint">↻ SPIN THE DISC ↻</div>
+      <button id="adBackToFilm" class="y2k-pill">▶&#xFE0E; BACK TO THE FILM</button>
     </div>
   </div>
 
@@ -1252,6 +1301,17 @@
       }
     });
 
+    // ANIL: stop a split second before the end so the last frame stays on screen.
+    // (Some phones show a black screen once a video has fully ended.)
+    video.addEventListener("timeupdate", () => {
+      if (currentExperience !== "anil" || !videoOpen || video.paused) return;
+      if (!video.duration || video.currentTime < video.duration - 0.3) return;
+      if (anilPart < anilVideos.length - 1) {
+        video.pause();
+        anilContinue.classList.add("visible");
+      }
+    });
+
     // VIDEO FINISHED -> BACK TO THE POSTER
     video.addEventListener("ended", () => {
       if (!videoOpen) return;
@@ -1366,72 +1426,177 @@
       selectAnil();
     });
 
-    // WHO IS ANIL? THE TIME DIAL
+    // WHO IS ANIL? TUNE IN
+    // Spin the holographic disc to tune Anil·TV through the years. Between years the TV shows
+    // static; when the disc lands on a year the picture comes through, like Arun appearing.
     // Photos: put these files next to this page. If one is missing, the year shows on its own.
     const anilStops = [
-      { year: "1956",  label: "1956",  photo: "./anil-1956.jpg",   head: "Born into cinema", line: "Son of film producer Surinder Kapoor, born in Bombay." },
-      { year: "1987",  label: "1987",  photo: "./anil-cutout.png", head: "Mr. India",        line: "The film that made him a superstar.", cutout: true, secret: true },
-      { year: "1988",  label: "1988",  photo: "./anil-1988.jpg",   head: "Tezaab",           line: "His first Filmfare Best Actor award." },
-      { year: "2008",  label: "2008",  photo: "./anil-2008.jpg",   head: "Going global",     line: "Slumdog Millionaire, then 24 and Mission: Impossible." },
-      { year: "TODAY", label: "TODAY", photo: "./anil-today.jpg",  head: "The legend",       line: "100+ films. Still jhakaas." }
+      { year: "1956",  photo: "./anil-1956.jpg",   head: "Born into cinema", line: "Son of film producer Surinder Kapoor, born in Bombay." },
+      { year: "1987",  photo: "./anil-cutout.png", head: "Mr. India",        line: "The film that made him a superstar.", cutout: true, secret: true },
+      { year: "1988",  photo: "./anil-1988.jpg",   head: "Tezaab",           line: "His first Filmfare Best Actor award." },
+      { year: "2008",  photo: "./anil-2008.jpg",   head: "Going global",     line: "Slumdog Millionaire, then 24 and Mission: Impossible." },
+      { year: "TODAY", photo: "./anil-today.jpg",  head: "The legend",       line: "100+ films. Still jhakaas." }
     ];
     const anilDial = document.getElementById("anilDial");
-    const adCard = document.getElementById("adCard");
+    const adWheel = document.getElementById("adWheel");
+    const adDisc = document.getElementById("adDisc");
+    const adScreen = document.getElementById("adScreen");
     const adPhoto = document.getElementById("adPhoto");
-    const adHand = document.getElementById("adHand");
-    const adPrev = document.getElementById("adPrev");
-    const adNext = document.getElementById("adNext");
-    const adSecret = document.getElementById("adSecret");
-    const adSecretNote = document.getElementById("adSecretNote");
-    const adBackToFilm = document.getElementById("adBackToFilm");
-    const AD_STEP = 360 / anilStops.length;
-    let adIndex = 0, adTurns = 0, adResume = false;
+    const adFallback = document.getElementById("adFallback");
+    const adStatic = document.getElementById("adStatic");
+    const adStaticCtx = adStatic.getContext("2d");
+    const adCaption = document.getElementById("adCaption");
+    const adSticker = document.getElementById("adSticker");
+    const adNote = document.getElementById("adNote");
+    const adHint = document.getElementById("adHint");
+    const AD_N = anilStops.length, AD_STEP = 360 / AD_N;
+    let adR = 0, adV = 0, adMode = "idle", adAnim = null, adShown = -1, adLocked = false, adRaf = 0, adLast = 0, adResume = false;
 
-    // years around the dial, a dot per year under the card
-    anilStops.forEach((stop, i) => {
-      const b = document.createElement("button");
-      b.className = "ad-stop";
-      b.textContent = stop.label;
-      b.style.setProperty("--a", (i * AD_STEP) + "deg");
-      b.setAttribute("aria-label", "Go to " + stop.label);
-      b.addEventListener("click", () => showAnilStop(i));
-      document.getElementById("adDial").appendChild(b);
-      document.getElementById("adDots").appendChild(document.createElement("span"));
+    // years printed around the disc
+    const adLabels = anilStops.map((stop, i) => {
+      const l = document.createElement("div");
+      l.className = "ad-label";
+      l.textContent = stop.year;
+      l.dataset.stop = i;
+      l.style.setProperty("--a", (i * AD_STEP) + "deg");
+      adDisc.appendChild(l);
+      return l;
     });
+
+    // twinkly Y2K sparkles in the background
+    for (let i = 0; i < 14; i++) {
+      const s = document.createElement("span");
+      s.className = "y2k-star"; s.textContent = "✦";
+      s.style.left = (Math.random() * 100) + "%"; s.style.top = (Math.random() * 100) + "%";
+      s.style.setProperty("--s", (8 + Math.random() * 14) + "px");
+      s.style.setProperty("--t", (2 + Math.random() * 3) + "s");
+      s.style.setProperty("--d", (-Math.random() * 4) + "s");
+      anilDial.prepend(s);
+    }
 
     adPhoto.addEventListener("error", () => { adPhoto.style.display = "none"; });
 
-    function showAnilStop(i) {
-      // turn the hand the short way round
-      let diff = i - adIndex;
-      if (diff > anilStops.length / 2) diff -= anilStops.length;
-      if (diff < -anilStops.length / 2) diff += anilStops.length;
-      adTurns += diff;
-      adIndex = i;
-      const stop = anilStops[i];
-      adHand.style.transform = "rotate(" + (180 + adTurns * AD_STEP) + "deg)";
-      document.querySelectorAll(".ad-stop").forEach((b, n) => b.classList.toggle("on", n === i));
-      document.querySelectorAll("#adDots span").forEach((d, n) => d.classList.toggle("on", n === i));
+    function adNearest() {
+      const k = Math.round(-adR / AD_STEP);
+      const idx = ((k % AD_N) + AD_N) % AD_N;
+      const off = Math.abs(-adR - k * AD_STEP);
+      const signal = Math.max(0, Math.min(1, 1 - off / (AD_STEP * 0.42)));
+      return { k, idx, signal };
+    }
 
+    function adSetContent(i) {
+      const stop = anilStops[i];
+      adShown = i;
       adPhoto.style.display = "";
       adPhoto.className = stop.cutout ? "cutout" : "";
       adPhoto.src = stop.photo;
-      adPhoto.alt = "Anil Kapoor, " + stop.label;
-      document.getElementById("adPhotoYear").textContent = stop.year;
+      adPhoto.alt = "Anil Kapoor, " + stop.year;
+      adFallback.textContent = stop.year;
       document.getElementById("adYear").textContent = stop.year;
       document.getElementById("adHead").textContent = stop.head;
       document.getElementById("adLine").textContent = stop.line;
-      adSecret.classList.toggle("show", !!stop.secret);
-      adSecretNote.classList.remove("show");
-      adPrev.disabled = i === 0;
-      adNext.disabled = i === anilStops.length - 1;
-      adBackToFilm.classList.toggle("show", i === anilStops.length - 1);
-
-      // each stop flickers in out of thin air
-      adCard.classList.remove("appear");
-      void adCard.offsetWidth;
-      adCard.classList.add("appear");
+      document.getElementById("adChannel").textContent = "CH 0" + (i + 1);
+      adLabels.forEach((l, n) => l.classList.toggle("on", n === i));
+      adSticker.classList.toggle("show", !!stop.secret);
+      adNote.classList.remove("show");
+      adCaption.classList.remove("glitch"); void adCaption.offsetWidth; adCaption.classList.add("glitch");
     }
+
+    function adDrawStatic(amount) {
+      const w = adStatic.width, h = adStatic.height;
+      const img = adStaticCtx.createImageData(w, h), d = img.data;
+      for (let p = 0; p < d.length; p += 4) {
+        const v = Math.random() * 255;
+        d[p] = v; d[p + 1] = v; d[p + 2] = v + (Math.random() < .03 ? 60 : 0); d[p + 3] = 255;
+      }
+      adStaticCtx.putImageData(img, 0, 0);
+      // rolling bar, like an old TV losing the channel
+      const y = (performance.now() / 6) % h;
+      adStaticCtx.fillStyle = "rgba(255,255,255,.25)"; adStaticCtx.fillRect(0, y, w, 6);
+      adStatic.style.opacity = amount;
+    }
+
+    function adFrame(now) {
+      const dt = adLast ? Math.min(48, now - adLast) : 16; adLast = now;
+      if (adMode === "free") {            // let go of a spin: it glides, then clicks into a year
+        adR += adV * dt;
+        adV *= Math.pow(0.9, dt / 16);
+        if (Math.abs(adV) < 0.02) adSnapTo(adNearest().k);
+      } else if (adMode === "anim") {     // easing to a year
+        const t = Math.min(1, (now - adAnim.start) / adAnim.dur), e = 1 - Math.pow(1 - t, 3);
+        adR = adAnim.from + (adAnim.to - adAnim.from) * e;
+        if (t >= 1) { adR = adAnim.to; adMode = "idle"; }
+      }
+      adDisc.style.transform = "rotate(" + adR + "deg)";
+
+      const { idx, signal } = adNearest();
+      if (idx !== adShown) adSetContent(idx);
+      adPhoto.style.opacity = signal;
+      document.getElementById("adBars").textContent = "▮".repeat(Math.round(signal * 4)) + "▯".repeat(4 - Math.round(signal * 4));
+      const noise = 1 - signal;
+      if (noise > 0.02) adDrawStatic(Math.min(1, noise * 1.15)); else adStatic.style.opacity = 0;
+
+      const locked = adMode === "idle" && signal >= 0.999;
+      if (locked && !adLocked) {
+        adScreen.classList.remove("locked"); void adScreen.offsetWidth; adScreen.classList.add("locked");
+        if (navigator.vibrate) navigator.vibrate(12);
+      }
+      adLocked = locked;
+      adRaf = requestAnimationFrame(adFrame);
+    }
+
+    function adSnapTo(k) {
+      adMode = "anim";
+      adAnim = { from: adR, to: -k * AD_STEP, start: performance.now(), dur: 650 };
+    }
+    function adGoTo(i) {
+      const { k, idx } = adNearest();
+      let diff = i - idx;
+      if (diff > AD_N / 2) diff -= AD_N;
+      if (diff < -AD_N / 2) diff += AD_N;
+      adSnapTo(k + diff);
+      adHint.classList.add("gone");
+    }
+
+    // spinning the disc with a finger (or mouse)
+    let adDrag = null;
+    function adAngle(e) {
+      const r = adWheel.getBoundingClientRect();
+      return Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)) * 180 / Math.PI;
+    }
+    adWheel.addEventListener("pointerdown", e => {
+      adWheel.setPointerCapture(e.pointerId);
+      adWheel.classList.add("dragging");
+      adMode = "drag"; adV = 0;
+      adDrag = { a: adAngle(e), t: performance.now(), moved: 0, label: e.target.closest(".ad-label") };
+    });
+    adWheel.addEventListener("pointermove", e => {
+      if (!adDrag) return;
+      const a = adAngle(e), now = performance.now();
+      let d = a - adDrag.a;
+      if (d > 180) d -= 360; if (d < -180) d += 360;
+      adR += d; adDrag.moved += Math.abs(d);
+      const dt = Math.max(1, now - adDrag.t);
+      adV = adV * 0.6 + (d / dt) * 0.4;
+      adDrag.a = a; adDrag.t = now;
+      if (adDrag.moved > 6) adHint.classList.add("gone");
+    });
+    function adRelease() {
+      if (!adDrag) return;
+      adWheel.classList.remove("dragging");
+      const tapLabel = adDrag.moved < 4 ? adDrag.label : null;
+      adDrag = null;
+      if (tapLabel) { adGoTo(Number(tapLabel.dataset.stop)); return; }
+      adMode = "free";
+      adV = Math.max(-1.6, Math.min(1.6, adV));
+    }
+    adWheel.addEventListener("pointerup", adRelease);
+    adWheel.addEventListener("pointercancel", adRelease);
+
+    document.getElementById("adPrev").addEventListener("click", () => adGoTo((adNearest().idx - 1 + AD_N) % AD_N));
+    document.getElementById("adNext").addEventListener("click", () => adGoTo((adNearest().idx + 1) % AD_N));
+    adSticker.addEventListener("click", () => adNote.classList.toggle("show"));
+    document.getElementById("adNoteClose").addEventListener("click", () => adNote.classList.remove("show"));
 
     function openAnilDial() {
       if (currentExperience !== "anil" || !videoOpen) return;
@@ -1440,12 +1605,17 @@
       anilDial.classList.add("active");
       anilDial.setAttribute("aria-hidden", "false");
       anilDial.scrollTop = 0;
-      adTurns = 0; adIndex = 0;
-      showAnilStop(0);
+      // start slightly off-channel, then tune into 1956 so the first picture comes through the static
+      adR = AD_STEP * 0.5; adShown = -1; adLocked = false; adLast = 0;
+      adHint.classList.remove("gone");
+      adSnapTo(0);
+      cancelAnimationFrame(adRaf);
+      adRaf = requestAnimationFrame(adFrame);
     }
 
     function closeAnilDial(resume = true) {
       if (!anilDial.classList.contains("active")) return;
+      cancelAnimationFrame(adRaf);
       anilDial.classList.remove("active");
       anilDial.setAttribute("aria-hidden", "true");
       if (resume && adResume && currentExperience === "anil" && videoOpen) {
@@ -1456,20 +1626,7 @@
 
     document.getElementById("whoIsAnil").addEventListener("click", openAnilDial);
     document.getElementById("closeAnilDial").addEventListener("click", () => closeAnilDial());
-    adBackToFilm.addEventListener("click", () => closeAnilDial());
-    adPrev.addEventListener("click", () => showAnilStop(Math.max(0, adIndex - 1)));
-    adNext.addEventListener("click", () => showAnilStop(Math.min(anilStops.length - 1, adIndex + 1)));
-    adSecret.addEventListener("click", () => adSecretNote.classList.toggle("show"));
-
-    // swipe the card to move through the years
-    let adSwipeX = null;
-    adCard.addEventListener("pointerdown", e => { adSwipeX = e.clientX; });
-    adCard.addEventListener("pointerup", e => {
-      if (adSwipeX === null) return;
-      const dx = e.clientX - adSwipeX; adSwipeX = null;
-      if (Math.abs(dx) > 50) showAnilStop(Math.max(0, Math.min(anilStops.length - 1, adIndex + (dx < 0 ? 1 : -1))));
-    });
-    adCard.addEventListener("pointercancel", () => { adSwipeX = null; });
+    document.getElementById("adBackToFilm").addEventListener("click", () => closeAnilDial());
 
     // POSTER CLICK DETECTION (raycast against the invisible hitboxes)
 
@@ -1534,7 +1691,7 @@
 
           swallowGhostClick();
           if (hitS && (!hitA || hitS.distance <= hitA.distance)) openSridevi();
-          else selectAnil();   // tap Anil: his story starts straight away
+          else openAnilProfile();
         };
 
         document.addEventListener("pointerup", onTap, false);
