@@ -143,33 +143,21 @@
     #videoScreen.active #exitSrideviExperience { display: block; }
 
     #pauseSrideviVideo {
-      display: none; position: absolute; bottom: 28px; left: 50%;
+      display: none; position: absolute; bottom: 24px; left: 50%;
       transform: translateX(-50%); z-index: 110;
-      background: rgba(0,0,0,.8); color: #FFD447; border: 1px solid #FFD447;
-      padding: 12px 20px; border-radius: 25px;
-      font-family: 'Archivo Narrow', 'Helvetica Neue', Arial, sans-serif;
-      font-weight: 600; letter-spacing: 1.5px; cursor: pointer;
+      width: 64px; height: 64px; padding: 0; border-radius: 50%;
+      background: rgba(0,0,0,.72); color: #FFD447; border: 2px solid #FFD447;
+      align-items: center; justify-content: center; cursor: pointer;
+      touch-action: manipulation; transition: transform .15s ease, background .15s ease;
+      -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
     }
-    #videoScreen.active #pauseSrideviVideo { display: block; }
+    #pauseSrideviVideo svg { width: 26px; height: 26px; display: block; fill: currentColor; }
+    #pauseSrideviVideo .icon-play { display: none; margin-left: 4px; }
+    #pauseSrideviVideo.paused .icon-play { display: block; }
+    #pauseSrideviVideo.paused .icon-pause { display: none; }
+    #videoScreen.active #pauseSrideviVideo { display: flex; }
+    #pauseSrideviVideo:active { transform: translateX(-50%) scale(.92); }
     #pauseSrideviVideo.paused { background: #FFD447; color: #111; }
-
-    /* "DID YOU KNOW?" FACT (shown while paused) */
-    #srideviPauseFact {
-      display: none; position: absolute; left: 50%; top: 22%;
-      transform: translateX(-50%); z-index: 130;
-      width: min(560px, calc(100% - 36px)); padding: 20px 24px;
-      background: rgba(8,8,8,.91); border: 1px solid #FFD447; border-radius: 16px;
-      color: #f5f1e8; text-align: center; box-shadow: 0 10px 35px rgba(0,0,0,.35);
-    }
-    #srideviPauseFact.visible { display: block; }
-    #srideviPauseFact .fact-label {
-      color: #FFD447; letter-spacing: 3px; font-size: 12px; font-weight: 600;
-      font-family: 'Archivo Narrow', 'Helvetica Neue', Arial, sans-serif; margin-bottom: 8px;
-    }
-    #srideviPauseFact p {
-      margin: 0; line-height: 1.6; font-size: clamp(15px, 2.6vw, 19px);
-      font-family: 'Baskervville', Baskerville, Georgia, serif;
-    }
 
     /* VISUAL FOOTNOTE */
     #blackfaceContextMarker {
@@ -617,10 +605,6 @@
   <div id="videoScreen">
     <video id="experienceVideo" src="./sridevivideo.mp4" playsinline webkit-playsinline preload="auto"></video>
 
-    <div id="srideviPauseFact" role="status" aria-live="polite">
-      <div class="fact-label">DID YOU KNOW?</div>
-      <p id="srideviPauseFactText"></p>
-    </div>
 
     <button id="blackfaceContextMarker" aria-label="Open the visual footnote about representation in Hawa Hawai">
       ¹ VISUAL FOOTNOTE
@@ -645,7 +629,10 @@
       </section>
     </div>
 
-    <button id="pauseSrideviVideo" aria-label="Pause or resume video">Ⅱ PAUSE</button>
+    <button id="pauseSrideviVideo" aria-label="Pause video">
+      <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="1.2"/><rect x="14" y="4" width="5" height="16" rx="1.2"/></svg>
+      <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.2v15.6c0 .8.9 1.3 1.6.8l12-7.8c.6-.4.6-1.2 0-1.6l-12-7.8C6.9 2.9 6 3.4 6 4.2z"/></svg>
+    </button>
     <button id="exitSrideviExperience" aria-label="Exit video and return to poster">✕ EXIT</button>
     <button id="anilContinue" aria-label="Continue scene">✦</button>
   </div>
@@ -718,8 +705,6 @@
     const screen = document.getElementById("videoScreen");
     const exitSrideviExperience = document.getElementById("exitSrideviExperience");
     const pauseSrideviVideo = document.getElementById("pauseSrideviVideo");
-    const srideviPauseFact = document.getElementById("srideviPauseFact");
-    const srideviPauseFactText = document.getElementById("srideviPauseFactText");
     const blackfaceContextMarker = document.getElementById("blackfaceContextMarker");
     const blackfaceContextPanel = document.getElementById("blackfaceContextPanel");
     const closeBlackfaceContext = document.getElementById("closeBlackfaceContext");
@@ -729,16 +714,6 @@
     let blackfaceContextOpen = false;
     let blackfaceContextShown = false;
 
-    const srideviFacts = [
-      "The song was composed by Laxmikant–Pyarelal, with lyrics by Javed Akhtar.",
-      "Javed Akhtar shortened an Urdu expression to “Hawa Hawai,” liking its catchy sound.",
-      "Kavita Krishnamurthy sang the song; the composers felt her voice suited it perfectly.",
-      "Javed Akhtar deliberately wrote playful opening sounds such as “Laki Chiki,” adding comic flair.",
-      "The extravagant costume, energetic choreography, and Sridevi’s charismatic performance made the number iconic.",
-      "The Mr. India soundtrack sold millions of cassettes, and “Hawa Hawai” became a major highlight.",
-      "“Hawa Hawai” has remained popular for decades, inspiring remixes, tributes, film references, and stage performances."
-    ];
-    let lastSrideviFactIndex = -1;
 
     const anilProfile = document.getElementById("anilProfile");
     const closeAnilProfile = document.getElementById("closeAnilProfile");
@@ -1052,7 +1027,6 @@
       if (currentExperience !== "sridevi" || !videoOpen) return;
       blackfaceContextOpen = true;
       video.pause();
-      srideviPauseFact.classList.remove("visible");
       blackfaceContextPanel.classList.add("visible");
     });
 
@@ -1065,15 +1039,10 @@
       }
     });
 
-    // PAUSE / RESUME + RANDOM "DID YOU KNOW?" FACT
-    function showRandomSrideviFact() {
-      let factIndex = Math.floor(Math.random() * srideviFacts.length);
-      if (srideviFacts.length > 1 && factIndex === lastSrideviFactIndex) {
-        factIndex = (factIndex + 1 + Math.floor(Math.random() * (srideviFacts.length - 1))) % srideviFacts.length;
-      }
-      lastSrideviFactIndex = factIndex;
-      srideviPauseFactText.textContent = srideviFacts[factIndex];
-      srideviPauseFact.classList.add("visible");
+    // PAUSE / PLAY
+    function setPauseButton(paused) {
+      pauseSrideviVideo.classList.toggle("paused", paused);
+      pauseSrideviVideo.setAttribute("aria-label", paused ? "Play video" : "Pause video");
     }
 
     pauseSrideviVideo.addEventListener("click", () => {
@@ -1087,16 +1056,12 @@
 
     video.addEventListener("play", () => {
       if (currentExperience !== "sridevi") return;
-      srideviPauseFact.classList.remove("visible");
-      pauseSrideviVideo.textContent = "Ⅱ PAUSE";
-      pauseSrideviVideo.classList.remove("paused");
+      setPauseButton(false);
     });
 
     video.addEventListener("pause", () => {
-      if (currentExperience === "sridevi" && videoOpen && !video.ended && !blackfaceContextOpen) {
-        pauseSrideviVideo.textContent = "▶\uFE0E RESUME";
-        pauseSrideviVideo.classList.add("paused");
-        showRandomSrideviFact();
+      if (currentExperience === "sridevi" && videoOpen && !video.ended) {
+        setPauseButton(true);
       }
     });
 
@@ -1126,9 +1091,7 @@
       screen.classList.remove("active", "zooming", "anil-mode");
       anilContinue.classList.remove("visible");
       anilPart = 0;
-      srideviPauseFact.classList.remove("visible");
-      pauseSrideviVideo.textContent = "Ⅱ PAUSE";
-      pauseSrideviVideo.classList.remove("paused");
+      setPauseButton(false);
 
       video.src = "./sridevivideo.mp4";
       video.load();
@@ -1195,7 +1158,6 @@
 
       blackfaceContextMarker.classList.remove("visible");
       blackfaceContextPanel.classList.remove("visible");
-      srideviPauseFact.classList.remove("visible");
       anilContinue.classList.remove("visible");
 
       screen.classList.add("active", "anil-mode");
