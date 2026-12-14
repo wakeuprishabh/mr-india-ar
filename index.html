@@ -415,46 +415,72 @@
     @media(max-width:650px){.mag-book{height:76vh;width:94vw}.mag-page .eyebrow{top:14px;left:14px;font-size:9px}.mag-page .page-no{right:14px;bottom:12px}.mag-cover h2{left:5%;top:22%;font-size:clamp(58px,16vw,100px)}.mag-cover .cover-photo{right:4%;top:15%;width:48%;height:70%}.cover-stamp{left:6%;bottom:14%;font-size:12px}.spread-one .big-photo,.spread-two .big-photo,.spread-three .big-photo,.spread-four .big-photo,.spread-five .big-photo{top:17%;height:55%;width:48%}.spread-one h2,.spread-two h2,.spread-three h2,.spread-four h2,.spread-five h2{font-size:clamp(38px,10vw,64px);top:22%}.spread-one p,.spread-five p{top:58%;right:5%;max-width:43%;font-size:11px}.spread-one .small-photo,.spread-two .small-photo,.spread-four .small-photo{bottom:8%;width:25%;height:20%}.film-buttons{bottom:9%;right:4%;max-width:48%;gap:5px}.film-buttons button{padding:8px;font-size:10px}.mag-controls{bottom:1%;gap:7px}.mag-controls button{padding:9px 10px;font-size:10px}.mag-hint{display:none}}
 
 
-    /* REFINEMENT: large paper-cutout photography, clean type and spacious layouts */
-    .mag-page .mag-photo{border:0!important;box-shadow:none!important;overflow:visible!important;background:transparent!important;filter:drop-shadow(9px 12px 8px #0009);}
-    .mag-page .mag-photo img{object-fit:contain!important;background:transparent!important;border:0!important;width:100%;height:100%;filter:drop-shadow(0 0 0 transparent)!important;}
-    .mag-cover .cover-photo{border:0!important;box-shadow:none!important;filter:drop-shadow(12px 14px 8px #000b);}
-    .mag-cover .cover-photo img{object-fit:contain!important;background:transparent!important;}
-    .mag-page p,.mag-page .story-copy{font-size:clamp(15px,1.55vw,19px)!important;line-height:1.55!important;max-width:390px!important;overflow-wrap:break-word;text-shadow:0 2px 8px #000!important;}
-    .spread-one .story-copy{top:51%!important;right:6%!important;width:38%!important;}
-    .spread-two .rise-copy{top:51%!important;left:5%!important;width:40%!important;}
-    .spread-three .icon-copy{top:48%!important;right:5%!important;width:42%!important;}
-    .spread-four .comeback-copy{top:54%!important;left:5%!important;width:39%!important;}
-    .spread-five .legacy-copy{top:53%!important;right:6%!important;width:38%!important;}
-    .mag-inline-video{cursor:zoom-in;}
-    .mag-inline-video video{object-fit:contain!important;cursor:zoom-in;}
+    /* FINAL MAGAZINE FIXES: restore framed archive photos and keep text clear of video */
+    .mag-page .mag-photo{border:2px solid #ff83c5!important;box-shadow:7px 7px 0 #e83c98!important;overflow:hidden!important;background:#160b12!important;filter:none!important;}
+    .mag-page .mag-photo img{object-fit:cover!important;object-position:center!important;background:#160b12!important;width:100%!important;height:100%!important;}
+    .mag-cover .cover-photo{border:3px solid #ff83c5!important;box-shadow:12px 12px 0 #f04aa5!important;overflow:hidden!important;}
+    .mag-cover .cover-photo img{object-fit:cover!important;background:#160b12!important;}
+    .mag-cover .cover-archive{position:absolute!important;z-index:4;width:17%!important;height:25%!important;border:2px solid #ff83c5!important;box-shadow:6px 6px 0 #e83c98!important;overflow:hidden!important;}
+    .mag-cover .cover-archive img{width:100%!important;height:100%!important;object-fit:cover!important;}
+    .mag-cover h2{left:6%!important;top:16%!important;width:58%!important;max-width:58%!important;font-size:clamp(62px,9vw,112px)!important;line-height:.84!important;}
+    .mag-cover .cover-archive-one{left:7%!important;bottom:17%!important;width:16%!important;height:23%!important;transform:rotate(-7deg)!important;}
+    .mag-cover .cover-archive-two{left:26%!important;bottom:6%!important;width:16%!important;height:23%!important;transform:rotate(6deg)!important;}
+    .mag-cover .cover-stamp{left:auto!important;right:6%!important;bottom:7%!important;font-size:clamp(11px,1.4vw,16px)!important;}
+    .mag-page .story-copy{font-family:Arial,sans-serif!important;font-size:clamp(14px,1.25vw,17px)!important;line-height:1.42!important;max-width:none!important;max-height:34%!important;overflow-y:auto!important;overflow-wrap:normal!important;padding:10px 12px!important;background:#100810e8!important;border-left:3px solid #ff83c5!important;text-shadow:none!important;box-sizing:border-box!important;}
+    .spread-one .story-copy{top:48%!important;right:6%!important;left:auto!important;width:39%!important;max-height:24%!important;}
+    .spread-one .small-photo{display:none!important;}
+    .spread-two .rise-copy{top:45%!important;left:5%!important;width:40%!important;max-height:23%!important;}
+    .spread-two .small-photo{display:none!important;}
+    .spread-three .icon-copy{top:47%!important;right:5%!important;width:42%!important;max-height:32%!important;}
+    .spread-four .comeback-copy{top:49%!important;left:5%!important;width:39%!important;max-height:23%!important;}
+    .spread-four .small-photo{display:none!important;}
+    .spread-five .legacy-copy{top:53%!important;right:6%!important;width:38%!important;max-height:24%!important;}
+    .spread-one .mag-inline-video{left:5%!important;right:auto!important;bottom:7%!important;width:39%!important;height:25%!important;}
+    .spread-two .mag-inline-video{left:auto!important;right:5%!important;bottom:7%!important;width:39%!important;height:25%!important;}
+    .spread-four .mag-inline-video{left:auto!important;right:5%!important;bottom:7%!important;width:39%!important;height:25%!important;}
+    .spread-three .mag-inline-video,.spread-three .film-buttons{display:none!important;}
+    .spread-three .icon-copy{top:47%!important;right:5%!important;width:46%!important;max-height:34%!important;}
+    .spread-three .quiz-launch{left:6%!important;bottom:8%!important;}
+    .mag-inline-video{border:3px solid #ff83c5!important;box-shadow:8px 8px 0 #e83c98!important;overflow:hidden!important;cursor:zoom-in;}
+    .mag-inline-video video{object-fit:cover!important;cursor:zoom-in;}
     #magMediaModal{padding:12px!important;backdrop-filter:blur(8px);}
     .mag-modal-inner{width:min(1180px,98vw)!important;padding:10px!important;border:1px solid #ff83c5!important;background:#080608!important;}
     .mag-modal-inner video{width:100%!important;height:min(82vh,760px)!important;max-height:82vh!important;object-fit:contain!important;}
-    .mag-quiz-card{width:min(1120px,98%)!important;height:min(720px,92%)!important;min-height:0!important;grid-template-columns:52% 48%!important;border:0!important;background:transparent!important;box-shadow:none!important;overflow:visible!important;gap:0!important;}
-    .quiz-visual{min-height:0!important;height:100%!important;overflow:visible!important;background:transparent!important;}
-    .quiz-visual img{object-fit:contain!important;filter:drop-shadow(12px 14px 10px #000b)!important;padding:0!important;}
-    .quiz-visual:after{left:8%!important;bottom:8%!important;transform:rotate(-5deg)!important;}
-    .quiz-content{align-self:center;background:#130914ed;padding:clamp(22px,3vw,42px)!important;border-left:4px solid #ff35a6;max-height:100%;overflow-y:auto;}
+    .mag-quiz-card{width:min(1120px,98%)!important;height:min(720px,92%)!important;min-height:0!important;grid-template-columns:52% 48%!important;border:4px solid #ff35a6!important;background:#10070e!important;box-shadow:12px 12px 0 #fff!important;overflow:hidden!important;gap:0!important;}
+    .quiz-visual{min-height:0!important;height:100%!important;overflow:hidden!important;background:#25101e!important;}
+    .quiz-visual img{object-fit:cover!important;filter:none!important;padding:0!important;}
+    .quiz-content{align-self:stretch;background:#130914!important;padding:clamp(22px,3vw,42px)!important;border-left:4px solid #ff35a6!important;max-height:100%;overflow-y:auto;}
     .mag-quiz-card h3{font-size:clamp(38px,5vw,68px)!important;line-height:.95!important;margin-bottom:20px!important;}
     .mag-quiz-card p{font-size:clamp(19px,2vw,27px)!important;line-height:1.3!important;overflow-wrap:anywhere;}
     .mag-quiz-card button{font-size:clamp(15px,1.5vw,19px)!important;padding:14px 16px!important;margin:7px 0!important;white-space:normal!important;}
+    .mag-quiz-card button.is-selected{outline:4px solid #fff!important;outline-offset:2px!important;background:#ff35a6!important;color:#080008!important;}
     @media(max-width:650px){
-      .mag-page .mag-photo{filter:drop-shadow(6px 8px 6px #0009)!important;}
-      .mag-page p,.mag-page .story-copy{font-size:clamp(12px,3vw,15px)!important;line-height:1.42!important;}
-      .spread-one .story-copy{top:52%!important;right:4%!important;width:45%!important;}
-      .spread-two .rise-copy{top:49%!important;left:4%!important;width:45%!important;}
-      .spread-three .icon-copy{top:48%!important;right:4%!important;width:46%!important;}
-      .spread-four .comeback-copy{top:53%!important;left:4%!important;width:45%!important;}
-      .spread-five .legacy-copy{top:53%!important;right:4%!important;width:45%!important;}
-      .mag-quiz-card{height:96%!important;width:100%!important;grid-template-columns:1fr!important;grid-template-rows:42% 58%!important;gap:0!important;}
+      .mag-book{height:76vh!important;width:94vw!important;}
+      .mag-cover h2{left:5%!important;top:18%!important;width:55%!important;max-width:55%!important;font-size:clamp(42px,12vw,70px)!important;}
+      .mag-cover .cover-photo{right:4%!important;top:15%!important;width:43%!important;height:65%!important;}
+      .mag-cover .cover-archive-one{left:6%!important;bottom:14%!important;width:18%!important;height:19%!important;}
+      .mag-cover .cover-archive-two{left:27%!important;bottom:5%!important;width:18%!important;height:19%!important;}
+      .mag-cover .cover-stamp{right:5%!important;bottom:6%!important;width:42%!important;text-align:right!important;font-size:10px!important;}
+      .mag-page .mag-photo{filter:none!important;}
+      .mag-page .story-copy{font-size:clamp(11px,2.6vw,13px)!important;line-height:1.3!important;padding:7px 8px!important;max-height:34%!important;}
+      .spread-one .story-copy{top:48%!important;right:4%!important;width:45%!important;max-height:31%!important;}
+      .spread-two .rise-copy{top:47%!important;left:4%!important;width:44%!important;max-height:30%!important;}
+      .spread-three .icon-copy{top:47%!important;right:4%!important;width:47%!important;}
+      .spread-four .comeback-copy{top:48%!important;left:4%!important;width:44%!important;max-height:30%!important;}
+      .spread-five .legacy-copy{top:52%!important;right:4%!important;width:45%!important;max-height:25%!important;}
+      .spread-one .mag-inline-video,.spread-two .mag-inline-video,.spread-four .mag-inline-video{width:42%!important;height:21%!important;bottom:6%!important;}
+      .spread-one .mag-inline-video{left:4%!important;right:auto!important;}
+      .spread-two .mag-inline-video,.spread-four .mag-inline-video{right:4%!important;left:auto!important;}
+      .mag-quiz-card{height:96%!important;width:100%!important;grid-template-columns:1fr!important;grid-template-rows:36% 64%!important;}
       .quiz-visual{height:100%!important;min-height:0!important;}
-      .quiz-visual img{object-position:center 25%!important;}
-      .quiz-content{padding:12px 16px!important;border-left:0!important;border-top:3px solid #ff35a6;overflow-y:auto!important;}
-      .mag-quiz-card h3{font-size:31px!important;margin:0 0 8px!important;}
-      .mag-quiz-card p{font-size:17px!important;margin:0 0 8px!important;}
-      .mag-quiz-card button{font-size:13px!important;padding:9px 11px!important;margin:3px 0!important;}
-      #magQuizResult{font-size:13px!important;min-height:18px!important;padding:3px 0!important;}
+      .quiz-content{padding:10px 13px!important;border-left:0!important;border-top:3px solid #ff35a6!important;overflow-y:auto!important;}
+      .mag-quiz-card h3{font-size:29px!important;margin:0 0 7px!important;}
+      .mag-quiz-card p{font-size:16px!important;margin:0 0 7px!important;}
+      .mag-quiz-card button{font-size:12px!important;padding:8px 10px!important;margin:3px 0!important;}
+      #magQuizResult{font-size:12px!important;min-height:18px!important;padding:3px 0!important;}
+      .mag-controls{bottom:1%!important;gap:7px!important;}
+      .mag-controls button{padding:9px 10px!important;font-size:10px!important;}
+      .mag-hint{display:none!important;}
     }
 
 </style>
@@ -487,12 +513,14 @@
   <!-- INTERACTIVE SRIDEVI Y2K MAGAZINE -->
   <section id="srideviMagazine" aria-hidden="true">
     <div class="mag-bg"></div>
-    <div class="mag-top"><span>THE SRIDEVI ISSUE · 1987—2017</span><button id="closeMagazine">✕ CLOSE</button></div>
+    <div class="mag-top"><span>THE SRIDEVI MAGAZINE · 1987—2017</span><button id="closeMagazine">✕ CLOSE</button></div>
     <div class="mag-book" id="magBook">
       <article class="mag-page mag-cover active" data-page="0">
         <div class="eyebrow">SPECIAL EDITION · THE SCREEN LEGEND</div>
         <div class="cover-photo"><img src="https://youandi.imagibyte.sortdcdn.net/wp-content/uploads/2018/03/Chandni-sridevi.jpg?quality=80&type=webp" alt="Sridevi cover portrait" onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg,#171017,#f04aa5)'"></div>
-        <h2>THE<br>SRIDEVI<br>ISSUE</h2><div class="cover-stamp">A STAR. A STYLE. A LEGACY.</div><div class="page-no">COVER</div>
+        <div class="mag-photo cover-archive cover-archive-one"><img src="https://static.abplive.com/wp-content/uploads/2018/12/08085153/5c0b8629a416fsrii.jpg?impolicy=abp_cdn&imwidth=380" alt="Sridevi early career archive" onerror="this.style.display='none'"></div>
+        <div class="mag-photo cover-archive cover-archive-two"><img src="https://thefederal.com/h-upload/2024/03/29/437469-englishvinglish1.jpg" alt="Sridevi in English Vinglish" onerror="this.style.display='none'"></div>
+        <h2>THE<br>SRIDEVI<br>MAGAZINE</h2><div class="cover-stamp">A STAR. A STYLE. A LEGACY.</div><div class="page-no">COVER</div>
       </article>
       <article class="mag-page spread-one" data-page="1">
         <div class="eyebrow">01 / THE BEGINNING</div>
@@ -511,9 +539,9 @@
       </article>
       <article class="mag-page spread-three" data-page="3">
         <div class="eyebrow">03 / THE ICON</div>
-        <div class="mag-photo big-photo"><img src="https://cdn.wionews.com/sites/default/files/2018/09/12/42156-sridevi%25252520hawa%25252520hawai-20180225060929.jpg" alt="Sridevi in Mr India" data-caption="Hawa Hawai — one of her most unforgettable screen moments." onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg,#171017,#f04aa5)'"></div>
-        <h2>SHE<br>WAS THE<br>MOMENT.</h2><p class="story-copy icon-copy">With Mr. India (1987), Chandni (1989) and Nagina (1986), she became one of Hindi cinema’s defining stars. Hawa Hawai turned into an unforgettable pop-culture moment.</p>
-        <div class="mag-inline-video" data-inline-player><video preload="metadata" playsinline src="./sridevi-hawa-hawai-clip.mp4"></video><span class="inline-label">HAWA HAWAI · PLAY</span><button class="inline-play" aria-label="Play video">▶</button><div class="inline-progress"><span></span></div></div><div class="film-buttons"><button data-film-src="./sridevi-hawa-hawai-clip.mp4">HAWA HAWAI</button><button data-film-src="./sridevi-chandni-clip.mp4">CHANDNI</button><button data-film-src="./sridevi-nagina-clip.mp4">NAGINA</button></div><button class="quiz-launch" id="openMagQuiz">✦ TAKE THE MOVIE QUIZ</button>
+        <div class="mag-photo big-photo"><img src="https://youandi.imagibyte.sortdcdn.net/wp-content/uploads/2018/03/Chandni-sridevi.jpg?quality=80&type=webp" alt="Sridevi in Chandni" data-caption="Chandni — one of Sridevi’s iconic screen looks." onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg,#171017,#f04aa5)'"></div>
+        <h2>SHE<br>WAS THE<br>MOMENT.</h2><p class="story-copy icon-copy">From Mr. India (1987) to Nagina (1986) and Chandni (1989), Sridevi became one of Hindi cinema’s defining stars. Her screen presence, expressions and style made every role feel unforgettable.</p>
+        <button class="quiz-launch" id="openMagQuiz">✦ TAKE THE MOVIE QUIZ</button>
         <div class="page-no">03</div>
       </article>
       <article class="mag-page spread-four" data-page="4">
@@ -894,7 +922,8 @@
         const correct = Number(button.dataset.quizAnswer) === q.correct;
         if(correct) quizScore++;
         document.getElementById("magQuizResult").textContent = correct ? "✦ THAT'S RIGHT!" : `NOT QUITE! IT WAS ${q.a[q.correct]}.`;
-        document.querySelectorAll("[data-quiz-answer]").forEach(b=>{b.disabled=true;if(Number(b.dataset.quizAnswer)===q.correct)b.style.background="#fff";});
+        document.querySelectorAll("[data-quiz-answer]").forEach(b=>{b.disabled=true;b.classList.remove("is-selected");});
+        button.classList.add("is-selected");
         const next = document.getElementById("quizNext"); next.textContent = quizIndex === quizQuestions.length-1 ? "SEE MY SCORE ✦" : "NEXT QUESTION →"; next.style.display="block";
       }));
     }
