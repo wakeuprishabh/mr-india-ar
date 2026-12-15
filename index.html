@@ -170,7 +170,25 @@
     .bg-hint.gone { opacity: 0; }
     .bg-result { position: absolute; inset: 0; display: none; place-items: center; background: rgba(10,6,12,.72); pointer-events: auto; z-index: 3; }
     .bg-result.show { display: grid; }
-    #videoScreen:has(.bg-result.show) #pauseSrideviVideo { display: none !important; }
+    #videoScreen:has(.bg-result.show) #pauseSrideviVideo, #videoScreen:has(#bgSpot.show) #pauseSrideviVideo, #videoScreen:has(#bgSpot.show) #exitSrideviExperience { display: none !important; }
+    .bg-lanes, .bg-hud, .bg-hint, .bg-judge { transition: opacity .3s; }
+    #beatGame:not(.playing) .bg-lanes, #beatGame:not(.playing) .bg-hud, #beatGame:not(.playing) .bg-hint { opacity: 0; pointer-events: none; }
+    #bgGo { position: absolute; left: 50%; bottom: 118px; transform: translateX(-50%); z-index: 2; display: none; pointer-events: auto; cursor: pointer;
+      padding: 14px 24px; border-radius: 999px; border: 3px solid #3a1150; background: #fdf8e3; color: #3a1150; font: 700 16px/1 var(--sans);
+      box-shadow: 0 10px 26px rgba(0,0,0,.45); animation: bgGoPulse 1.6s ease-in-out infinite; }
+    #bgGo.show { display: block; }
+    @keyframes bgGoPulse { 0%,100% { transform: translateX(-50%) scale(1); } 50% { transform: translateX(-50%) scale(1.06); } }
+    #bgSpot { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; display: none; pointer-events: auto; }
+    #bgSpot.show { display: block; }
+    .bg-spotnote { position: absolute; left: 50%; bottom: 26px; z-index: 3; width: min(340px, 90vw); transform: translate(-50%, 20px); opacity: 0; pointer-events: none;
+      padding: 18px 18px 16px; border-radius: 18px; background: #fdf8e3; border: 3px solid #3a1150; color: #3a1150; box-shadow: 0 16px 40px rgba(0,0,0,.55);
+      transition: opacity .5s, transform .5s cubic-bezier(.2,1.3,.4,1); }
+    .bg-spotnote.show { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+    .bg-spotnote small { display: block; font: 800 11px/1 var(--sans); letter-spacing: 1.4px; color: #b4234f; margin-bottom: 8px; }
+    .bg-spotnote p { margin: 0 0 8px; font: 400 14px/1.42 var(--sans); }
+    .bg-spotnote p b { font-weight: 700; }
+    .bg-spotnote p.why { padding-top: 8px; border-top: 1px solid rgba(58,17,80,.15); color: #5b3a6b; font-size: 13.5px; }
+    .bg-spotnote button { display: block; width: 100%; margin-top: 6px; padding: 13px; border-radius: 999px; border: 0; background: #3a1150; color: #fdf8e3; cursor: pointer; font: 600 14.5px/1 var(--sans); }
     .bg-card { width: min(320px, 86vw); padding: 26px 24px 22px; border-radius: 20px; background: #fdf8e3; border: 4px solid #3a1150; color: #3a1150; text-align: center;
       box-shadow: 0 20px 50px rgba(0,0,0,.5); animation: bgCard .45s cubic-bezier(.2,1.3,.4,1) both; }
     @keyframes bgCard { from { transform: translateY(30px) scale(.94); opacity: 0; } to { transform: none; opacity: 1; } }
@@ -1376,14 +1394,21 @@
       </div>
       <div class="bg-hint" id="bgHint">tap the stars on the beat<small>when they land on the outlines</small></div>
       <div class="bg-judge" id="bgJudge"></div>
+      <button id="bgGo">start game ✦</button>
+      <canvas id="bgSpot"></canvas>
+      <div class="bg-spotnote" id="bgSpotNote">
+        <small>WHAT DID YOU MISS?</small>
+        <p><b>Look at the dancers.</b> Their skin was darkened and they wore Afro wigs. That's blackface: Black features worn as a costume.</p>
+        <p class="why">Why it matters: it turns real people into a joke, and feeds the colourism that still treats darker skin as lesser.</p>
+        <button id="bgSpotNext">see my score →</button>
+      </div>
       <div class="bg-result" id="bgResult"><div class="bg-card">
         <small>HAWA HAWAI LEVEL</small><h3 id="bgLevel"></h3>
         <div class="stars" id="bgStars"><i>★</i><i>★</i><i>★</i></div>
         <p id="bgLine"></p>
-        <p class="bg-note"><img class="bg-note-pic" src="./hawa-dancers.jpg" alt="The dancers in Hawa Hawai" onerror="this.remove()"><b>Look back at the dancers.</b> Their skin was darkened and they wore Afro wigs. That's blackface: Black features worn as a costume.<span class="bg-note2">Why it matters: it turns real people into a joke, and feeds the colourism that still treats darker skin as lesser.</span></p>
         <div class="row"><span><b id="bgP">0</b>perfect</span><span><b id="bgG">0</b>good</span><span><b id="bgM">0</b>missed</span></div>
-        <button class="again" id="bgAgain">play again ↺</button>
-        <button class="leave" id="bgLeave">back to the tickets</button>
+        <button class="again" id="bgKeep">next →</button>
+        <button class="leave" id="bgAgain">play again ↺</button>
       </div></div>
     </div>
 
@@ -2308,29 +2333,47 @@
 
     // HAWA HAWAI BEAT GAME: stars fall on the song's beats (timings measured from sridevivideo.mp4)
     const BG_CHART = [[2.345,0],[2.74,2],[3.158,2],[3.553,1],[3.947,0],[4.365,1],[4.83,2],[5.271,0],[5.735,0],[6.153,2],[6.594,2],[7.012,1],[7.477,0],[7.895,0],[8.359,1],[8.777,2],[9.218,2],[9.66,1],[10.124,0],[10.542,1],[10.983,2],[11.401,2],[11.865,1],[12.307,0],[12.748,2],[13.166,1],[13.584,0],[14.002,1],[14.443,1],[14.954,2],[15.395,0],[15.836,0],[16.277,2],[16.718,2],[17.16,1],[17.554,1],[17.972,0],[18.413,1],[18.831,0],[19.226,0],[19.644,2],[20.085,1],[20.503,0],[20.968,1],[21.409,0],[21.827,1],[22.245,0],[22.709,0],[23.127,2],[23.568,2],[23.986,1],[24.451,2],[24.892,0],[25.333,1],[25.751,2],[26.192,0],[26.633,0],[27.074,1],[27.492,1],[27.934,2],[28.375,2],[28.816,1],[29.257,2],[29.698,0],[30.116,1],[30.557,0],[30.999,1],[31.463,0],[31.881,2],[32.299,2],[32.717,1],[33.158,0],[33.599,0],[34.04,0],[34.505,2],[34.992,0],[35.434,2],[35.828,2],[36.223,1],[36.664,0],[37.129,1],[37.547,0],[37.965,0],[38.429,2],[38.87,2],[39.288,1],[39.706,1],[40.147,0],[40.588,1],[41.03,0],[41.448,1],[41.889,2],[42.33,1]];   // [seconds, lane]
-    const BG_FALL = 1.5, BG_PERFECT = .09, BG_GOOD = .19, BG_END = 15.4;   // the game stops here (keeps it short)
+    const BG_FALL = 1.5, BG_PERFECT = .09, BG_GOOD = .19, BG_LEN = 10;   // the game lasts 10 seconds; the video plays in full
+    const BG_DANCERS_AT = 14.3;          // the frame the spotlight lands on (the dancers up close)
+    const BG_SPOTS = [[.31, .42], [.86, .42]];   // where the dancers stand in that frame (share of the picture)
     const bgLanes = document.getElementById("bgLanes"), bgLaneEls = [...bgLanes.querySelectorAll(".bg-lane")];
     const bgJudge = document.getElementById("bgJudge"), bgHint = document.getElementById("bgHint"), bgResult = document.getElementById("bgResult");
-    let bg = null, bgRaf = 0, bgCtx = null;
+    const bgBox = document.getElementById("beatGame"), bgGo = document.getElementById("bgGo");
+    const bgSpot = document.getElementById("bgSpot"), bgSpotX = bgSpot.getContext("2d"), bgSpotNote = document.getElementById("bgSpotNote"), bgSpotNext = document.getElementById("bgSpotNext");
+    let bg = null, bgRaf = 0, bgCtx = null, bgSpotRaf = 0, bgSeen = false, bgResumeAt = 0;
     const BG_STAR_SVG = '<svg viewBox="0 0 24 24"><path d="M12 1.8l3 6.8 7.4.7-5.6 4.9 1.7 7.3L12 17.7l-6.5 3.8 1.7-7.3-5.6-4.9 7.4-.7z"/></svg>';
-    function bgNew() { return { notes: BG_CHART.filter(([t]) => t < BG_END - .3).map(([t, l]) => ({ t, l, el: null, state: 0 })), score: 0, combo: 0, best: 0, p: 0, g: 0, m: 0, over: false }; }
+
+    // called when Hawa Hawai opens: the song plays on its own, with a "start game" button
     function bgStart() {
-      bgStop(); bg = bgNew();
-      document.getElementById("bgScore").textContent = "0"; document.getElementById("bgCombo").textContent = "0";
-      bgHint.classList.remove("gone"); bgResult.classList.remove("show");
+      bgStop(); bgSeen = false;
+      setTimeout(() => { if (currentExperience === "sridevi" && videoOpen && !bg) bgGo.classList.add("show"); }, 1200);
       bgRaf = requestAnimationFrame(bgLoop);
     }
     function bgStop() {
-      cancelAnimationFrame(bgRaf); bgRaf = 0;
+      cancelAnimationFrame(bgRaf); bgRaf = 0; cancelAnimationFrame(bgSpotRaf);
       bgLanes.querySelectorAll(".bg-star").forEach(e => e.remove());
-      bgResult.classList.remove("show"); bg = null;
+      bgResult.classList.remove("show"); bgGo.classList.remove("show"); bgBox.classList.remove("playing");
+      bgSpot.classList.remove("show"); bgSpotNote.classList.remove("show");
+      bg = null;
+    }
+    function bgBeginGame() {
+      bgGo.classList.remove("show"); bgResult.classList.remove("show");
+      bgLanes.querySelectorAll(".bg-star").forEach(e => e.remove());
+      if (!isFinite(video.duration) || video.currentTime > video.duration - BG_LEN - 2) video.currentTime = 0;   // not enough song left: start over
+      const t0 = video.currentTime, end = t0 + BG_LEN;
+      bg = { t0, end, notes: BG_CHART.filter(([t]) => t >= t0 + BG_FALL && t < end - .3).map(([t, l]) => ({ t, l, el: null, state: 0 })),
+        score: 0, combo: 0, best: 0, p: 0, g: 0, m: 0, over: false };
+      document.getElementById("bgScore").textContent = "0"; document.getElementById("bgCombo").textContent = "0";
+      bgHint.classList.remove("gone"); bgBox.classList.add("playing");
+      if (video.paused) video.play().catch(() => {});
+      cancelAnimationFrame(bgRaf); bgRaf = requestAnimationFrame(bgLoop);
     }
     function bgLoop() {
       bgRaf = requestAnimationFrame(bgLoop);
-      if (!bg || currentExperience !== "sridevi" || !videoOpen) return;
+      if (!bg || bg.over || currentExperience !== "sridevi" || !videoOpen) return;
       const now = video.currentTime, H = bgLanes.clientHeight, hitY = H - 40 - 29;
-      if (!bg.over && now >= BG_END) { video.pause(); bgFinish(); return; }
-      if (now > 5) bgHint.classList.add("gone");   // the "how to play" text stays for 5 seconds
+      if (now >= bg.end) { bgFinish(); return; }
+      if (now > bg.t0 + 5) bgHint.classList.add("gone");   // the "how to play" text stays for 5 seconds
       for (const n of bg.notes) {
         if (n.state === 2) continue;
         const dt = n.t - now;
@@ -2357,7 +2400,7 @@
       } catch (e) {}
     }
     bgLanes.addEventListener("pointerdown", e => {
-      if (!bg || video.paused) return;
+      if (!bg || bg.over || video.paused) return;
       const lane = e.target.closest(".bg-lane"); if (!lane) return;
       const l = +lane.dataset.l, now = video.currentTime;
       lane.classList.add("hit"); setTimeout(() => lane.classList.remove("hit"), 110);
@@ -2368,19 +2411,99 @@
       if (navigator.vibrate) navigator.vibrate(10);
       if (best.el) { const el = best.el; el.style.transform += " scale(1.8)"; el.classList.add("done"); setTimeout(() => el.remove(), 260); }
     });
+
+    // game over: fill in the score card, then run the "what did you miss?" spotlight before showing it
     function bgFinish() {
       if (!bg || bg.over) return; bg.over = true;
+      bgResumeAt = video.currentTime;
       bg.notes.forEach(n => { if (n.state === 0) { n.state = 2; bg.m++; } });
-      const acc = (bg.p + bg.g * .6) / bg.notes.length;
+      bgLanes.querySelectorAll(".bg-star").forEach(e => e.remove());
+      bgBox.classList.remove("playing");
+      const acc = bg.notes.length ? (bg.p + bg.g * .6) / bg.notes.length : 0;
       const lv = acc >= .85 ? ["Superstar", 3, "Sridevi would be proud."] : acc >= .65 ? ["Star", 2, "Hawa Hawai is in your feet."] : acc >= .4 ? ["Rising star", 1, "Nearly there. One more go?"] : ["Background dancer", 0, "Everyone starts somewhere. Try again!"];
       document.getElementById("bgLevel").textContent = lv[0];
       document.querySelectorAll("#bgStars i").forEach((s, i) => s.classList.toggle("on", i < lv[1]));
       document.getElementById("bgLine").textContent = lv[2] + " Score " + bg.score + " · best combo " + bg.best + ".";
       document.getElementById("bgP").textContent = bg.p; document.getElementById("bgG").textContent = bg.g; document.getElementById("bgM").textContent = bg.m;
-      bgResult.classList.add("show");
+      video.pause(); bgResult.classList.add("show");   // the game ends on its score card; the spotlight comes at the end of the video
     }
-    document.getElementById("bgAgain").addEventListener("click", () => { video.currentTime = 0; bgStart(); video.play().catch(() => {}); });
-    document.getElementById("bgLeave").addEventListener("click", () => { closeExperience(); openSridevi(); });
+
+    // WHAT DID YOU MISS? The picture freezes on the dancers, the room goes dark,
+    // a spotlight sweeps across and lands on them, then the note comes up.
+    const bgStill = new Image(); let bgStillOk = false; bgStill.onload = () => { bgStillOk = true; }; bgStill.src = "./hawa-dancers.jpg";
+    function bgSpotlight(thenScore) {
+      bgSeen = true;
+      video.pause(); bgGo.classList.remove("show");
+      if (bgStillOk) { bgRunSpot(thenScore); return; }   // the still of the dancers covers the picture, no need to move the video
+      let started = false;
+      const go = () => { if (started) return; started = true; bgRunSpot(thenScore); };
+      video.addEventListener("seeked", go, { once: true });
+      setTimeout(go, 900);   // in case the phone never reports the seek
+      try { video.currentTime = BG_DANCERS_AT; } catch (e) { go(); }
+    }
+    function bgRunSpot(thenScore) {
+      const d = Math.min(2, window.devicePixelRatio || 1), W = innerWidth, H = innerHeight;
+      bgSpot.width = W * d; bgSpot.height = H * d; bgSpotX.setTransform(d, 0, 0, d, 0, 0);
+      bgSpot.classList.add("show"); bgSpotNote.classList.remove("show");
+      bgSpotNext.textContent = thenScore ? "see my score →" : "back to the tickets";
+      bgSpotNext.dataset.next = thenScore ? "score" : "tickets";
+      // the picture area (the video is letterboxed: black bars top and bottom)
+      const host = screen.getBoundingClientRect(), r = videoRect();
+      const pic = { x: r.left - host.left, y: r.top - host.top + r.height * (126 / 1080), w: r.width, h: r.height * (828 / 1080) };
+      const spots = BG_SPOTS.map(([fx, fy]) => ({ x: pic.x + pic.w * fx, y: pic.y + pic.h * fy }));
+      const R = Math.max(54, pic.w * .17);
+      const t0 = performance.now();
+      cancelAnimationFrame(bgSpotRaf);
+      (function frame(now) {
+        const t = (now - t0) / 1000;
+        bgSpotX.clearRect(0, 0, W, H);
+        if (bgStillOk) bgSpotX.drawImage(bgStill, pic.x, pic.y, pic.w, pic.h);
+        // darkness goes on a second layer so the holes only cut the dark, not the picture
+        if (!bgSpot.dark) bgSpot.dark = document.createElement("canvas");
+        const dk = bgSpot.dark; dk.width = W * d; dk.height = H * d; const dx = dk.getContext("2d"); dx.setTransform(d, 0, 0, d, 0, 0);
+        dx.fillStyle = "rgba(4,2,6," + Math.min(.9, t * 1.5) + ")"; dx.fillRect(0, 0, W, H);
+        const mainX = bgSpotX; dx.save(); dx.globalCompositeOperation = "destination-out";
+        const hole = (x, y, rad, a) => { const g = dx.createRadialGradient(x, y, rad * .55, x, y, rad); g.addColorStop(0, "rgba(0,0,0," + a + ")"); g.addColorStop(1, "rgba(0,0,0,0)"); dx.fillStyle = g; dx.beginPath(); dx.arc(x, y, rad, 0, 7); dx.fill(); };
+        if (t < 2.2) {   // one spotlight sweeps across the picture, from the right side to the left dancers
+          const k = Math.min(1, Math.max(0, (t - .4) / 1.8)), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+          const sx = pic.x + pic.w * .95 + (spots[0].x - (pic.x + pic.w * .95)) * e, sy = pic.y + pic.h * (.3 + Math.sin(e * Math.PI) * .25);
+          hole(sx, sy, R, 1);
+        } else {          // it lands on the dancers on the left, then a second light finds the ones on the right
+          hole(spots[0].x, spots[0].y, R, 1);
+          const k2 = Math.min(1, (t - 2.4) / .5); if (k2 > 0) hole(spots[1].x, spots[1].y, R * (0.6 + .4 * k2), k2);
+        }
+        dx.restore();
+        mainX.setTransform(1, 0, 0, 1, 0, 0); mainX.drawImage(dk, 0, 0); mainX.setTransform(d, 0, 0, d, 0, 0);
+        // a soft stage-light glow on the dancers once the light has landed
+        if (t >= 2.2) {
+          mainX.save(); mainX.globalCompositeOperation = "screen";
+          const glow = (x, y, rad, a) => { const g = mainX.createRadialGradient(x, y, 0, x, y, rad); g.addColorStop(0, "rgba(255,240,215," + (.28 * a) + ")"); g.addColorStop(1, "rgba(255,240,215,0)"); mainX.fillStyle = g; mainX.beginPath(); mainX.arc(x, y, rad, 0, 7); mainX.fill(); };
+          glow(spots[0].x, spots[0].y, R, Math.min(1, (t - 2.2) / .3));
+          const k3 = Math.min(1, (t - 2.4) / .5); if (k3 > 0) glow(spots[1].x, spots[1].y, R, k3);
+          mainX.restore();
+        }
+        if (t > 3.1 && !bgSpotNote.classList.contains("show")) bgSpotNote.classList.add("show");
+        if (t < 3.2) bgSpotRaf = requestAnimationFrame(frame);
+      })(t0);
+    }
+    bgSpotNext.addEventListener("click", () => {
+      cancelAnimationFrame(bgSpotRaf); bgSpot.classList.remove("show"); bgSpotNote.classList.remove("show");
+      if (bgSpotNext.dataset.next === "score") bgResult.classList.add("show");
+      else { closeExperience(); openSridevi(); }
+    });
+    bgGo.addEventListener("click", bgBeginGame);
+    // keep watching: the song carries on from where the game stopped, to the end
+    // next: from the score card to the spotlight on the dancers, then back to the tickets
+    document.getElementById("bgKeep").addEventListener("click", () => {
+      bgResult.classList.remove("show"); bgSpotlight(false);
+    });
+    document.getElementById("bgAgain").addEventListener("click", () => { video.currentTime = 0; bgBeginGame(); video.play().catch(() => {}); });
+    // the song finished: the spotlight on the dancers, then back to the tickets
+    function bgVideoEnded() {
+      if (bg && !bg.over) { bgFinish(); return; }
+      bgResult.classList.remove("show"); bgBox.classList.remove("playing");
+      bgSpotlight(false);   // end of the song: "what did you miss?", then back to the tickets
+    }
 
     function videoRect() {
       // the visible picture inside the letterboxed <video>
@@ -2519,7 +2642,7 @@
         else closeExperience();
         return;
       }
-      if (currentExperience === "sridevi" && bg) { bgFinish(); return; }
+      if (currentExperience === "sridevi") { bgVideoEnded(); return; }
       closeExperience();
     });
 
