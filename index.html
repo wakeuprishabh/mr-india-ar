@@ -1900,6 +1900,8 @@
 
     function openSridevi() {
       stampMark("sridevi");
+      // get the Hawa Hawai video loading while they look at the tickets
+      if (!videoOpen && !/sridevivideo\.mp4/.test(video.getAttribute("src") || "")) { video.preload = "auto"; video.src = "./sridevivideo.mp4"; video.load(); }
       if (menuOpen) return;
       menuOpen = true;
       srideviMenu.classList.add("active");
@@ -2309,6 +2311,11 @@
       screen.classList.remove("anil-mode");
       message.textContent = "ENTERING SEEMA'S WORLD";
 
+      // unlock playback now, while we're still inside the tap; it plays for real after the zoom
+      if (!/sridevivideo\.mp4/.test(video.getAttribute("src") || "")) { video.src = "./sridevivideo.mp4"; video.load(); }
+      video.preload = "auto"; video.muted = true;
+      try { const pr = video.play(); if (pr) pr.then(() => { video.pause(); }).catch(() => {}); } catch (e) {}
+
       const object = posterContent.object3D;
       originalPosition = object.position.clone();
       originalScale = object.scale.clone();
@@ -2337,9 +2344,9 @@
         requestAnimationFrame(animateZoom);
       });
 
-      video.src = "./sridevivideo.mp4";
-      video.load();
-      video.currentTime = 0;
+      if (!/sridevivideo\.mp4/.test(video.getAttribute("src") || "")) { video.src = "./sridevivideo.mp4"; video.load(); }
+      try { video.currentTime = 0; } catch (e) {}
+      video.muted = false;
       resetRedLight();
       screen.classList.add("active");
       screen.classList.remove("zooming");
@@ -2350,7 +2357,22 @@
         message.style.display = "none";
       } catch (error) {
         console.error("SRIDEVI VIDEO PLAYBACK ERROR:", error);
-        closeExperience();
+        if (error && error.name === "NotAllowedError") {
+          // the phone still wants a tap: show a play button instead of closing
+          message.style.display = "none";
+          hhTapToPlay();
+        } else if (error && error.name === "AbortError") {
+          video.play().catch(() => hhTapToPlay());
+        } else closeExperience();
+      }
+    }
+    function hhTapToPlay() {
+      let b = document.getElementById("hhPlay");
+      if (!b) {
+        b = document.createElement("button"); b.id = "hhPlay"; b.textContent = "▶ tap to play";
+        b.style.cssText = "position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:120;padding:16px 26px;border-radius:999px;border:3px solid #3a1150;background:#fdf8e3;color:#3a1150;font:700 17px/1 -apple-system,Helvetica,Arial,sans-serif;cursor:pointer;box-shadow:0 10px 26px rgba(0,0,0,.5)";
+        b.addEventListener("click", () => { b.remove(); video.muted = false; video.play().catch(() => {}); });
+        screen.appendChild(b);
       }
     }
 
@@ -2749,6 +2771,7 @@
 
     // CLOSE VIDEO AND RESTORE THE POSTER
     function closeExperience() {
+      const hhb = document.getElementById("hhPlay"); if (hhb) hhb.remove();
       video.pause();
       video.currentTime = 0;
 
