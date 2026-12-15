@@ -730,6 +730,8 @@
       font: 600 15px/1 var(--sans) !important; letter-spacing: .2px !important; padding: 14px 22px !important; }
 
 
+    /* hide the AR library's own "VR" / "AR" buttons; they overlapped our buttons */
+    .a-enter-vr, .a-enter-ar, .a-enter-vr-button, .a-enter-ar-button, .a-orientation-modal { display: none !important; }
     /* FIND MR. INDIA: he's invisible, the red light shows him */
     #anilBtns { position: absolute; right: 16px; bottom: 24px; z-index: 118; display: none; gap: 8px; align-items: center; }
     #videoScreen.active.anil-mode #anilBtns { display: flex; }
@@ -1641,6 +1643,7 @@
     mindar-image="imageTargetSrc: ./mrindia.mind; filterMinCF: 0.0001; filterBeta: 10; missTolerance: 3; warmupTolerance: 3;"
     color-space="sRGB"
     vr-mode-ui="enabled: false"
+    xr-mode-ui="enabled: false"
     device-orientation-permission-ui="enabled: false">
 
     <a-assets>
