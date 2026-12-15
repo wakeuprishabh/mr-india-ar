@@ -2334,8 +2334,8 @@
     // HAWA HAWAI BEAT GAME: stars fall on the song's beats (timings measured from sridevivideo.mp4)
     const BG_CHART = [[2.345,0],[2.74,2],[3.158,2],[3.553,1],[3.947,0],[4.365,1],[4.83,2],[5.271,0],[5.735,0],[6.153,2],[6.594,2],[7.012,1],[7.477,0],[7.895,0],[8.359,1],[8.777,2],[9.218,2],[9.66,1],[10.124,0],[10.542,1],[10.983,2],[11.401,2],[11.865,1],[12.307,0],[12.748,2],[13.166,1],[13.584,0],[14.002,1],[14.443,1],[14.954,2],[15.395,0],[15.836,0],[16.277,2],[16.718,2],[17.16,1],[17.554,1],[17.972,0],[18.413,1],[18.831,0],[19.226,0],[19.644,2],[20.085,1],[20.503,0],[20.968,1],[21.409,0],[21.827,1],[22.245,0],[22.709,0],[23.127,2],[23.568,2],[23.986,1],[24.451,2],[24.892,0],[25.333,1],[25.751,2],[26.192,0],[26.633,0],[27.074,1],[27.492,1],[27.934,2],[28.375,2],[28.816,1],[29.257,2],[29.698,0],[30.116,1],[30.557,0],[30.999,1],[31.463,0],[31.881,2],[32.299,2],[32.717,1],[33.158,0],[33.599,0],[34.04,0],[34.505,2],[34.992,0],[35.434,2],[35.828,2],[36.223,1],[36.664,0],[37.129,1],[37.547,0],[37.965,0],[38.429,2],[38.87,2],[39.288,1],[39.706,1],[40.147,0],[40.588,1],[41.03,0],[41.448,1],[41.889,2],[42.33,1]];   // [seconds, lane]
     const BG_FALL = 1.5, BG_PERFECT = .09, BG_GOOD = .19, BG_LEN = 10;   // the game lasts 10 seconds; the video plays in full
-    const BG_DANCERS_AT = 14.3;          // the frame the spotlight lands on (the dancers up close)
-    const BG_SPOTS = [[.31, .42], [.86, .42]];   // where the dancers stand in that frame (share of the picture)
+    const BG_DANCERS_AT = 13.6;          // the frame the spotlight lands on (the dancers up close)
+    const BG_SPOTS = [[.2, .42], [.84, .42]];   // where the dancers stand in that frame (share of the picture)
     const bgLanes = document.getElementById("bgLanes"), bgLaneEls = [...bgLanes.querySelectorAll(".bg-lane")];
     const bgJudge = document.getElementById("bgJudge"), bgHint = document.getElementById("bgHint"), bgResult = document.getElementById("bgResult");
     const bgBox = document.getElementById("beatGame"), bgGo = document.getElementById("bgGo");
@@ -2425,21 +2425,18 @@
       document.querySelectorAll("#bgStars i").forEach((s, i) => s.classList.toggle("on", i < lv[1]));
       document.getElementById("bgLine").textContent = lv[2] + " Score " + bg.score + " · best combo " + bg.best + ".";
       document.getElementById("bgP").textContent = bg.p; document.getElementById("bgG").textContent = bg.g; document.getElementById("bgM").textContent = bg.m;
-      video.pause(); bgResult.classList.add("show");   // the game ends on its score card; the spotlight comes at the end of the video
+      bgResult.classList.add("show");   // the game ends on its score card; the song keeps playing behind it
     }
 
     // WHAT DID YOU MISS? The picture freezes on the dancers, the room goes dark,
     // a spotlight sweeps across and lands on them, then the note comes up.
-    const bgStill = new Image(); let bgStillOk = false; bgStill.onload = () => { bgStillOk = true; }; bgStill.src = "./hawa-dancers.jpg";
     function bgSpotlight(thenScore) {
       bgSeen = true;
-      video.pause(); bgGo.classList.remove("show");
-      if (bgStillOk) { bgRunSpot(thenScore); return; }   // the still of the dancers covers the picture, no need to move the video
-      let started = false;
-      const go = () => { if (started) return; started = true; bgRunSpot(thenScore); };
-      video.addEventListener("seeked", go, { once: true });
-      setTimeout(go, 900);   // in case the phone never reports the seek
-      try { video.currentTime = BG_DANCERS_AT; } catch (e) { go(); }
+      bgGo.classList.remove("show");
+      // jump the video to the dancers and keep it playing; the spotlight sits on top of the moving video
+      try { video.currentTime = BG_DANCERS_AT; } catch (e) {}
+      video.play().catch(() => {});
+      bgRunSpot(thenScore);
     }
     function bgRunSpot(thenScore) {
       const d = Math.min(2, window.devicePixelRatio || 1), W = innerWidth, H = innerHeight;
@@ -2457,7 +2454,6 @@
       (function frame(now) {
         const t = (now - t0) / 1000;
         bgSpotX.clearRect(0, 0, W, H);
-        if (bgStillOk) bgSpotX.drawImage(bgStill, pic.x, pic.y, pic.w, pic.h);
         // darkness goes on a second layer so the holes only cut the dark, not the picture
         if (!bgSpot.dark) bgSpot.dark = document.createElement("canvas");
         const dk = bgSpot.dark; dk.width = W * d; dk.height = H * d; const dx = dk.getContext("2d"); dx.setTransform(d, 0, 0, d, 0, 0);
@@ -2483,7 +2479,7 @@
           mainX.restore();
         }
         if (t > 3.1 && !bgSpotNote.classList.contains("show")) bgSpotNote.classList.add("show");
-        if (t < 3.2) bgSpotRaf = requestAnimationFrame(frame);
+        if (bgSpot.classList.contains("show")) bgSpotRaf = requestAnimationFrame(frame);   // keeps going over the playing video
       })(t0);
     }
     bgSpotNext.addEventListener("click", () => {
@@ -2501,6 +2497,8 @@
     // the song finished: the spotlight on the dancers, then back to the tickets
     function bgVideoEnded() {
       if (bg && !bg.over) { bgFinish(); return; }
+      // a card is up (score or spotlight): keep the music going from the top
+      if (bgResult.classList.contains("show") || bgSpot.classList.contains("show")) { video.currentTime = 0; video.play().catch(() => {}); return; }
       bgResult.classList.remove("show"); bgBox.classList.remove("playing");
       bgSpotlight(false);   // end of the song: "what did you miss?", then back to the tickets
     }
