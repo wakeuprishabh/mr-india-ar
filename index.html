@@ -1565,7 +1565,7 @@
     <div class="fmi-flash" id="fmiFlash">caught!</div>
     <div class="fmi-card show" id="fmiIntro"><div>
       <small>MR. INDIA IS IN THE ROOM</small><h3>Find Mr. India</h3>
-      <p>He's invisible, only his face peeks out. Shine the red light on him while he peeks. Catch him 3 times!</p>
+      <p>He's invisible. Drag the red light around the room to find him, and follow the footprints. Catch him 3 times!</p>
       <button class="go" id="fmiStart">start ✦</button>
     </div></div>
     <div class="fmi-card" id="fmiEnd"><div>
@@ -3176,16 +3176,15 @@
           g.gain.setValueAtTime(.0001, t + d); g.gain.exponentialRampToValueAtTime(.12, t + d + .03); g.gain.exponentialRampToValueAtTime(.0001, t + d + l);
           o.connect(f); f.connect(g); g.connect(fmiOut()); o.start(t + d); o.stop(t + d + l + .05); }); }
     };
-    function fmiNextPeek(g) {
-      let i; do { i = Math.floor(Math.random() * fmiSpots.length); } while (i === g.spot && fmiSpots.length > 1);
-      g.spot = i; g.phase = "wait"; g.pt = 0; g.wait = .35 + Math.random() * .45;
-      g.hold = [1.05, .85, .7][Math.min(g.caught, 2)];
-      const sp = fmiSpots[i]; g.prints = [{ x: sp.px + (Math.random() - .5) * 30, y: sp.py + sp.size * .45, a: 1 }];   // a little clue
-      if (g.started) sfx.steps();
+    function fmiNewTarget(g) { g.tx = fmiW * (.12 + Math.random() * .76); g.ty = fmiH * (.2 + Math.random() * .65); }
+    function fmiRespawn(g) {   // after a catch he vanishes and reappears somewhere far from the light
+      let tries = 0; do { g.x = fmiW * (.12 + Math.random() * .76); g.y = fmiH * (.2 + Math.random() * .65); tries++; } while (Math.hypot(g.x - g.lx, g.y - g.ly) < fmiW * .45 && tries < 30);
+      fmiNewTarget(g); g.hold = 0;
     }
     function fmiStart() {
-      f = { left: FMI_TIME, caught: 0, last: performance.now(), lx: fmiW / 2, ly: fmiH * .55, spot: -1, k: 0, over: false, pop: 0, stars: [], prints: [], t0: performance.now() };
-      fmiNextPeek(f); f.started = true;
+      f = { left: FMI_TIME, caught: 0, last: performance.now(), lx: fmiW / 2, ly: fmiH * .55, over: false, stars: [], prints: [], stepT: 0, foot: 0,
+        speed: 70, hold: 0, phase: "hunt", pt: 0, size: (fmiSpots[0] && fmiSpots[0].size) || 100 };
+      fmiRespawn(f); f.started = true;
       tipStart();
       document.getElementById("fmiCaught").textContent = "0"; document.getElementById("fmiTime").textContent = FMI_TIME;
       document.getElementById("fmiIntro").classList.remove("show"); document.getElementById("fmiEnd").classList.remove("show");
@@ -3204,66 +3203,69 @@
       if (!fmiRoomCv) return;
       fmiX.setTransform(fmiCv.width / W, 0, 0, fmiCv.height / H, 0, 0);
       fmiX.drawImage(fmiRoomCv, 0, 0, W, H);
-      let face = null;
-      if (f) {
-        const dt = Math.min(.05, (now - f.last) / 1000); f.last = now;
-        if (!f.over) {
-          f.left -= dt; document.getElementById("fmiTime").textContent = Math.max(0, Math.ceil(f.left));
-          if (f.left <= 0) { f.over = true; setTimeout(() => fmiEnd(false), 400); }
-        }
-        const sp = fmiSpots[f.spot];
-        f.pt += dt;
-        let k = 0;   // how far out he is (0 hidden, 1 peeking)
-        if (f.phase === "wait") { if (f.pt > f.wait) { f.phase = "out"; f.pt = 0; if (!f.over) sfx.pop(); } }
-        else if (f.phase === "out") { k = ease(f.pt / .22); if (f.pt > .22) { f.phase = "hold"; f.pt = 0; } }
-        else if (f.phase === "hold") { k = 1; if (f.pt > f.hold) { f.phase = "in"; f.pt = 0; if (!f.over) sfx.whoosh(); } }
-        else if (f.phase === "in") { k = 1 - ease(f.pt / .18); if (f.pt > .18) fmiNextPeek(f); }
-        else if (f.phase === "caught") { k = 1; if (f.pt > 1.1) { if (f.caught >= FMI_NEED) { if (!f.over) { f.over = true; fmiEnd(true); } } else fmiNextPeek(f); } }
-        if (sp && k > 0) {
-          const wob = f.phase === "caught" ? Math.sin(f.pt * 22) * .12 * Math.max(0, 1 - f.pt) : Math.sin(now / 160) * .04;
-          face = { x: sp.hx + (sp.px - sp.hx) * k, y: sp.hy + (sp.py - sp.hy) * k, size: sp.size, rot: sp.rot * k + wob, k,
-            scale: f.phase === "caught" ? 1 + .55 * ease(f.pt / .25) : 1 };
-          // caught? light on his face while he's out
-          if (!f.over && (f.phase === "hold" || (f.phase === "out" && k > .6)) && Math.hypot(f.lx - face.x, f.ly - face.y) < sp.size * .55 + R * .25) {
-            f.caught++; f.phase = "caught"; f.pt = 0;
-            document.getElementById("fmiCaught").textContent = f.caught;
-            const fl = document.getElementById("fmiFlash"); fl.textContent = "PAKDA GAYA!";
-            fl.classList.remove("show"); void fl.offsetWidth; fl.classList.add("show");
-            sfx.caught(); tipSpeed = 1 + f.caught * .14; if (navigator.vibrate) navigator.vibrate([20, 40, 20]);
-            for (let i = 0; i < 18; i++) { const a = Math.random() * 6.28, v = 120 + Math.random() * 220; f.stars.push({ x: face.x, y: face.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 80, r: 5 + Math.random() * 6, a: 1, c: i % 2 ? "#b8432f" : "#f7efe2" }); }
-          }
-        }
-        // footprint clue
-        for (const p of f.prints) { p.a -= dt * .9; if (p.a > 0) { fmiX.fillStyle = "rgba(60,30,20," + (p.a * .45) + ")"; fmiX.beginPath(); fmiX.ellipse(p.x - 6, p.y, 4, 7, -.2, 0, 7); fmiX.ellipse(p.x + 6, p.y - 8, 4, 7, .2, 0, 7); fmiX.fill(); } }
-        // face goes between the room and the furniture, so the furniture hides him
-        if (face) fmiDrawFace(face.x, face.y, face.size, face.rot, 1, face.scale);
-        if (!(face && f.phase === "caught")) fmiX.drawImage(fmiFront, 0, 0, W, H);
-        else { fmiX.save(); fmiX.globalAlpha = .9; fmiX.drawImage(fmiFront, 0, 0, W, H); fmiX.restore(); fmiDrawFace(face.x, face.y, face.size, face.rot, 1, face.scale); }
-        // darkness with the red light (lights come up when he's caught)
-        const dark = f.phase === "caught" ? Math.max(.15, .78 - f.pt * 2) : .78;
-        fmiX.save();
-        const lg = fmiX.createRadialGradient(f.lx, f.ly, R * .35, f.lx, f.ly, R);
-        lg.addColorStop(0, "rgba(8,4,6,0)"); lg.addColorStop(1, "rgba(8,4,6," + dark + ")");
-        fmiX.fillStyle = lg; fmiX.fillRect(0, 0, W, H); fmiX.restore();
-        fmiX.save(); fmiX.globalCompositeOperation = "multiply";
-        const rg = fmiX.createRadialGradient(f.lx, f.ly, 0, f.lx, f.ly, R); rg.addColorStop(0, "#ff7a6a"); rg.addColorStop(1, "#c9463a");
-        fmiX.fillStyle = rg; fmiX.beginPath(); fmiX.arc(f.lx, f.ly, R, 0, 7); fmiX.fill(); fmiX.restore();
-        fmiX.strokeStyle = "rgba(255,140,120,.6)"; fmiX.lineWidth = 2; fmiX.beginPath(); fmiX.arc(f.lx, f.ly, R, 0, 7); fmiX.stroke();
-        // star burst
-        for (const st of f.stars) { if (st.a <= 0) continue; st.x += st.vx * dt; st.y += st.vy * dt; st.vy += 400 * dt; st.a -= dt * 1.2;
-          fmiX.save(); fmiX.globalAlpha = Math.max(0, st.a); fmiX.translate(st.x, st.y); fmiX.fillStyle = st.c; fmiX.beginPath();
-          for (let i = 0; i < 10; i++) { const rr2 = i % 2 ? st.r * .45 : st.r, a = i * .628 - 1.57; fmiX.lineTo(Math.cos(a) * rr2, Math.sin(a) * rr2); } fmiX.fill(); fmiX.restore(); }
-      } else {
-        fmiX.drawImage(fmiFront, 0, 0, W, H);
-        fmiX.fillStyle = "rgba(8,4,6,.55)"; fmiX.fillRect(0, 0, W, H);
+      fmiX.drawImage(fmiFront, 0, 0, W, H);
+      if (!f) { fmiX.fillStyle = "rgba(8,4,6,.55)"; fmiX.fillRect(0, 0, W, H); return; }
+      const dt = Math.min(.05, (now - f.last) / 1000); f.last = now; f.pt += dt;
+      if (!f.over) {
+        f.left -= dt; document.getElementById("fmiTime").textContent = Math.max(0, Math.ceil(f.left));
+        if (f.left <= 0) { f.over = true; setTimeout(() => fmiEnd(false), 400); }
       }
+      const caughtNow = f.phase === "caught";
+      if (f.phase === "hunt" && !f.over) {
+        // he floats around, invisible
+        const dx = f.tx - f.x, dy = f.ty - f.y, d = Math.hypot(dx, dy);
+        if (d < 8) fmiNewTarget(f); else { f.x += dx / d * f.speed * dt; f.y += dy / d * f.speed * dt; }
+        f.stepT += dt;   // footprints on the floor below him: the only clue
+        if (f.stepT > .45) { f.stepT = 0; f.foot ^= 1; f.prints.push({ x: f.x + (f.foot ? 8 : -8), y: Math.max(f.y + f.size * .6, H * .62), a: 1 }); if (f.prints.length > 8) f.prints.shift(); if (f.foot) sfx.steps(); }
+        // light on him long enough = caught
+        const on = Math.hypot(f.lx - f.x, f.ly - f.y) < R * .75;
+        f.hold = on ? f.hold + dt : Math.max(0, f.hold - dt * 2);
+        if (f.hold >= .35) {
+          f.caught++; f.phase = "caught"; f.pt = 0;
+          document.getElementById("fmiCaught").textContent = f.caught;
+          const fl = document.getElementById("fmiFlash"); fl.textContent = "PAKDA GAYA!";
+          fl.classList.remove("show"); void fl.offsetWidth; fl.classList.add("show");
+          sfx.caught(); tipSpeed = 1 + f.caught * .14; if (navigator.vibrate) navigator.vibrate([20, 40, 20]);
+          for (let i = 0; i < 18; i++) { const a = Math.random() * 6.28, v = 120 + Math.random() * 220; f.stars.push({ x: f.x, y: f.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 80, r: 5 + Math.random() * 6, a: 1, c: i % 2 ? "#b8432f" : "#f7efe2" }); }
+        }
+      } else if (caughtNow && f.pt > 1.1) {
+        if (f.caught >= FMI_NEED) { if (!f.over) { f.over = true; fmiEnd(true); } }
+        else { f.phase = "hunt"; f.pt = 0; f.speed += 35; f.prints = []; fmiRespawn(f); sfx.whoosh(); }
+      }
+      // footprints
+      for (const p of f.prints) { p.a -= dt * .5; if (p.a > 0) { fmiX.fillStyle = "rgba(60,30,20," + (p.a * .5) + ")"; fmiX.beginPath(); fmiX.ellipse(p.x, p.y, 4.5, 8, 0, 0, 7); fmiX.fill(); } }
+      // darkness with the red light (the room lights up when he's caught)
+      const dark = caughtNow ? Math.max(.15, .8 - f.pt * 2) : .8;
+      fmiX.save();
+      const lg = fmiX.createRadialGradient(f.lx, f.ly, R * .35, f.lx, f.ly, R);
+      lg.addColorStop(0, "rgba(8,4,6,0)"); lg.addColorStop(1, "rgba(8,4,6," + dark + ")");
+      fmiX.fillStyle = lg; fmiX.fillRect(0, 0, W, H); fmiX.restore();
+      const wob = Math.sin(now / 170) * .06;
+      if (caughtNow) {
+        // caught: he appears fully, pops bigger with a wobble
+        const sc = 1 + .5 * ease(f.pt / .25), w2 = Math.sin(f.pt * 22) * .14 * Math.max(0, 1 - f.pt);
+        fmiDrawFace(f.x, f.y, f.size, w2, 1, sc);
+      } else if (!f.over) {
+        // invisible: only the part inside the red light shows, faint at first, clearer as you hold
+        fmiX.save(); fmiX.beginPath(); fmiX.arc(f.lx, f.ly, R * .92, 0, 7); fmiX.clip();
+        fmiDrawFace(f.x, f.y, f.size, wob, .55 + Math.min(.45, f.hold / .35 * .45), 1); fmiX.restore();
+      }
+      // red light tint
+      fmiX.save(); fmiX.globalCompositeOperation = "multiply";
+      const rg = fmiX.createRadialGradient(f.lx, f.ly, 0, f.lx, f.ly, R); rg.addColorStop(0, "#ff7a6a"); rg.addColorStop(1, "#c9463a");
+      fmiX.fillStyle = rg; fmiX.beginPath(); fmiX.arc(f.lx, f.ly, R, 0, 7); fmiX.fill(); fmiX.restore();
+      fmiX.strokeStyle = "rgba(255,140,120,.6)"; fmiX.lineWidth = 2; fmiX.beginPath(); fmiX.arc(f.lx, f.ly, R, 0, 7); fmiX.stroke();
+      // star burst
+      for (const st of f.stars) { if (st.a <= 0) continue; st.x += st.vx * dt; st.y += st.vy * dt; st.vy += 400 * dt; st.a -= dt * 1.2;
+        fmiX.save(); fmiX.globalAlpha = Math.max(0, st.a); fmiX.translate(st.x, st.y); fmiX.fillStyle = st.c; fmiX.beginPath();
+        for (let i = 0; i < 10; i++) { const rr2 = i % 2 ? st.r * .45 : st.r, a = i * .628 - 1.57; fmiX.lineTo(Math.cos(a) * rr2, Math.sin(a) * rr2); } fmiX.fill(); fmiX.restore(); }
     }
     function fmiEnd(win) {
       tipStop(); win ? sfx.win() : sfx.lose();
       const used = Math.round(FMI_TIME - Math.max(0, f.left));
       document.getElementById("fmiEndTag").textContent = win ? "PAKDA GAYA!" : "TIME'S UP";
       document.getElementById("fmiEndHead").textContent = win ? "You found Mr. India!" : "He got away!";
-      document.getElementById("fmiEndLine").textContent = win ? "Caught 3 times in " + used + " seconds." : "You caught him " + f.caught + " of 3 times. Watch for the footprints!";
+      document.getElementById("fmiEndLine").textContent = win ? "Caught 3 times in " + used + " seconds." : "You caught him " + f.caught + " of 3 times. Follow the footprints!";
       document.getElementById("fmiEnd").classList.add("show");
     }
     function fmiMove(e) { if (!f || f.over) return; f.lx = e.clientX; f.ly = e.clientY - Math.min(60, innerHeight * .07); }  // light sits just above the finger
