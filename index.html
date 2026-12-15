@@ -733,6 +733,14 @@
     /* hide the AR library's own "VR" / "AR" buttons; they overlapped our buttons */
     .a-enter-vr, .a-enter-ar, .a-enter-vr-button, .a-enter-ar-button, .a-orientation-modal { display: none !important; }
 
+
+    /* BACKGROUND MUSIC: the Mr. India beat on the poster screen, with a mute button */
+    #musicBtn { position: fixed; top: calc(70px + env(safe-area-inset-top)); right: 14px; z-index: 21; width: 40px; height: 40px; border-radius: 50%; display: none;
+      place-items: center; border: 1px solid rgba(255,255,255,.75); background: rgba(20,14,12,.6); color: #fff; cursor: pointer; touch-action: manipulation; }
+    #musicBtn.show { display: grid; }
+    #musicBtn svg { width: 18px; height: 18px; fill: #fff; }
+    #musicBtn .off { display: none; } #musicBtn.muted .on { display: none; } #musicBtn.muted .off { display: block; }
+
     /* COLLECT THEM ALL: enamel-pin stamps for each character */
     #stampRow { position: fixed; top: calc(14px + env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); z-index: 21; display: none; align-items: center; gap: 6px;
       padding: 6px 10px 6px 8px; border-radius: 999px; background: rgba(20,14,12,.55); border: 1px solid rgba(255,255,255,.28);
@@ -1371,6 +1379,7 @@
     <button class="later" id="fanClose">yay, close</button>
   </div></div>
 
+  <button id="musicBtn" aria-label="Music on or off"><svg class="on" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg><svg class="off" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3zm13.6 3 2.7-2.7-1.4-1.4-2.7 2.7-2.7-2.7-1.4 1.4 2.7 2.7-2.7 2.7 1.4 1.4 2.7-2.7 2.7 2.7 1.4-1.4z"/></svg></button>
   <button id="directorBtn" aria-label="About the director, Shekhar Kapur"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h16v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-9zm-.4-1.8L18.9 4a1 1 0 0 1 1.2.7l.5 1.7L5.3 10.6 3.6 8.2z"/></svg>THE DIRECTOR</button>
 
 
@@ -4262,6 +4271,37 @@
     });
     stampDraw();
 
+
+    // BACKGROUND MUSIC: a 5-second Mr. India beat (./bg-music.wav) looped with no gap.
+    // Plays only on the poster screen; fades out when a character, game or page opens.
+    const musicBtn = document.getElementById("musicBtn");
+    let musicCtx = null, musicGain = null, musicSrc = null, musicReady = false, musicMuted = false;
+    try { musicMuted = localStorage.getItem("mrIndiaMusic") === "off"; } catch (e) {}
+    musicBtn.classList.toggle("muted", musicMuted);
+    async function musicStart() {
+      if (musicCtx) { if (musicCtx.state === "suspended") musicCtx.resume(); return; }
+      try {
+        musicCtx = new (window.AudioContext || window.webkitAudioContext)();
+        musicGain = musicCtx.createGain(); musicGain.gain.value = 0; musicGain.connect(musicCtx.destination);
+        const buf = await musicCtx.decodeAudioData(await (await fetch("./bg-music.wav")).arrayBuffer());
+        musicSrc = musicCtx.createBufferSource(); musicSrc.buffer = buf; musicSrc.loop = true; musicSrc.connect(musicGain); musicSrc.start();
+        musicReady = true;
+      } catch (e) { musicReady = false; }
+    }
+    // phones only allow sound after a tap: start on the first one
+    document.addEventListener("pointerdown", () => musicStart(), { once: true, capture: true });
+    musicBtn.addEventListener("click", e => {
+      e.stopPropagation(); musicMuted = !musicMuted; musicBtn.classList.toggle("muted", musicMuted);
+      try { localStorage.setItem("mrIndiaMusic", musicMuted ? "off" : "on"); } catch (e2) {}
+      musicStart();
+    });
+    setInterval(() => {
+      if (!musicReady) return;
+      const want = !musicMuted && nothingOpen() && !fanCard.classList.contains("show") && document.visibilityState === "visible" ? .32 : 0;
+      musicGain.gain.setTargetAtTime(want, musicCtx.currentTime, want ? .6 : .2);
+    }, 250);
+    document.addEventListener("visibilitychange", () => { if (musicCtx && document.visibilityState === "visible") musicCtx.resume(); });
+
     document.getElementById("directorBtn").addEventListener("click", openDirector);
     document.getElementById("dirToReel").addEventListener("click", openReel);
     document.getElementById("reelBack").addEventListener("click", () => { reelVideo.pause(); dirShow(dirPage); dirFit(); });
@@ -4369,6 +4409,7 @@
       setTimeout(warmUp, 400);
       document.getElementById("directorBtn").style.display = "flex";   // appears once the poster is found, then stays
       stampIntro();
+      musicBtn.classList.add("show");
       console.log("POSTER DETECTED");
       targetVisible = true;
 
