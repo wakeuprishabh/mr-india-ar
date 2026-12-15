@@ -4272,35 +4272,43 @@
     stampDraw();
 
 
-    // BACKGROUND MUSIC: a 5-second Mr. India beat (./bg-music.wav) looped with no gap.
-    // Plays only on the poster screen; fades out when a character, game or page opens.
+    // BACKGROUND MUSIC: loaded and decoded as soon as the page opens, started the moment the poster is scanned.
+    // File: ./bg-music.mp3 (small, loads fast); falls back to ./bg-music.wav.
     const musicBtn = document.getElementById("musicBtn");
-    let musicCtx = null, musicGain = null, musicSrc = null, musicReady = false, musicMuted = false;
+    let musicCtx = null, musicGain = null, musicSrc = null, musicBuf = null, musicReady = false, musicMuted = false, musicArmed = false;
     try { musicMuted = localStorage.getItem("mrIndiaMusic") === "off"; } catch (e) {}
     musicBtn.classList.toggle("muted", musicMuted);
-    async function musicStart() {
-      if (musicCtx) { if (musicCtx.state === "suspended") musicCtx.resume(); return; }
-      try {
-        musicCtx = new (window.AudioContext || window.webkitAudioContext)();
-        musicGain = musicCtx.createGain(); musicGain.gain.value = 0; musicGain.connect(musicCtx.destination);
-        const buf = await musicCtx.decodeAudioData(await (await fetch("./bg-music.wav")).arrayBuffer());
-        musicSrc = musicCtx.createBufferSource(); musicSrc.buffer = buf; musicSrc.loop = true; musicSrc.connect(musicGain); musicSrc.start();
-        musicReady = true;
-      } catch (e) { musicReady = false; }
+    try {
+      musicCtx = new (window.AudioContext || window.webkitAudioContext)();
+      musicGain = musicCtx.createGain(); musicGain.gain.value = 0; musicGain.connect(musicCtx.destination);
+    } catch (e) {}
+    async function musicLoad(url) { const r = await fetch(url); if (!r.ok) throw 0; return await musicCtx.decodeAudioData(await r.arrayBuffer()); }
+    (async () => {   // fetch + decode right away, so there is nothing to wait for at scan time
+      if (!musicCtx) return;
+      try { musicBuf = await musicLoad("./bg-music.mp3"); } catch (e) { try { musicBuf = await musicLoad("./bg-music.wav"); } catch (e2) {} }
+      if (musicBuf) { musicReady = true; if (musicArmed) musicGo(); }
+    })();
+    function musicGo() {
+      if (!musicReady || !musicCtx) return;
+      if (musicCtx.state === "suspended") musicCtx.resume().catch(() => {});
+      if (!musicSrc) { musicSrc = musicCtx.createBufferSource(); musicSrc.buffer = musicBuf; musicSrc.loop = true; musicSrc.connect(musicGain); musicSrc.start(); }
+      if (!musicMuted && nothingOpen()) musicGain.gain.setTargetAtTime(.32, musicCtx.currentTime, .06);   // straight in, no slow fade
     }
-    // phones only allow sound after a tap: start on the first one
-    document.addEventListener("pointerdown", () => musicStart(), { once: true, capture: true });
+    // called by the scan: music starts the second the poster is found
+    function musicOnScan() { musicArmed = true; musicGo(); }
+    // if the phone blocked sound before any tap, the first tap anywhere starts it
+    ["pointerdown", "touchend", "click"].forEach(ev => document.addEventListener(ev, () => { if (musicCtx && musicCtx.state === "suspended") musicCtx.resume().catch(() => {}); if (musicArmed) musicGo(); }, { capture: true, passive: true }));
     musicBtn.addEventListener("click", e => {
       e.stopPropagation(); musicMuted = !musicMuted; musicBtn.classList.toggle("muted", musicMuted);
       try { localStorage.setItem("mrIndiaMusic", musicMuted ? "off" : "on"); } catch (e2) {}
-      musicStart();
+      musicGo();
     });
     setInterval(() => {
-      if (!musicReady) return;
-      const want = !musicMuted && nothingOpen() && !fanCard.classList.contains("show") && document.visibilityState === "visible" ? .32 : 0;
-      musicGain.gain.setTargetAtTime(want, musicCtx.currentTime, want ? .6 : .2);
+      if (!musicReady || !musicSrc) return;
+      const want = musicArmed && !musicMuted && nothingOpen() && !fanCard.classList.contains("show") && document.visibilityState === "visible" ? .32 : 0;
+      musicGain.gain.setTargetAtTime(want, musicCtx.currentTime, want ? .25 : .15);
     }, 250);
-    document.addEventListener("visibilitychange", () => { if (musicCtx && document.visibilityState === "visible") musicCtx.resume(); });
+    document.addEventListener("visibilitychange", () => { if (musicCtx && document.visibilityState === "visible") musicCtx.resume().catch(() => {}); });
 
     document.getElementById("directorBtn").addEventListener("click", openDirector);
     document.getElementById("dirToReel").addEventListener("click", openReel);
@@ -4410,6 +4418,7 @@
       document.getElementById("directorBtn").style.display = "flex";   // appears once the poster is found, then stays
       stampIntro();
       musicBtn.classList.add("show");
+      musicOnScan();
       console.log("POSTER DETECTED");
       targetVisible = true;
 
