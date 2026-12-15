@@ -4341,8 +4341,10 @@
     const STAMP_NAMES = { sridevi: "Sridevi", anil: "Anil", mogambo: "Mogambo", chaplin: "Chaplin", director: "The Director" };
     const stampRow = document.getElementById("stampRow"), stampToast = document.getElementById("stampToast"), fanCard = document.getElementById("fanCard");
     let stamps = {}, fanPending = false, fanShown = false, stampToastT = 0;
-    try { stamps = JSON.parse(localStorage.getItem("mrIndiaStamps") || "{}") || {}; fanShown = localStorage.getItem("mrIndiaFan") === "1"; } catch (e) {}
-    function stampSave() { try { localStorage.setItem("mrIndiaStamps", JSON.stringify(stamps)); } catch (e) {} }
+    // stamps last for this visit only, so every new visit starts the collection fresh
+    try { localStorage.removeItem("mrIndiaStamps"); localStorage.removeItem("mrIndiaFan"); } catch (e) {}   // clear stamps saved by the older version
+    try { stamps = JSON.parse(sessionStorage.getItem("mrIndiaStamps") || "{}") || {}; fanShown = sessionStorage.getItem("mrIndiaFan") === "1"; } catch (e) {}
+    function stampSave() { try { sessionStorage.setItem("mrIndiaStamps", JSON.stringify(stamps)); } catch (e) {} }
     function stampCount() { return STAMP_ORDER.filter(k => stamps[k]).length; }
     function stampDraw() {
       stampRow.querySelectorAll(".stamp").forEach(el => el.classList.toggle("got", !!stamps[el.dataset.stamp]));
@@ -4379,7 +4381,7 @@
       }
       if (fanPending) { fanPending = false; openFan(); }
     }, 600);
-    function openFan() { fanShown = true; try { localStorage.setItem("mrIndiaFan", "1"); } catch (e) {} fanCard.classList.add("show"); if (navigator.vibrate) navigator.vibrate([20, 50, 20, 50, 40]); }
+    function openFan() { fanShown = true; try { sessionStorage.setItem("mrIndiaFan", "1"); } catch (e) {} fanCard.classList.add("show"); if (navigator.vibrate) navigator.vibrate([20, 50, 20, 50, 40]); }
     document.getElementById("fanClose").addEventListener("click", () => fanCard.classList.remove("show"));
     stampRow.addEventListener("click", () => {
       if (stampCount() === 5) { openFan(); return; }
