@@ -743,25 +743,29 @@
     .stamp:not(.got) svg { filter: grayscale(1) brightness(1.9) contrast(.6); opacity: .32; }
     .stamp.pop { animation: stampPop .7s cubic-bezier(.2,1.6,.4,1); }
     @keyframes stampPop { 0% { transform: scale(.3) rotate(-25deg); } 60% { transform: scale(1.35) rotate(8deg); } 100% { transform: scale(1) rotate(0); } }
-    #stampCount { margin-left: 2px; font: 700 18px/1 Caveat, "Comic Sans MS", cursive; color: #fff; min-width: 26px; text-align: center; }
-    #stampToast { position: fixed; left: 50%; top: calc(72px + env(safe-area-inset-top)); z-index: 160; transform: translate(-50%, -12px); opacity: 0; pointer-events: none;
-      display: flex; align-items: center; gap: 10px; padding: 8px 16px 8px 8px; border-radius: 999px; background: #fff4f7; border: 2.5px solid #9b1d4a; color: #6b1031;
-      font: 700 19px/1 Caveat, "Comic Sans MS", cursive; box-shadow: 0 10px 26px rgba(0,0,0,.35); transition: opacity .3s, transform .4s cubic-bezier(.2,1.4,.4,1); white-space: nowrap; }
+    #stampCount { margin-left: 2px; font: 700 13px/1 -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif; color: #fff; min-width: 26px; text-align: center; }
+    #stampToast { position: fixed; left: 50%; bottom: calc(100px + env(safe-area-inset-bottom)); z-index: 160; transform: translate(-50%, 14px); opacity: 0; pointer-events: none;
+      display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 12px 18px; border-radius: 18px; background: #f2ebdf; border: 1.5px solid #171311; color: #171311;
+      font: 600 14px/1.25 -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif; text-align: center; box-shadow: 0 12px 30px rgba(0,0,0,.4);
+      transition: opacity .3s, transform .4s cubic-bezier(.2,1.4,.4,1); width: max-content; max-width: 86vw; }
     #stampToast.show { opacity: 1; transform: translate(-50%, 0); }
-    #stampToast svg { width: 34px; height: 34px; }
-    #fanCard { position: fixed; inset: 0; z-index: 170; display: none; place-items: center; background: rgba(20,6,12,.72); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+    #stampToast small { display: block; font: 700 10.5px/1 -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif; letter-spacing: 1.2px; color: #b8432f; }
+    #stampToastPin { display: flex; gap: 4px; }
+    #stampToastPin .stamp { width: 34px; height: 34px; }
+    #stampToast svg { width: 100%; height: 100%; }
+    #fanCard { position: fixed; inset: 0; z-index: 170; display: none; place-items: center; background: rgba(14,10,9,.74); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
     #fanCard.show { display: grid; }
-    .fan-inner { width: min(330px, 88vw); padding: 24px 22px 20px; border-radius: 24px; background: #fff4f7; border: 4px solid #9b1d4a; text-align: center; color: #6b1031;
+    .fan-inner { width: min(330px, 88vw); padding: 24px 22px 20px; border-radius: 22px; background: #f2ebdf; border: 1.5px solid #171311; text-align: center; color: #171311;
       box-shadow: 0 24px 60px rgba(0,0,0,.55); animation: fanIn .6s cubic-bezier(.2,1.4,.4,1) both; }
     @keyframes fanIn { from { transform: scale(.6) rotate(-6deg); opacity: 0; } to { transform: none; opacity: 1; } }
     .fan-badge { width: 190px; margin: -6px auto 2px; display: block; filter: drop-shadow(0 8px 12px rgba(107,16,49,.35)); animation: fanSpin 1s cubic-bezier(.2,1.4,.4,1) .15s both; }
     @keyframes fanSpin { from { transform: rotate(-200deg) scale(.4); } to { transform: none; } }
     .fan-pins { display: flex; justify-content: center; gap: 6px; margin: 8px 0 6px; }
     .fan-pins svg { width: 42px; height: 42px; filter: drop-shadow(0 2px 2px rgba(0,0,0,.25)); }
-    .fan-inner p { margin: 6px 0 14px; font: 500 14px/1.4 -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif; color: #7a2a47; }
-    .fan-inner button { display: block; width: 100%; margin-top: 8px; padding: 13px; border-radius: 999px; border: 2.5px solid #9b1d4a; cursor: pointer;
-      font: 700 20px/1 Caveat, "Comic Sans MS", cursive; }
-    .fan-inner .share { background: #9b1d4a; color: #fff; } .fan-inner .later { background: transparent; color: #9b1d4a; }
+    .fan-inner p { margin: 6px 0 14px; font: 500 14px/1.4 -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif; color: #5a4f47; }
+    .fan-inner button { display: block; width: 100%; margin-top: 8px; padding: 13px; border-radius: 999px; border: 2px solid #b8432f; cursor: pointer;
+      font: 600 14.5px/1 -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif; }
+    .fan-inner .share { background: #b8432f; color: #fff; } .fan-inner .later { background: transparent; color: #171311; border-color: #171311 !important; }
 
     /* FIND MR. INDIA: he's invisible, the red light shows him */
     #anilBtns { position: absolute; right: 16px; bottom: 24px; z-index: 118; display: none; gap: 8px; align-items: center; }
@@ -1325,42 +1329,42 @@
   <button id="cameraSwitch" aria-label="Switch camera">⇄</button>
 
   <!-- COLLECT THEM ALL: one stamp per character, a fan badge for all five -->
-  <div id="stampRow" role="button" aria-label="Your stamps"><span class="stamp" data-stamp="sridevi" title="Sridevi"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 18h48v8a6 6 0 0 0 0 12v8H8v-8a6 6 0 0 0 0-12z" fill="#9b1d4a" stroke="#6b1031" stroke-width="2.5" stroke-linejoin="round"/>
-<path d="M22 18v28" stroke="#f4b6c8" stroke-width="2" stroke-dasharray="3 3"/><path transform="translate(39 32) scale(0.75)" d="M0-12l3.5 7.6 8.3.9-6.2 5.6 1.8 8.2L0 6.1l-7.2 4.2 1.8-8.2-6.2-5.6 8.3-.9z" fill="#ffffff"/><path transform="translate(14 25) scale(0.25)" d="M0-12l3.5 7.6 8.3.9-6.2 5.6 1.8 8.2L0 6.1l-7.2 4.2 1.8-8.2-6.2-5.6 8.3-.9z" fill="#ffffff"/><path transform="translate(14 39) scale(0.25)" d="M0-12l3.5 7.6 8.3.9-6.2 5.6 1.8 8.2L0 6.1l-7.2 4.2 1.8-8.2-6.2-5.6 8.3-.9z" fill="#ffffff"/><path d="M12 21 Q30 17 52 20" stroke="rgba(255,255,255,.35)" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg></span><span class="stamp" data-stamp="anil" title="Anil"><svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="42" rx="26" ry="8" fill="#9b1d4a" stroke="#6b1031" stroke-width="2.5"/>
-<path d="M16 41 C16 24 20 14 32 14 C44 14 48 24 48 41 Z" fill="#9b1d4a" stroke="#6b1031" stroke-width="2.5" stroke-linejoin="round"/>
-<path d="M17 33 H47 V40 H17 Z" fill="#f4b6c8"/><path transform="translate(32 24) scale(0.4166666666666667)" d="M0-12l3.5 7.6 8.3.9-6.2 5.6 1.8 8.2L0 6.1l-7.2 4.2 1.8-8.2-6.2-5.6 8.3-.9z" fill="#ffffff"/><path d="M22 20 Q30 15 38 17" stroke="rgba(255,255,255,.4)" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg></span><span class="stamp" data-stamp="mogambo" title="Mogambo"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 14h44a4 4 0 0 1 4 4v20a4 4 0 0 1-4 4H30l-10 9 2-9H10a4 4 0 0 1-4-4V18a4 4 0 0 1 4-4z" fill="#9b1d4a" stroke="#6b1031" stroke-width="2.5" stroke-linejoin="round"/>
-<path d="M10 20h44" stroke="#f4b6c8" stroke-width="2"/><text x="32" y="36" text-anchor="middle" font-family="Caveat, 'Comic Sans MS', cursive" font-weight="700" font-size="15" fill="#ffffff">KHUSH!</text><path d="M14 14 Q32 6 50 12" stroke="rgba(255,255,255,.35)" stroke-width="3" fill="none" stroke-linecap="round"/></svg></span><span class="stamp" data-stamp="chaplin" title="Chaplin"><svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="28" cy="34" rx="22" ry="6" fill="#9b1d4a" stroke="#6b1031" stroke-width="2.5"/>
-<path d="M14 33 C14 18 20 11 28 11 C36 11 42 18 42 33 Z" fill="#9b1d4a" stroke="#6b1031" stroke-width="2.5" stroke-linejoin="round"/>
-<path d="M15 28 H41 V32 H15 Z" fill="#f4b6c8"/>
-<path d="M50 56 V30 a6 6 0 0 0-12 0" fill="none" stroke="#6b1031" stroke-width="6" stroke-linecap="round"/><path d="M50 56 V30 a6 6 0 0 0-12 0" fill="none" stroke="#f4b6c8" stroke-width="3" stroke-linecap="round"/>
-<path transform="translate(28 21) scale(0.3333333333333333)" d="M0-12l3.5 7.6 8.3.9-6.2 5.6 1.8 8.2L0 6.1l-7.2 4.2 1.8-8.2-6.2-5.6 8.3-.9z" fill="#ffffff"/><path d="M20 16 Q26 12 33 13" stroke="rgba(255,255,255,.4)" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg></span><span class="stamp" data-stamp="director" title="The Director"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 26h48v24a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4z" fill="#9b1d4a" stroke="#6b1031" stroke-width="2.5" stroke-linejoin="round"/>
-<path d="M8 18 L52 8 L54 16 L10 26 Z" fill="#9b1d4a" stroke="#6b1031" stroke-width="2.5" stroke-linejoin="round"/>
-<path d="M18 16 l6 7 M30 13 l6 7 M42 10 l6 7" stroke="#f4b6c8" stroke-width="4"/><path d="M16 26 l-4 5 M28 26 l-4 5 M40 26 l-4 5 M52 26 l-4 5" stroke="#f4b6c8" stroke-width="4" stroke-linecap="square"/>
+  <div id="stampRow" role="button" aria-label="Your stamps"><span class="stamp" data-stamp="sridevi" title="Sridevi"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 18h48v8a6 6 0 0 0 0 12v8H8v-8a6 6 0 0 0 0-12z" fill="#b8432f" stroke="#7a2a1f" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M22 18v28" stroke="#f2ebdf" stroke-width="2" stroke-dasharray="3 3"/><path transform="translate(39 32) scale(0.75)" d="M0-12l3.5 7.6 8.3.9-6.2 5.6 1.8 8.2L0 6.1l-7.2 4.2 1.8-8.2-6.2-5.6 8.3-.9z" fill="#ffffff"/><path transform="translate(14 25) scale(0.25)" d="M0-12l3.5 7.6 8.3.9-6.2 5.6 1.8 8.2L0 6.1l-7.2 4.2 1.8-8.2-6.2-5.6 8.3-.9z" fill="#ffffff"/><path transform="translate(14 39) scale(0.25)" d="M0-12l3.5 7.6 8.3.9-6.2 5.6 1.8 8.2L0 6.1l-7.2 4.2 1.8-8.2-6.2-5.6 8.3-.9z" fill="#ffffff"/><path d="M12 21 Q30 17 52 20" stroke="rgba(255,255,255,.35)" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg></span><span class="stamp" data-stamp="anil" title="Anil"><svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="42" rx="26" ry="8" fill="#b8432f" stroke="#7a2a1f" stroke-width="2.5"/>
+<path d="M16 41 C16 24 20 14 32 14 C44 14 48 24 48 41 Z" fill="#b8432f" stroke="#7a2a1f" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M17 33 H47 V40 H17 Z" fill="#f2ebdf"/><path transform="translate(32 24) scale(0.4166666666666667)" d="M0-12l3.5 7.6 8.3.9-6.2 5.6 1.8 8.2L0 6.1l-7.2 4.2 1.8-8.2-6.2-5.6 8.3-.9z" fill="#ffffff"/><path d="M22 20 Q30 15 38 17" stroke="rgba(255,255,255,.4)" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg></span><span class="stamp" data-stamp="mogambo" title="Mogambo"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 14h44a4 4 0 0 1 4 4v20a4 4 0 0 1-4 4H30l-10 9 2-9H10a4 4 0 0 1-4-4V18a4 4 0 0 1 4-4z" fill="#b8432f" stroke="#7a2a1f" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M10 20h44" stroke="#f2ebdf" stroke-width="2"/><text x="32" y="36" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-weight="800" font-size="11" fill="#ffffff" letter-spacing=".3">KHUSH!</text><path d="M14 14 Q32 6 50 12" stroke="rgba(255,255,255,.35)" stroke-width="3" fill="none" stroke-linecap="round"/></svg></span><span class="stamp" data-stamp="chaplin" title="Chaplin"><svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="28" cy="34" rx="22" ry="6" fill="#b8432f" stroke="#7a2a1f" stroke-width="2.5"/>
+<path d="M14 33 C14 18 20 11 28 11 C36 11 42 18 42 33 Z" fill="#b8432f" stroke="#7a2a1f" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M15 28 H41 V32 H15 Z" fill="#f2ebdf"/>
+<path d="M50 56 V30 a6 6 0 0 0-12 0" fill="none" stroke="#7a2a1f" stroke-width="6" stroke-linecap="round"/><path d="M50 56 V30 a6 6 0 0 0-12 0" fill="none" stroke="#f2ebdf" stroke-width="3" stroke-linecap="round"/>
+<path transform="translate(28 21) scale(0.3333333333333333)" d="M0-12l3.5 7.6 8.3.9-6.2 5.6 1.8 8.2L0 6.1l-7.2 4.2 1.8-8.2-6.2-5.6 8.3-.9z" fill="#ffffff"/><path d="M20 16 Q26 12 33 13" stroke="rgba(255,255,255,.4)" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg></span><span class="stamp" data-stamp="director" title="The Director"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 26h48v24a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4z" fill="#b8432f" stroke="#7a2a1f" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M8 18 L52 8 L54 16 L10 26 Z" fill="#b8432f" stroke="#7a2a1f" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M18 16 l6 7 M30 13 l6 7 M42 10 l6 7" stroke="#f2ebdf" stroke-width="4"/><path d="M16 26 l-4 5 M28 26 l-4 5 M40 26 l-4 5 M52 26 l-4 5" stroke="#f2ebdf" stroke-width="4" stroke-linecap="square"/>
 <path d="M12 36 H52 M12 46 H52" stroke="#ffffff" stroke-width="1.8"/><path transform="translate(20 41) scale(0.2916666666666667)" d="M0-12l3.5 7.6 8.3.9-6.2 5.6 1.8 8.2L0 6.1l-7.2 4.2 1.8-8.2-6.2-5.6 8.3-.9z" fill="#ffffff"/><path transform="translate(32 41) scale(0.2916666666666667)" d="M0-12l3.5 7.6 8.3.9-6.2 5.6 1.8 8.2L0 6.1l-7.2 4.2 1.8-8.2-6.2-5.6 8.3-.9z" fill="#ffffff"/><path transform="translate(44 41) scale(0.2916666666666667)" d="M0-12l3.5 7.6 8.3.9-6.2 5.6 1.8 8.2L0 6.1l-7.2 4.2 1.8-8.2-6.2-5.6 8.3-.9z" fill="#ffffff"/></svg></span><span id="stampCount">0/5</span></div>
-  <div id="stampToast"><span id="stampToastPin"></span><span id="stampToastText"></span></div>
+  <div id="stampToast"><small id="stampToastTag"></small><span id="stampToastPin"></span><span id="stampToastText"></span></div>
   <div id="fanCard" role="dialog" aria-modal="true" aria-label="Certified Mr. India fan"><div class="fan-inner">
     <svg class="fan-badge" viewBox="0 0 200 200" aria-hidden="true">
-  <polygon points="192.0,100.0 183.3,111.0 188.9,123.8 177.6,132.1 179.7,146.0 166.6,151.1 165.1,165.1 151.1,166.6 146.0,179.7 132.1,177.6 123.8,188.9 111.0,183.3 100.0,192.0 89.0,183.3 76.2,188.9 67.9,177.6 54.0,179.7 48.9,166.6 34.9,165.1 33.4,151.1 20.3,146.0 22.4,132.1 11.1,123.8 16.7,111.0 8.0,100.0 16.7,89.0 11.1,76.2 22.4,67.9 20.3,54.0 33.4,48.9 34.9,34.9 48.9,33.4 54.0,20.3 67.9,22.4 76.2,11.1 89.0,16.7 100.0,8.0 111.0,16.7 123.8,11.1 132.1,22.4 146.0,20.3 151.1,33.4 165.1,34.9 166.6,48.9 179.7,54.0 177.6,67.9 188.9,76.2 183.3,89.0" fill="#9b1d4a" stroke="#6b1031" stroke-width="3" stroke-linejoin="round"/>
-  <circle cx="100" cy="100" r="72" fill="none" stroke="#f4b6c8" stroke-width="5"/>
+  <polygon points="192.0,100.0 183.3,111.0 188.9,123.8 177.6,132.1 179.7,146.0 166.6,151.1 165.1,165.1 151.1,166.6 146.0,179.7 132.1,177.6 123.8,188.9 111.0,183.3 100.0,192.0 89.0,183.3 76.2,188.9 67.9,177.6 54.0,179.7 48.9,166.6 34.9,165.1 33.4,151.1 20.3,146.0 22.4,132.1 11.1,123.8 16.7,111.0 8.0,100.0 16.7,89.0 11.1,76.2 22.4,67.9 20.3,54.0 33.4,48.9 34.9,34.9 48.9,33.4 54.0,20.3 67.9,22.4 76.2,11.1 89.0,16.7 100.0,8.0 111.0,16.7 123.8,11.1 132.1,22.4 146.0,20.3 151.1,33.4 165.1,34.9 166.6,48.9 179.7,54.0 177.6,67.9 188.9,76.2 183.3,89.0" fill="#b8432f" stroke="#7a2a1f" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="100" cy="100" r="72" fill="none" stroke="#f2ebdf" stroke-width="5"/>
   <circle cx="100" cy="100" r="64" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="3 4"/>
   <path transform="translate(70 52) scale(0.5833333333333334)" d="M0-12l3.5 7.6 8.3.9-6.2 5.6 1.8 8.2L0 6.1l-7.2 4.2 1.8-8.2-6.2-5.6 8.3-.9z" fill="#ffffff"/><path transform="translate(100 44) scale(0.75)" d="M0-12l3.5 7.6 8.3.9-6.2 5.6 1.8 8.2L0 6.1l-7.2 4.2 1.8-8.2-6.2-5.6 8.3-.9z" fill="#ffffff"/><path transform="translate(130 52) scale(0.5833333333333334)" d="M0-12l3.5 7.6 8.3.9-6.2 5.6 1.8 8.2L0 6.1l-7.2 4.2 1.8-8.2-6.2-5.6 8.3-.9z" fill="#ffffff"/>
-  <text x="100" y="86" text-anchor="middle" font-family="Caveat, 'Comic Sans MS', cursive" font-weight="700" font-size="21" fill="#ffffff" letter-spacing="1">CERTIFIED</text>
-  <text x="100" y="118" text-anchor="middle" font-family="Caveat, 'Comic Sans MS', cursive" font-weight="700" font-size="27" fill="#ffffff">MR. INDIA</text>
-  <path d="M58 126 H142" stroke="#f4b6c8" stroke-width="2.5"/>
-  <text x="100" y="150" text-anchor="middle" font-family="Caveat, 'Comic Sans MS', cursive" font-weight="700" font-size="28" fill="#ffffff">FAN!</text>
+  <text x="100" y="86" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="13" fill="#ffffff" letter-spacing="3">CERTIFIED</text>
+  <text x="100" y="118" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-weight="800" font-size="24" fill="#ffffff" letter-spacing="-.8">MR. INDIA</text>
+  <path d="M58 126 H142" stroke="#f2ebdf" stroke-width="2.5"/>
+  <text x="100" y="150" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-weight="800" font-size="22" fill="#ffffff" letter-spacing="1">FAN!</text>
   <path d="M40 60 Q70 26 112 26" stroke="rgba(255,255,255,.3)" stroke-width="5" fill="none" stroke-linecap="round"/>
 </svg>
-    <div class="fan-pins"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 18h48v8a6 6 0 0 0 0 12v8H8v-8a6 6 0 0 0 0-12z" fill="#9b1d4a" stroke="#6b1031" stroke-width="2.5" stroke-linejoin="round"/>
-<path d="M22 18v28" stroke="#f4b6c8" stroke-width="2" stroke-dasharray="3 3"/><path transform="translate(39 32) scale(0.75)" d="M0-12l3.5 7.6 8.3.9-6.2 5.6 1.8 8.2L0 6.1l-7.2 4.2 1.8-8.2-6.2-5.6 8.3-.9z" fill="#ffffff"/><path transform="translate(14 25) scale(0.25)" d="M0-12l3.5 7.6 8.3.9-6.2 5.6 1.8 8.2L0 6.1l-7.2 4.2 1.8-8.2-6.2-5.6 8.3-.9z" fill="#ffffff"/><path transform="translate(14 39) scale(0.25)" d="M0-12l3.5 7.6 8.3.9-6.2 5.6 1.8 8.2L0 6.1l-7.2 4.2 1.8-8.2-6.2-5.6 8.3-.9z" fill="#ffffff"/><path d="M12 21 Q30 17 52 20" stroke="rgba(255,255,255,.35)" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg><svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="42" rx="26" ry="8" fill="#9b1d4a" stroke="#6b1031" stroke-width="2.5"/>
-<path d="M16 41 C16 24 20 14 32 14 C44 14 48 24 48 41 Z" fill="#9b1d4a" stroke="#6b1031" stroke-width="2.5" stroke-linejoin="round"/>
-<path d="M17 33 H47 V40 H17 Z" fill="#f4b6c8"/><path transform="translate(32 24) scale(0.4166666666666667)" d="M0-12l3.5 7.6 8.3.9-6.2 5.6 1.8 8.2L0 6.1l-7.2 4.2 1.8-8.2-6.2-5.6 8.3-.9z" fill="#ffffff"/><path d="M22 20 Q30 15 38 17" stroke="rgba(255,255,255,.4)" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 14h44a4 4 0 0 1 4 4v20a4 4 0 0 1-4 4H30l-10 9 2-9H10a4 4 0 0 1-4-4V18a4 4 0 0 1 4-4z" fill="#9b1d4a" stroke="#6b1031" stroke-width="2.5" stroke-linejoin="round"/>
-<path d="M10 20h44" stroke="#f4b6c8" stroke-width="2"/><text x="32" y="36" text-anchor="middle" font-family="Caveat, 'Comic Sans MS', cursive" font-weight="700" font-size="15" fill="#ffffff">KHUSH!</text><path d="M14 14 Q32 6 50 12" stroke="rgba(255,255,255,.35)" stroke-width="3" fill="none" stroke-linecap="round"/></svg><svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="28" cy="34" rx="22" ry="6" fill="#9b1d4a" stroke="#6b1031" stroke-width="2.5"/>
-<path d="M14 33 C14 18 20 11 28 11 C36 11 42 18 42 33 Z" fill="#9b1d4a" stroke="#6b1031" stroke-width="2.5" stroke-linejoin="round"/>
-<path d="M15 28 H41 V32 H15 Z" fill="#f4b6c8"/>
-<path d="M50 56 V30 a6 6 0 0 0-12 0" fill="none" stroke="#6b1031" stroke-width="6" stroke-linecap="round"/><path d="M50 56 V30 a6 6 0 0 0-12 0" fill="none" stroke="#f4b6c8" stroke-width="3" stroke-linecap="round"/>
-<path transform="translate(28 21) scale(0.3333333333333333)" d="M0-12l3.5 7.6 8.3.9-6.2 5.6 1.8 8.2L0 6.1l-7.2 4.2 1.8-8.2-6.2-5.6 8.3-.9z" fill="#ffffff"/><path d="M20 16 Q26 12 33 13" stroke="rgba(255,255,255,.4)" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 26h48v24a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4z" fill="#9b1d4a" stroke="#6b1031" stroke-width="2.5" stroke-linejoin="round"/>
-<path d="M8 18 L52 8 L54 16 L10 26 Z" fill="#9b1d4a" stroke="#6b1031" stroke-width="2.5" stroke-linejoin="round"/>
-<path d="M18 16 l6 7 M30 13 l6 7 M42 10 l6 7" stroke="#f4b6c8" stroke-width="4"/><path d="M16 26 l-4 5 M28 26 l-4 5 M40 26 l-4 5 M52 26 l-4 5" stroke="#f4b6c8" stroke-width="4" stroke-linecap="square"/>
+    <div class="fan-pins"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 18h48v8a6 6 0 0 0 0 12v8H8v-8a6 6 0 0 0 0-12z" fill="#b8432f" stroke="#7a2a1f" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M22 18v28" stroke="#f2ebdf" stroke-width="2" stroke-dasharray="3 3"/><path transform="translate(39 32) scale(0.75)" d="M0-12l3.5 7.6 8.3.9-6.2 5.6 1.8 8.2L0 6.1l-7.2 4.2 1.8-8.2-6.2-5.6 8.3-.9z" fill="#ffffff"/><path transform="translate(14 25) scale(0.25)" d="M0-12l3.5 7.6 8.3.9-6.2 5.6 1.8 8.2L0 6.1l-7.2 4.2 1.8-8.2-6.2-5.6 8.3-.9z" fill="#ffffff"/><path transform="translate(14 39) scale(0.25)" d="M0-12l3.5 7.6 8.3.9-6.2 5.6 1.8 8.2L0 6.1l-7.2 4.2 1.8-8.2-6.2-5.6 8.3-.9z" fill="#ffffff"/><path d="M12 21 Q30 17 52 20" stroke="rgba(255,255,255,.35)" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg><svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="42" rx="26" ry="8" fill="#b8432f" stroke="#7a2a1f" stroke-width="2.5"/>
+<path d="M16 41 C16 24 20 14 32 14 C44 14 48 24 48 41 Z" fill="#b8432f" stroke="#7a2a1f" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M17 33 H47 V40 H17 Z" fill="#f2ebdf"/><path transform="translate(32 24) scale(0.4166666666666667)" d="M0-12l3.5 7.6 8.3.9-6.2 5.6 1.8 8.2L0 6.1l-7.2 4.2 1.8-8.2-6.2-5.6 8.3-.9z" fill="#ffffff"/><path d="M22 20 Q30 15 38 17" stroke="rgba(255,255,255,.4)" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 14h44a4 4 0 0 1 4 4v20a4 4 0 0 1-4 4H30l-10 9 2-9H10a4 4 0 0 1-4-4V18a4 4 0 0 1 4-4z" fill="#b8432f" stroke="#7a2a1f" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M10 20h44" stroke="#f2ebdf" stroke-width="2"/><text x="32" y="36" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-weight="800" font-size="11" fill="#ffffff" letter-spacing=".3">KHUSH!</text><path d="M14 14 Q32 6 50 12" stroke="rgba(255,255,255,.35)" stroke-width="3" fill="none" stroke-linecap="round"/></svg><svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="28" cy="34" rx="22" ry="6" fill="#b8432f" stroke="#7a2a1f" stroke-width="2.5"/>
+<path d="M14 33 C14 18 20 11 28 11 C36 11 42 18 42 33 Z" fill="#b8432f" stroke="#7a2a1f" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M15 28 H41 V32 H15 Z" fill="#f2ebdf"/>
+<path d="M50 56 V30 a6 6 0 0 0-12 0" fill="none" stroke="#7a2a1f" stroke-width="6" stroke-linecap="round"/><path d="M50 56 V30 a6 6 0 0 0-12 0" fill="none" stroke="#f2ebdf" stroke-width="3" stroke-linecap="round"/>
+<path transform="translate(28 21) scale(0.3333333333333333)" d="M0-12l3.5 7.6 8.3.9-6.2 5.6 1.8 8.2L0 6.1l-7.2 4.2 1.8-8.2-6.2-5.6 8.3-.9z" fill="#ffffff"/><path d="M20 16 Q26 12 33 13" stroke="rgba(255,255,255,.4)" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 26h48v24a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4z" fill="#b8432f" stroke="#7a2a1f" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M8 18 L52 8 L54 16 L10 26 Z" fill="#b8432f" stroke="#7a2a1f" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M18 16 l6 7 M30 13 l6 7 M42 10 l6 7" stroke="#f2ebdf" stroke-width="4"/><path d="M16 26 l-4 5 M28 26 l-4 5 M40 26 l-4 5 M52 26 l-4 5" stroke="#f2ebdf" stroke-width="4" stroke-linecap="square"/>
 <path d="M12 36 H52 M12 46 H52" stroke="#ffffff" stroke-width="1.8"/><path transform="translate(20 41) scale(0.2916666666666667)" d="M0-12l3.5 7.6 8.3.9-6.2 5.6 1.8 8.2L0 6.1l-7.2 4.2 1.8-8.2-6.2-5.6 8.3-.9z" fill="#ffffff"/><path transform="translate(32 41) scale(0.2916666666666667)" d="M0-12l3.5 7.6 8.3.9-6.2 5.6 1.8 8.2L0 6.1l-7.2 4.2 1.8-8.2-6.2-5.6 8.3-.9z" fill="#ffffff"/><path transform="translate(44 41) scale(0.2916666666666667)" d="M0-12l3.5 7.6 8.3.9-6.2 5.6 1.8 8.2L0 6.1l-7.2 4.2 1.8-8.2-6.2-5.6 8.3-.9z" fill="#ffffff"/></svg></div>
     <p>You met everyone on the poster. That makes it official.</p>
     <button class="share" id="fanShare">share my badge ✦</button>
@@ -4191,18 +4195,37 @@
       stampRow.querySelectorAll(".stamp").forEach(el => el.classList.toggle("got", !!stamps[el.dataset.stamp]));
       document.getElementById("stampCount").textContent = stampCount() + "/5";
     }
+    let stampQueue = [], stampIntroDone = false;
+    function stampPins(only) { return STAMP_ORDER.map(k => '<span class="stamp' + (stamps[k] ? ' got' : '') + '">' + stampRow.querySelector('[data-stamp="' + k + '"]').innerHTML + '</span>').join(""); }
+    function stampSay(tag, text, ms) {
+      document.getElementById("stampToastTag").textContent = tag;
+      document.getElementById("stampToastPin").innerHTML = stampPins();
+      document.getElementById("stampToastText").textContent = text;
+      stampToast.classList.add("show"); clearTimeout(stampToastT); stampToastT = setTimeout(() => stampToast.classList.remove("show"), ms || 3200);
+    }
+    // visiting a character earns the stamp; it is announced when they come back to the poster
     function stampMark(k) {
       if (stamps[k]) return;
-      stamps[k] = 1; stampSave(); stampDraw();
-      const el = stampRow.querySelector('[data-stamp="' + k + '"]'); el.classList.remove("pop"); void el.offsetWidth; el.classList.add("pop");
-      document.getElementById("stampToastPin").innerHTML = el.innerHTML;
-      document.getElementById("stampToastText").textContent = STAMP_NAMES[k] + " stamp collected! " + stampCount() + "/5";
-      stampToast.classList.add("show"); clearTimeout(stampToastT); stampToastT = setTimeout(() => stampToast.classList.remove("show"), 2600);
+      stamps[k] = 1; stampSave(); stampDraw(); stampQueue.push(k);
       if (stampCount() === 5 && !fanShown) fanPending = true;
+    }
+    // first scan: tell them about the five stamps
+    function stampIntro() {
+      if (stampIntroDone || stampCount() === 5) return; stampIntroDone = true;
+      setTimeout(() => { if (nothingOpen()) stampSay("COLLECT ALL 5 STAMPS", "Tap each character to collect their stamp ✦", 4200); }, 1400);
     }
     function nothingOpen() { return !menuOpen && !videoOpen && !anilProfileOpen && !boothOpen && !cgOpen && !kmOpen && !ppOpen && !fmi.classList.contains("active"); }
     // the badge waits until they are back on the poster screen
-    setInterval(() => { if (fanPending && nothingOpen()) { fanPending = false; openFan(); } }, 700);
+    setInterval(() => {
+      if (!nothingOpen()) return;
+      if (stampQueue.length) {
+        const k = stampQueue.shift(); stampQueue = [];
+        stampSay("STAMP COLLECTED · " + stampCount() + "/5", STAMP_NAMES[k] + " is in your collection" + (stampCount() < 5 ? "" : "!"), 2800);
+        if (fanPending) setTimeout(() => { fanPending = false; stampToast.classList.remove("show"); openFan(); }, 2400);
+        return;
+      }
+      if (fanPending) { fanPending = false; openFan(); }
+    }, 600);
     function openFan() { fanShown = true; try { localStorage.setItem("mrIndiaFan", "1"); } catch (e) {} fanCard.classList.add("show"); if (navigator.vibrate) navigator.vibrate([20, 50, 20, 50, 40]); }
     document.getElementById("fanClose").addEventListener("click", () => fanCard.classList.remove("show"));
     stampRow.addEventListener("click", () => {
@@ -4222,14 +4245,14 @@
     }
     document.getElementById("fanShare").addEventListener("click", async () => {
       const c = document.createElement("canvas"); c.width = 1080; c.height = 1350; const x = c.getContext("2d");
-      x.fillStyle = "#fff4f7"; x.fillRect(0, 0, 1080, 1350);
-      x.strokeStyle = "#9b1d4a"; x.lineWidth = 22; x.strokeRect(40, 40, 1000, 1270);
+      x.fillStyle = "#f2ebdf"; x.fillRect(0, 0, 1080, 1350);
+      x.strokeStyle = "#171311"; x.lineWidth = 22; x.strokeRect(40, 40, 1000, 1270);
       const badge = await svgToImg(fanCard.querySelector(".fan-badge"), 640); if (badge) x.drawImage(badge, 220, 150, 640, 640);
       const pins = [...fanCard.querySelectorAll(".fan-pins svg")];
       for (let i = 0; i < pins.length; i++) { const im = await svgToImg(pins[i], 150); if (im) x.drawImage(im, 125 + i * 170, 860, 150, 150); }
-      x.fillStyle = "#6b1031"; x.textAlign = "center";
-      x.font = "700 78px Caveat, 'Comic Sans MS', cursive"; x.fillText("I met everyone in Mr. India!", 540, 1130);
-      x.font = "500 40px -apple-system, Helvetica, Arial, sans-serif"; x.fillStyle = "#9b1d4a"; x.fillText("Sridevi · Anil · Mogambo · Chaplin · The Director", 540, 1210);
+      x.fillStyle = "#7a2a1f"; x.textAlign = "center";
+      x.font = "800 64px -apple-system, Helvetica, Arial, sans-serif"; x.fillText("I met everyone in Mr. India!", 540, 1130);
+      x.font = "500 40px -apple-system, Helvetica, Arial, sans-serif"; x.fillStyle = "#b8432f"; x.fillText("Sridevi · Anil · Mogambo · Chaplin · The Director", 540, 1210);
       c.toBlob(async blob => {
         if (!blob) return;
         const file = new File([blob], "mr-india-fan.png", { type: "image/png" });
@@ -4345,7 +4368,7 @@
     target.addEventListener("targetFound", () => {
       setTimeout(warmUp, 400);
       document.getElementById("directorBtn").style.display = "flex";   // appears once the poster is found, then stays
-      stampRow.classList.add("show");
+      stampIntro();
       console.log("POSTER DETECTED");
       targetVisible = true;
 
